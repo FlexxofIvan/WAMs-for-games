@@ -20,3 +20,11 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 pacman-wam = { git = "https://github.com/FlexxofIvan/WAMs-for-games.git", rev = "328c983f4b989f647e2dbc48eb80e4a2abd497f0" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

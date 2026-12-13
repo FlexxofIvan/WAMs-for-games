@@ -1,0 +1,64 @@
+"""Receding-horizon planners. Only the caller steps the real environment."""
+
+from torch import Tensor
+
+from .rollout import Config, Policy, State, Value, uniform_policy, zero_value
+
+
+class Planner:
+    def __init__(
+        self,
+        config: Config,
+        rollout_policy: Policy = uniform_policy,
+        terminal_value: Value = zero_value,
+    ):
+        self.config = config
+        self.rollout_policy = rollout_policy
+        self.terminal_value = terminal_value
+        self.active_transitions = 0
+        self.allocated_transitions = 0
+
+    def plan(
+        self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
+    ) -> int:
+        """Return one native legal action and refresh both decision counters."""
+        raise NotImplementedError(type(self).__name__)
+
+
+class RandomBaseline(Planner):
+    """Sample a legal action independently of Berkeley's ghost RNG."""
+
+
+class RandomShooting(Planner):
+    """Return the first action of the sequence with highest mean return."""
+
+
+class MonteCarlo(Planner):
+    """Compare mean returns under balanced legal initial actions, repeats=1."""
+
+
+class CEM(Planner):
+    """Fit categorical proposals and return the best evaluated first action."""
+
+
+def best_sequence(returns: Tensor, repeats: int) -> int:
+    """Return candidate index after averaging contiguous groups of repeats."""
+    raise NotImplementedError
+
+
+def initial_actions(action_mask: Tensor, budget: int) -> Tensor:
+    """Allocate [budget] legal MC starts with counts differing by at most one."""
+    raise NotImplementedError
+
+
+def update_proposal(proposal: Tensor, elites: Tensor, smoothing: float) -> Tensor:
+    """Blend [H, A] proposal with [K, H] elite frequencies, ignoring -1 padding."""
+    raise NotImplementedError
+
+
+PLANNERS = {
+    "random": RandomBaseline,
+    "shooting": RandomShooting,
+    "mc": MonteCarlo,
+    "cem": CEM,
+}

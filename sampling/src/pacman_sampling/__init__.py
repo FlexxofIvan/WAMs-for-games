@@ -1,2 +1,7 @@
+"""Sampling-based planning with Pacman WAM."""
+
+
 def main() -> None:
-    print("Hello from pacman-sampling!")
+    from .evaluation import main as evaluate
+
+    evaluate()
