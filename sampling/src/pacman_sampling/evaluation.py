@@ -3,7 +3,7 @@
 import argparse
 import csv
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from time import perf_counter
 
@@ -11,6 +11,7 @@ import torch
 from pacman_wam.envs.berkeley import BerkeleyEnv
 
 from .planners import PLANNERS
+from .rewards import REWARDS
 from .rollout import Config, Reward
 
 
@@ -83,6 +84,52 @@ def run_episode(
     return record
 
 
+
+def run_seeds(
+    method: str,
+    config: Config,
+    seeds: list[int],
+    *,
+    max_steps: int = 1000,
+    render: bool = False,
+    reward_fn: Reward | None = None,
+) -> list[dict]:
+    """Evaluate the same method and settings once per seed, in input order."""
+    return [
+        run_episode(
+            method,
+            replace(config, seed=seed),
+            max_steps=max_steps,
+            render=render,
+            reward_fn=reward_fn,
+        )
+        for seed in seeds
+    ]
+
+
+def summarize_scores(records: list[dict]) -> dict:
+    """Describe episode scores, using sample standard deviation (n - 1)."""
+    scores = torch.tensor([row["score"] for row in records], dtype=torch.float64)
+    quartiles = scores.quantile(torch.tensor([0.25, 0.5, 0.75], dtype=scores.dtype))
+    count = len(records)
+    return {
+        "method": records[0]["method"],
+        "episodes": count,
+        "seeds": [row["seed"] for row in records],
+        "scores": scores.tolist(),
+        "score_mean": scores.mean().item(),
+        "score_std": scores.std().item() if count > 1 else None,
+        "score_min": scores.min().item(),
+        "score_q25": quartiles[0].item(),
+        "score_median": quartiles[1].item(),
+        "score_q75": quartiles[2].item(),
+        "score_max": scores.max().item(),
+        "win_rate": sum(row["win"] for row in records) / count,
+        "length_mean": sum(row["length"] for row in records) / count,
+        "wall_seconds_total": sum(row["wall_seconds"] for row in records),
+    }
+
+
 def run_comparison(output: Path) -> None:
     """Write the 30-episode CPU pilot to a new CSV without overwriting results."""
     raise NotImplementedError("The comparison runner is not implemented yet")
@@ -93,9 +140,14 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--method", choices=PLANNERS)
     mode.add_argument("--comparison", type=Path, metavar="CSV")
+    parser.add_argument(
+        "--seeds", type=int, nargs="+",
+        help="Evaluate one episode per listed seed and print score statistics",
+    )
     parser.add_argument("--max-steps", type=int, default=1000)
+    parser.add_argument("--reward", choices=REWARDS, default="native")
     parser.add_argument("--render", action="store_true")
-    parser.add_argument("--output", type=Path, help="Save a single episode to a new CSV")
+    parser.add_argument("--output", type=Path, help="Save per-episode records to a new CSV")
     defaults = Config()
     for name, value in vars(defaults).items():
         parser.add_argument("--" + name.replace("_", "-"), type=type(value), default=value)
@@ -103,9 +155,11 @@ def main() -> None:
     args = vars(parser.parse_args())
     comparison = args.pop("comparison")
     output = args.pop("output")
+    seeds = args.pop("seeds")
     method = args.pop("method")
     max_steps = args.pop("max_steps")
     render = args.pop("render")
+    reward_fn = REWARDS[args.pop("reward")]
     torch.set_num_threads(1)
     if comparison is not None:
         run_comparison(comparison)
@@ -114,11 +168,21 @@ def main() -> None:
     if output is not None and output.exists():
         raise FileExistsError(output)
 
-    record = run_episode(method, Config(**args), max_steps=max_steps, render=render)
+    config = Config(**args)
+    if seeds is None:
+        records = [run_episode(
+            method, config, max_steps=max_steps, render=render, reward_fn=reward_fn
+        )]
+        result = records[0]
+    else:
+        records = run_seeds(
+            method, config, seeds, max_steps=max_steps, render=render, reward_fn=reward_fn
+        )
+        result = summarize_scores(records)
     if output is not None:
         output.parent.mkdir(parents=True, exist_ok=True)
         with output.open("x", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=record)
+            writer = csv.DictWriter(stream, fieldnames=records[0])
             writer.writeheader()
-            writer.writerow(record)
-    print(json.dumps(record, indent=2))
+            writer.writerows(records)
+    print(json.dumps(result, indent=2))

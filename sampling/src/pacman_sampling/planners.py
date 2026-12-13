@@ -4,9 +4,9 @@ from dataclasses import replace
 from math import ceil
 
 import torch
-from pacman_wam.envs.pacman import PacmanEnv
 from torch import Tensor
 
+from .simulator import RolloutEnv
 from .rollout import Config, Policy, Reward, State, Value, rollout, uniform_policy, zero_value
 
 
@@ -56,7 +56,9 @@ class RandomShooting(Planner):
         reward_fn: Reward | None = None,
     ):
         super().__init__(config, rollout_policy, terminal_value, reward_fn)
-        self.wam = PacmanEnv(num_envs=config.budget, device=config.device)
+        self.wam = RolloutEnv(
+            num_envs=config.budget, device=config.device, track_events=reward_fn is not None
+        )
         self.wam.reset(seed=config.seed)
 
     def plan(
@@ -91,7 +93,9 @@ class MonteCarlo(Planner):
     ):
         # Each trajectory is an independent continuation of its initial action.
         super().__init__(replace(config, repeats=1), rollout_policy, terminal_value, reward_fn)
-        self.wam = PacmanEnv(num_envs=config.budget, device=config.device)
+        self.wam = RolloutEnv(
+            num_envs=config.budget, device=config.device, track_events=reward_fn is not None
+        )
         self.wam.reset(seed=config.seed)
 
     def plan(
@@ -133,8 +137,9 @@ class CEM(Planner):
         reward_fn: Reward | None = None,
     ):
         super().__init__(config, rollout_policy, terminal_value, reward_fn)
-        self.wam = PacmanEnv(
-            num_envs=config.budget // config.iterations, device=config.device
+        self.wam = RolloutEnv(
+            num_envs=config.budget // config.iterations, device=config.device,
+            track_events=reward_fn is not None,
         )
         self.wam.reset(seed=config.seed)
 

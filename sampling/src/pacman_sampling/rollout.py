@@ -10,8 +10,8 @@ from torch import Tensor
 type State = dict[str, Tensor]
 type Policy = Callable[[State, Tensor], Tensor]
 type Value = Callable[[State], Tensor]
-# Previous state, action, next state, native score change, termination, truncation.
-type Reward = Callable[[State, Tensor, State, Tensor, Tensor, Tensor], Tensor]
+# Previous state, action, next state, event counts, termination, truncation, dt.
+type Reward = Callable[[State, Tensor, State, dict[str, Tensor], Tensor, Tensor, int], Tensor]
 
 
 @dataclass(frozen=True)
@@ -68,8 +68,9 @@ def rollout(
     Optional [B] first actions fix the MC root. A [H, A] CEM proposal
     replaces the policy. Share legal actions across consecutive repeats.
     Bootstrap at truncation or horizon, never after genuine termination.
-    reward_fn may replace native rewards with one value per row before
-    masking and discounting. Treat its batched inputs as read-only.
+    reward_fn calculates one value per row from states and event counts before
+    masking and discounting. Its final argument is dt=t+1 from the root.
+    Treat its batched inputs as read-only.
     The planner allocates wam.num_envs rows from its budget.
     Pass a persistent generator to advance action sampling between calls.
     Simulator randomness uses PyTorch's global RNG; seed it once per run.
@@ -139,7 +140,7 @@ def rollout(
 
         next_state, reward, done, truncated, info = wam.step(actions)
         if reward_fn is not None:
-            reward = reward_fn(current, actions, next_state, reward, done, truncated)
+            reward = reward_fn(current, actions, next_state, info["events"], done, truncated, t + 1)
 
         current = next_state
         allocated_transitions += batch_size

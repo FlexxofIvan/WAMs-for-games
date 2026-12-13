@@ -83,3 +83,43 @@ default and Berkeley supplies the reported score. All 14 existing tests passed.
 A one-step CPU check with a STOP-only objective changed the real score from
 +9 to −1 for each model-based planner (seed 42, budget 24), confirming separation
 of the planning objective from game scoring.
+
+Multi-seed evaluation is available through --seeds or run_seeds. It resets the
+method and simulator for each seed with otherwise identical settings, returns
+per-episode records and saves all rows when --output is supplied. JSON summaries
+include raw scores, mean, sample standard deviation (null for n=1), interpolated
+quartiles, range, win rate, mean length and total episode wall time. Existing
+single-seed CLI output is preserved. The seed list overrides Config.seed.
+Validation used all 14 existing tests and a short three-seed MC CLI run.
+
+notebooks/score_histograms.ipynb visualizes one checkpoint snapshot with three
+histogram grids and a summary table. Shared score bins and axes enable comparisons,
+and partial configurations are labeled. Notebook execution and schema validation
+passed with 1,733 episodes, 17 complete configurations and one partial configuration.
+Three figure outputs are embedded. Rerunning reloads current data. Development
+dependencies now include matplotlib, ipykernel and nbclient.
+
+Exploration reward in rewards.py is enabled by --reward exploration in demo and
+evaluation. It cancels native -1 per-turn cost, subtracts 1 for unchanged Pac-Man
+position, and replaces native -500 loss cost with -1000/sqrt(dt). dt=t+1 from
+each planning root. Food, ghost and win bonuses remain. Death is termination
+with food remaining. The engine masks inactive rows and discounts transformed
+rewards. Existing callbacks must now accept a seventh dt argument. Native
+remains the default, including in the completed sweep. All 14 existing tests and
+manual movement/inactivity/death/win/truncation calculations passed, plus a
+three-step MC CLI smoke run. No new tests added.
+
+Exploration reward also subtracts 1 for a change in Pac-Man's stored heading,
+including reversals. STOP preserves WAM heading and receives only inactivity
+cost. Manual straight/turn/reversal/STOP calculations and existing tests pass.
+
+Exploration reward is now computed directly from state changes and capture
+events. No native score is passed to custom callbacks. Their fourth argument
+is now an event dictionary; the seventh remains dt. Update older callbacks.
+simulator.RolloutEnv optionally installs EventDynamics which counts captures
+inside collision resolution before respawn, then reports events["ghosts_eaten"].
+Planners enable event tracking for custom rewards only. Native rewards remain
+the default. The adapter uses eager transitions and leaves upstream untouched.
+The current inactivity coefficient is 2 (preserved from the working code).
+Direct food/ghost/win reward calculations, two-capture respawn counting, all 14
+existing tests, and three-step runs of all planners passed. No tests added.

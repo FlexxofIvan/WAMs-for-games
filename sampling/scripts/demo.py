@@ -5,18 +5,22 @@ import torch
 from pacman_wam.envs.berkeley import BerkeleyEnv
 
 from pacman_sampling.planners import CEM, MonteCarlo, RandomBaseline, RandomShooting
-from pacman_sampling.rollout import Config
+from pacman_sampling.rollout import Config, Reward
+from pacman_sampling.rewards import REWARDS
 
 
 METHODS = {"random": RandomBaseline, "shooting": RandomShooting, "mc": MonteCarlo, "cem": CEM}
 
 
-def demo(method: str, config: Config, delay: float = 0.15, max_steps: int = 1000) -> None:
+def demo(
+    method: str, config: Config, delay: float = 0.15, max_steps: int = 1000,
+    reward_fn: Reward | None = None,
+) -> None:
     """Render one episode, executing one planned action before replanning."""
     env = BerkeleyEnv(max_episode_steps=max_steps)
     agent = None
     try:
-        agent = METHODS[method](config)
+        agent = METHODS[method](config, reward_fn=reward_fn)
         state, info = env.reset(seed=config.seed)
         env.render()
         for step in range(max_steps):
@@ -40,6 +44,7 @@ def demo(method: str, config: Config, delay: float = 0.15, max_steps: int = 1000
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--method", choices=METHODS, default="random")
+    parser.add_argument("--reward", choices=REWARDS, default="native")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--horizon", type=int, default=5)
     parser.add_argument("--budget", type=int, default=12, help="Total simulated trajectories per decision")
@@ -55,4 +60,4 @@ if __name__ == "__main__":
         seed=args.seed, horizon=args.horizon, budget=args.budget, repeats=args.repeats,
         iterations=args.iterations, elite_fraction=args.elite_fraction, smoothing=args.smoothing
     )
-    demo(args.method, config, args.delay, args.max_steps)
+    demo(args.method, config, args.delay, args.max_steps, REWARDS[args.reward])

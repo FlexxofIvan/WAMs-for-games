@@ -1,2 +1,0 @@
-method,horizon,budget,repeats,gamma,device,seed,iterations,elite_fraction,smoothing,max_steps,score,win,terminated,truncated,length,planning_ms,active_per_decision,allocated_per_decision,active_transitions,allocated_transitions,wall_seconds
-shooting,10,24,1,1.0,cpu,42,2,0.3333333333333333,0.7,1000,880.0,False,True,False,160,16.156707381242086,184.61875,218.85,29539,35016,2.6904194449998613
