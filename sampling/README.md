@@ -1,7 +1,7 @@
 # Pac-Man sampling planners
 
-Scaffold only. The completion tests deliberately raise `NotImplementedError` until
-each stage is implemented. Run from `sampling/` after `uv sync --frozen`.
+The rollout engine, random baseline and Random Shooting are implemented.
+Completion tests for unfinished stages raise `NotImplementedError`. Run from `sampling/` after `uv sync --frozen`.
 
 ```sh
 uv run pytest -v -k Interfaces
@@ -33,7 +33,13 @@ uv run python scripts/demo.py --seed 42 --delay 0.15
 ```
 
 The default method is `random`. A graphical display is required.
-After implementation, manually check `scripts/demo.py --method shooting` on a display.
+Watch Random Shooting with 24 trajectories split into 8 candidates with 3 repeats.
+
+```sh
+uv run python scripts/demo.py --method shooting --horizon 10 --budget 24 --repeats 3
+```
+
+The demo uses CPU with one PyTorch thread. Use `--max-steps` for a shorter episode.
 Run `scripts/evaluate.py --comparison results/comparison.csv` with the project Python
 for the final pilot. Verify 30 unique method/configuration/seed records and summarize
 score, win rate, length, latency and transition counts. No ranking is required.

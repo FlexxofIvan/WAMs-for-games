@@ -3,11 +3,25 @@
 The specification is in `goals.md`. The shared rollout engine and default policy/value are implemented.
 The random baseline samples uniformly over the root mask with a persistent
 seeded generator and reports zero model transitions. Its existing Berkeley
-integration check passes. The three planning algorithms and evaluation remain
-stubs. Next implement Random Shooting.
-The demo defaults to RandomBaseline, renders every state including the final
-frame, and accepts --seed and --delay. CLI help was checked; graphical
-rendering has not been verified in this session. No planner comparison results exist yet.
+integration check passes. Random Shooting now reuses a WAM of Config.budget
+rows and a persistent action generator. It averages contiguous groups of
+Config.repeats scores, selects the best candidate's first action, and exposes
+both transition counters. Assume budget is divisible by repeats and the
+effective horizon is positive. Ties select the first candidate.
+Construction seeds the WAM's global PyTorch RNG once; interleaved planners
+share simulator randomness.
+Monte Carlo, CEM and evaluation remain stubs. Next implement Monte Carlo.
+
+Random Shooting validation used the existing mean-ranking and Berkeley
+integration checks (2 passed) and a three-decision CPU smoke run with horizon 5,
+12 trajectories and 3 repeats. Each decision used 60 active/allocated
+transitions and preserved the real state. No tests were added. The evaluation
+test still fails at its unimplemented run_episode entry point.
+The demo supports random and shooting with a common rendered episode loop,
+remaining-step limits, and WAM cleanup. It defaults to CPU with one PyTorch
+thread and exposes seed, horizon, budget, repeats, max-steps and frame delay.
+CLI help and two-step episodes for both methods passed with rendering and
+sleep patched out. Graphical rendering has not been verified in this session. No planner comparison results exist yet.
 
 Validation completed with the existing Rollouts and Interfaces checks (3 passed)
 and actual CPU WAM smoke runs using 12 rows, horizon 5, repeats 3, with both

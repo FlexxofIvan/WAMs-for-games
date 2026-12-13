@@ -1,22 +1,28 @@
 import argparse
 import time
 
+import torch
 from pacman_wam.envs.berkeley import BerkeleyEnv
 
-from pacman_sampling.evaluation import run_episode
-from pacman_sampling.planners import PLANNERS, RandomBaseline
+from pacman_sampling.planners import RandomBaseline, RandomShooting
 from pacman_sampling.rollout import Config
 
 
-def random_demo(seed: int, delay: float = 0.15) -> None:
-    """Render one Berkeley episode controlled by the random baseline."""
-    env = BerkeleyEnv()
-    agent = RandomBaseline(Config(seed=seed))
+METHODS = {"random": RandomBaseline, "shooting": RandomShooting}
+
+
+def demo(method: str, config: Config, delay: float = 0.15, max_steps: int = 1000) -> None:
+    """Render one episode, executing one planned action before replanning."""
+    env = BerkeleyEnv(max_episode_steps=max_steps)
+    agent = None
     try:
-        state, info = env.reset(seed=seed)
+        agent = METHODS[method](config)
+        state, info = env.reset(seed=config.seed)
         env.render()
-        for step in range(env.max_episode_steps):
-            action = agent.plan(state, info["action_mask"])
+        for step in range(max_steps):
+            action = agent.plan(
+                state, info["action_mask"], remaining_steps=max_steps - step
+            )
             state, _, terminated, truncated, info = env.step(action)
             env.render()
             time.sleep(delay)
@@ -26,16 +32,23 @@ def random_demo(seed: int, delay: float = 0.15) -> None:
         print(f"Score {info['episode_return'].item():.0f}, length {step + 1}")
         time.sleep(2)  # Leave the final frame visible before closing.
     finally:
+        if isinstance(agent, RandomShooting):
+            agent.wam.close()
         env.close()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--method", choices=PLANNERS, default="random")
+    parser.add_argument("--method", choices=METHODS, default="random")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--delay", type=float, default=0.15, help="Seconds between random-demo frames")
+    parser.add_argument("--horizon", type=int, default=5)
+    parser.add_argument("--budget", type=int, default=12, help="Total simulated trajectories per decision")
+    parser.add_argument("--repeats", type=int, default=1, help="Realizations per candidate; must divide budget")
+    parser.add_argument("--max-steps", type=int, default=1000)
+    parser.add_argument("--delay", type=float, default=0.15, help="Seconds between frames")
     args = parser.parse_args()
-    if args.method == "random":
-        random_demo(args.seed, args.delay)
-    else:
-        run_episode(args.method, Config(seed=args.seed), render=True)
+    torch.set_num_threads(1)
+    config = Config(
+        seed=args.seed, horizon=args.horizon, budget=args.budget, repeats=args.repeats
+    )
+    demo(args.method, config, args.delay, args.max_steps)
