@@ -1,0 +1,22 @@
+[project]
+name = "pacman-sampling"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Roman Tsiniavskii", email = "roma11102004@yandex.ru" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pacman-wam",
+]
+
+[project.scripts]
+pacman-sampling = "pacman_sampling:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+pacman-wam = { git = "https://github.com/FlexxofIvan/WAMs-for-games.git", rev = "328c983f4b989f647e2dbc48eb80e4a2abd497f0" }
