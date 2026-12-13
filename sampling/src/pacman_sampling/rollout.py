@@ -3,13 +3,15 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from pacman_wam.envs.pacman import PacmanEnv
 import torch
+from pacman_wam.envs.pacman import PacmanEnv
 from torch import Tensor
 
 type State = dict[str, Tensor]
 type Policy = Callable[[State, Tensor], Tensor]
 type Value = Callable[[State], Tensor]
+# Previous state, action, next state, native score change, termination, truncation.
+type Reward = Callable[[State, Tensor, State, Tensor, Tensor, Tensor], Tensor]
 
 
 @dataclass(frozen=True)
@@ -55,6 +57,7 @@ def rollout(
     *,
     rollout_policy: Policy = uniform_policy,
     terminal_value: Value = zero_value,
+    reward_fn: Reward | None = None,
     first_actions: Tensor | None = None,
     proposal: Tensor | None = None,
     remaining_steps: int | None = None,
@@ -65,7 +68,9 @@ def rollout(
     Optional [B] first actions fix the MC root. A [H, A] CEM proposal
     replaces the policy. Share legal actions across consecutive repeats.
     Bootstrap at truncation or horizon, never after genuine termination.
-    B comes from wam.num_envs; budget is allocated by the planner.
+    reward_fn may replace native rewards with one value per row before
+    masking and discounting. Treat its batched inputs as read-only.
+    The planner allocates wam.num_envs rows from its budget.
     Pass a persistent generator to advance action sampling between calls.
     Simulator randomness uses PyTorch's global RNG; seed it once per run.
     With repeats, the first surviving state guides the shared candidate actions.
@@ -80,13 +85,9 @@ def rollout(
         generator = torch.Generator(device=device).manual_seed(config.seed)
 
     # Clone the root so adapters and simulator initialization cannot alias it.
-    current, info = wam.set_state({k: v.clone() for k, v in state.items()})
+    current, _ = wam.set_state({k: v.clone() for k, v in state.items()})
     current = {k: v.expand(batch_size, *v.shape[1:]) for k, v in current.items()}
-    mask = info["action_mask"].to(device=device, dtype=torch.bool)
-    root_mask = torch.as_tensor(action_mask, device=device, dtype=torch.bool)
-    if root_mask.ndim == 1:
-        root_mask = root_mask.unsqueeze(0)
-    mask = root_mask.expand_as(mask)
+    mask = action_mask.to(device=device, dtype=torch.bool).expand(batch_size, -1)
 
     if proposal is not None:
         proposal = proposal.to(device=device)
@@ -98,17 +99,19 @@ def rollout(
     lengths = torch.zeros(batch_size, device=device, dtype=torch.long)
     terminated = torch.zeros(batch_size, device=device, dtype=torch.bool)
     active = torch.ones_like(terminated)
-    active_transitions = 0
     allocated_transitions = 0
     horizon = config.horizon if remaining_steps is None else min(config.horizon, remaining_steps)
+
+    group_starts = torch.arange(0, batch_size, repeats, device=device)
 
     for t in range(horizon):
         if not active.any():
             break
+
         grouped_active = active.reshape(-1, repeats)
         # Use the first surviving realization to guide each shared sequence.
         representative = grouped_active.long().argmax(dim=1)
-        rows = torch.arange(batch_size // repeats, device=device) * repeats + representative
+        rows = group_starts + representative
         group_mask = mask[rows]
         grouped_masks = mask.reshape(-1, repeats, mask.shape[1])
         mismatch = (grouped_masks != group_mask[:, None]).any(dim=-1)
@@ -125,15 +128,21 @@ def rollout(
                 weights = proposal[t].expand_as(group_mask)
             weights = weights.to(device=device).masked_fill(~group_mask, 0)
             # Finished candidates still occupy rows in the simulator batch.
-            weights = torch.where(grouped_active.any(dim=1)[:, None], weights, group_mask.float())
-            actions = torch.multinomial(weights, 1, generator=generator).flatten().repeat_interleave(repeats)
+            surviving = grouped_active.any(dim=1, keepdim=True)
+            weights = torch.where(surviving, weights, group_mask.float())
+            sampled = torch.multinomial(weights, 1, generator=generator)
+            actions = sampled.flatten().repeat_interleave(repeats)
 
         # Frozen rows use their simulator mask, while histories retain -1.
         actions = torch.where(active, actions, mask.long().argmax(dim=1))
         history[:, t] = torch.where(active, actions, -1)
-        active_transitions += int(active.sum().item())
+
+        next_state, reward, done, truncated, info = wam.step(actions)
+        if reward_fn is not None:
+            reward = reward_fn(current, actions, next_state, reward, done, truncated)
+
+        current = next_state
         allocated_transitions += batch_size
-        current, reward, done, truncated, info = wam.step(actions)
         returns += config.gamma ** t * torch.where(active, reward, 0)
         lengths += active.long()
         terminated |= active & done
@@ -146,4 +155,4 @@ def rollout(
         values = terminal_value(final_state)
         returns[continuing] += config.gamma ** lengths[continuing] * values
 
-    return RolloutResult(returns, history, active_transitions, allocated_transitions)
+    return RolloutResult(returns, history, int(lengths.sum().item()), allocated_transitions)

@@ -76,3 +76,10 @@ Pilot defaults are seeds 42–44, (horizon, total trajectories) = (5,12), (10,12
 (10,24), plus one baseline per seed. Use one CPU thread, 1000 real steps maximum,
 and Config defaults otherwise. Single-realization candidate scores are noisy.
 Record provisional scientific observations only after evaluation.
+
+Optional reward_fn is shared by rollout, all model-based planners and
+run_episode. See README for the batched Python interface. Native score is the
+default and Berkeley supplies the reported score. All 14 existing tests passed.
+A one-step CPU check with a STOP-only objective changed the real score from
++9 to −1 for each model-based planner (seed 42, budget 24), confirming separation
+of the planning objective from game scoring.

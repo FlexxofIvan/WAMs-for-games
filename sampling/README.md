@@ -83,3 +83,26 @@ Use a value strictly between 0 and 1 to retain support for all legal sequences.
 Timesteps with no surviving elite actions retain their previous distribution.
 CEM uses its own proposal and ignores the optional rollout policy.
 With repeats=1, candidate evaluation uses a single stochastic realization.
+
+### Custom planning rewards
+
+By default all planners use the WAM score change. For an experimental objective,
+pass a named Python function to a planner, rollout, or run_episode. For example,
+to cancel the one-point cost per simulated step:
+
+```python
+from pacman_sampling.evaluation import run_episode
+from pacman_sampling.rollout import Config
+
+def no_step_cost(state, actions, next_state, reward, terminated, truncated):
+    return reward + 1.0
+
+row = run_episode("mc", Config(seed=42), reward_fn=no_step_cost)
+```
+
+Return one value per trajectory on the input device. Treat inputs as read-only.
+The engine masks inactive rows and applies gamma. The flags come from the WAM,
+so a planning horizon or external step limit can end a rollout without a
+truncation flag. Use consistent units for any terminal value. Berkeley always
+scores the real game. The record includes the function name in
+`planning_reward`. Save any custom parameters separately. The CLI uses native rewards.

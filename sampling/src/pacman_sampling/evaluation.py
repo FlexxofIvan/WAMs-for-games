@@ -4,18 +4,23 @@ import argparse
 import csv
 import json
 from dataclasses import asdict
+from pathlib import Path
 from time import perf_counter
 
 import torch
 from pacman_wam.envs.berkeley import BerkeleyEnv
-from pathlib import Path
 
 from .planners import PLANNERS
-from .rollout import Config
+from .rollout import Config, Reward
 
 
 def run_episode(
-    method: str, config: Config, *, max_steps: int = 1000, render: bool = False
+    method: str,
+    config: Config,
+    *,
+    max_steps: int = 1000,
+    render: bool = False,
+    reward_fn: Reward | None = None,
 ) -> dict:
     """Return one flat record with configuration, outcomes and decision costs."""
     started = perf_counter()
@@ -27,7 +32,7 @@ def run_episode(
     try:
         # The WAM uses the global PyTorch RNG for ghost transitions.
         torch.manual_seed(config.seed)
-        agent = PLANNERS[method](config)
+        agent = PLANNERS[method](config, reward_fn=reward_fn)
         state, info = env.reset(seed=config.seed)
         if render:
             env.render()
@@ -55,6 +60,8 @@ def run_episode(
         win = bool(terminated.item() and not state["map"][:, 1].bool().any())
         record = {
             "method": method,
+            "planning_reward": getattr(reward_fn, "__name__", type(reward_fn).__name__)
+            if reward_fn is not None and method != "random" else "native",
             **asdict(agent.config),
             "max_steps": max_steps,
             "score": float(info["episode_return"].item()),
@@ -102,14 +109,16 @@ def main() -> None:
     torch.set_num_threads(1)
     if comparison is not None:
         run_comparison(comparison)
-    elif output is None:
-        print(json.dumps(run_episode(method, Config(**args), max_steps=max_steps, render=render), indent=2))
-    else:
+        return
+
+    if output is not None and output.exists():
+        raise FileExistsError(output)
+
+    record = run_episode(method, Config(**args), max_steps=max_steps, render=render)
+    if output is not None:
         output.parent.mkdir(parents=True, exist_ok=True)
-        # Reserve a new path before running an episode to avoid overwriting data.
         with output.open("x", newline="") as stream:
-            record = run_episode(method, Config(**args), max_steps=max_steps, render=render)
             writer = csv.DictWriter(stream, fieldnames=record)
             writer.writeheader()
             writer.writerow(record)
-        print(json.dumps(record, indent=2))
+    print(json.dumps(record, indent=2))

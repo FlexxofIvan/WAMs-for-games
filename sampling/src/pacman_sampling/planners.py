@@ -7,7 +7,7 @@ import torch
 from pacman_wam.envs.pacman import PacmanEnv
 from torch import Tensor
 
-from .rollout import Config, Policy, State, Value, rollout, uniform_policy, zero_value
+from .rollout import Config, Policy, Reward, State, Value, rollout, uniform_policy, zero_value
 
 
 class Planner:
@@ -16,10 +16,13 @@ class Planner:
         config: Config,
         rollout_policy: Policy = uniform_policy,
         terminal_value: Value = zero_value,
+        reward_fn: Reward | None = None,
     ):
         self.config = config
         self.rollout_policy = rollout_policy
         self.terminal_value = terminal_value
+        self.reward_fn = reward_fn
+        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
         self.active_transitions = 0
         self.allocated_transitions = 0
 
@@ -33,22 +36,13 @@ class Planner:
 class RandomBaseline(Planner):
     """Sample a legal action independently of Berkeley's ghost RNG."""
 
-    def __init__(
-        self,
-        config: Config,
-        rollout_policy: Policy = uniform_policy,
-        terminal_value: Value = zero_value,
-    ):
-        super().__init__(config, rollout_policy, terminal_value)
-        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
-
     def plan(
         self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
     ) -> int:
-        probabilities = action_mask.to(device=self.config.device, dtype=torch.float32).reshape(-1)
+        weights = action_mask.flatten().to(self.config.device, dtype=torch.float32)
         self.active_transitions = 0
         self.allocated_transitions = 0
-        return int(torch.multinomial(probabilities, 1, generator=self.generator).item())
+        return int(torch.multinomial(weights, 1, generator=self.generator).item())
 
 
 class RandomShooting(Planner):
@@ -59,11 +53,11 @@ class RandomShooting(Planner):
         config: Config,
         rollout_policy: Policy = uniform_policy,
         terminal_value: Value = zero_value,
+        reward_fn: Reward | None = None,
     ):
-        super().__init__(config, rollout_policy, terminal_value)
+        super().__init__(config, rollout_policy, terminal_value, reward_fn)
         self.wam = PacmanEnv(num_envs=config.budget, device=config.device)
         self.wam.reset(seed=config.seed)
-        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
 
     def plan(
         self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
@@ -75,6 +69,7 @@ class RandomShooting(Planner):
             self.config,
             rollout_policy=self.rollout_policy,
             terminal_value=self.terminal_value,
+            reward_fn=self.reward_fn,
             remaining_steps=remaining_steps,
             generator=self.generator,
         )
@@ -92,12 +87,12 @@ class MonteCarlo(Planner):
         config: Config,
         rollout_policy: Policy = uniform_policy,
         terminal_value: Value = zero_value,
+        reward_fn: Reward | None = None,
     ):
         # Each trajectory is an independent continuation of its initial action.
-        super().__init__(replace(config, repeats=1), rollout_policy, terminal_value)
+        super().__init__(replace(config, repeats=1), rollout_policy, terminal_value, reward_fn)
         self.wam = PacmanEnv(num_envs=config.budget, device=config.device)
         self.wam.reset(seed=config.seed)
-        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
 
     def plan(
         self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
@@ -111,6 +106,7 @@ class MonteCarlo(Planner):
             self.config,
             rollout_policy=self.rollout_policy,
             terminal_value=self.terminal_value,
+            reward_fn=self.reward_fn,
             first_actions=starts,
             remaining_steps=remaining_steps,
             generator=self.generator,
@@ -134,13 +130,13 @@ class CEM(Planner):
         config: Config,
         rollout_policy: Policy = uniform_policy,
         terminal_value: Value = zero_value,
+        reward_fn: Reward | None = None,
     ):
-        super().__init__(config, rollout_policy, terminal_value)
+        super().__init__(config, rollout_policy, terminal_value, reward_fn)
         self.wam = PacmanEnv(
             num_envs=config.budget // config.iterations, device=config.device
         )
         self.wam.reset(seed=config.seed)
-        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
 
     @torch.inference_mode()
     def plan(
@@ -165,18 +161,21 @@ class CEM(Planner):
                 action_mask,
                 config,
                 terminal_value=self.terminal_value,
+                reward_fn=self.reward_fn,
                 proposal=proposal,
                 remaining_steps=remaining_steps,
                 generator=self.generator,
             )
             self.active_transitions += result.active_transitions
             self.allocated_transitions += result.allocated_transitions
+
             means = result.returns.reshape(candidates, config.repeats).mean(dim=1)
             # Shared actions agree in active replicas. Recover later actions
             # from survivors if another replica terminated earlier (-1 padding).
             actions = result.actions.reshape(
                 candidates, config.repeats, config.horizon
             ).max(dim=1).values
+
             candidate = int(means.argmax().item())
             score = float(means[candidate].item())
             if score > best_return:
