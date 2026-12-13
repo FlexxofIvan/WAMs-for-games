@@ -1,0 +1,20 @@
+common:
+  layout: src/pacman_wam/third_party/multiagent/layouts/originalClassic.lay
+  num_ghosts: 4
+  epsilon: 0.2
+  prob_attack: 0.8
+  prob_scared_flee: 0.8
+
+train:
+  num_episodes: 100
+  pacman_policy: reflex
+  max_steps: 1000
+  seed: 42
+  output: data/smoke/train
+
+validation:
+  num_episodes: 20
+  pacman_policy: reflex
+  max_steps: 1000
+  seed: 43
+  output: data/smoke/validation

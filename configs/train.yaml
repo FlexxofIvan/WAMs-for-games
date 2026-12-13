@@ -1,0 +1,53 @@
+seed: 42
+
+model:
+  _target_: pacman_wam.models.pacman.object_only.ObjectOnlyModel
+  object_hidden_dim: 16
+  object_dim: 16
+  action_head_hidden_dim: 8
+  use_backbone: false
+  dropout: 0.1
+
+data:
+  train_path: data/pacman_v2/train
+  val_path: data/pacman_v2/validation
+
+dataloader:
+  batch_size: 256
+  num_workers: 2
+  pin_memory: true
+  multiprocessing_context: spawn
+  persistent_workers: true
+
+optimizer:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  min_learning_rate: 0.00001
+
+trainer:
+  max_epochs: 50
+  accelerator: gpu
+  devices: 1
+  precision: 32-true
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+
+objective:
+  prob_attack: 0.8
+  prob_scared_flee: 0.8
+
+checkpoint:
+  monitor: val/loss
+  mode: min
+  save_top_k: 1
+  save_last: true
+
+logging:
+  name: object_only_nano
+  save_dir: outputs
+
+resume: null
+
+hydra:
+  job:
+    chdir: false
