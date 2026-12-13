@@ -1,8 +1,13 @@
 # Sampling planner handoff
 
 The specification is in `goals.md`. The shared rollout engine and default policy/value are implemented.
-Planner and evaluation interfaces remain stubs. Next implement the random
-baseline and Random Shooting. No planner comparison results exist yet.
+The random baseline samples uniformly over the root mask with a persistent
+seeded generator and reports zero model transitions. Its existing Berkeley
+integration check passes. The three planning algorithms and evaluation remain
+stubs. Next implement Random Shooting.
+The demo defaults to RandomBaseline, renders every state including the final
+frame, and accepts --seed and --delay. CLI help was checked; graphical
+rendering has not been verified in this session. No planner comparison results exist yet.
 
 Validation completed with the existing Rollouts and Interfaces checks (3 passed)
 and actual CPU WAM smoke runs using 12 rows, horizon 5, repeats 3, with both

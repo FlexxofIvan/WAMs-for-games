@@ -26,7 +26,13 @@ The algorithm tests cover individual calculations. Run Integration as well to ch
 .venv/bin/python scripts/demo.py --help
 ```
 
-The original random demo remains available via `scripts/demo.py` without arguments.
+Watch the implemented random baseline play one episode with Berkeley's renderer.
+
+```sh
+uv run python scripts/demo.py --seed 42 --delay 0.15
+```
+
+The default method is `random`. A graphical display is required.
 After implementation, manually check `scripts/demo.py --method shooting` on a display.
 Run `scripts/evaluate.py --comparison results/comparison.csv` with the project Python
 for the final pilot. Verify 30 unique method/configuration/seed records and summarize

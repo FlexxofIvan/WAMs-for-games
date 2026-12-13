@@ -1,5 +1,6 @@
 """Receding-horizon planners. Only the caller steps the real environment."""
 
+import torch
 from torch import Tensor
 
 from .rollout import Config, Policy, State, Value, uniform_policy, zero_value
@@ -27,6 +28,24 @@ class Planner:
 
 class RandomBaseline(Planner):
     """Sample a legal action independently of Berkeley's ghost RNG."""
+
+    def __init__(
+        self,
+        config: Config,
+        rollout_policy: Policy = uniform_policy,
+        terminal_value: Value = zero_value,
+    ):
+        super().__init__(config, rollout_policy, terminal_value)
+        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
+
+    def plan(
+        self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
+    ) -> int:
+        probabilities = action_mask.to(device=self.config.device, dtype=torch.float32).reshape(-1)
+        self.active_transitions = 0
+        self.allocated_transitions = 0
+        return int(torch.multinomial(probabilities, 1, generator=self.generator).item())
+
 
 
 class RandomShooting(Planner):
