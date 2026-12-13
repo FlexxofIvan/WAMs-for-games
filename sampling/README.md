@@ -1,7 +1,7 @@
 # Pac-Man sampling planners
 
-The rollout engine, random baseline and Random Shooting are implemented.
-Completion tests for unfinished stages raise `NotImplementedError`. Run from `sampling/` after `uv sync --frozen`.
+The rollout engine, random baseline, Random Shooting, Monte Carlo, CEM and single-episode evaluation are implemented.
+Run from `sampling/` after `uv sync --frozen`.
 
 ```sh
 uv run pytest -v -k Interfaces
@@ -39,7 +39,47 @@ Watch Random Shooting with 24 trajectories split into 8 candidates with 3 repeat
 uv run python scripts/demo.py --method shooting --horizon 10 --budget 24 --repeats 3
 ```
 
+Watch Monte Carlo action evaluation with 24 trajectories balanced across legal starts.
+
+```sh
+uv run python scripts/demo.py --method mc --horizon 10 --budget 24
+```
+
+Monte Carlo uses independent continuations and ignores `--repeats`. Its budget
+must cover every legal initial action.
 The demo uses CPU with one PyTorch thread. Use `--max-steps` for a shorter episode.
-Run `scripts/evaluate.py --comparison results/comparison.csv` with the project Python
-for the final pilot. Verify 30 unique method/configuration/seed records and summarize
+Evaluate one episode and save a new CSV.
+
+```sh
+uv run python scripts/evaluate.py --method mc --horizon 10 --budget 24 --seed 42 --output results/mc_seed42.csv
+```
+
+Use `--max-steps 20` for a short check. Output paths must be new.
+JSON is printed to stdout. Planning latency is mean milliseconds per decision,
+and transition counts include both totals and per-decision averages.
+Wall time includes setup and cleanup, plus rendering when requested. CPU CLI
+execution uses one PyTorch thread. MC records its effective repeats=1 setting.
+
+The full `--comparison results/comparison.csv` runner is still unimplemented. Verify 30 unique method/configuration/seed records and summarize
 score, win rate, length, latency and transition counts. No ranking is required.
+
+Watch CEM or evaluate it on CPU.
+
+```sh
+uv run python scripts/demo.py --method cem --horizon 10 --budget 96 --iterations 4 --repeats 3
+uv run python scripts/evaluate.py --method cem --horizon 10 --budget 96 --iterations 4 --repeats 3 --max-steps 20
+```
+
+CEM divides the total trajectory budget equally across iterations. The budget
+must be divisible by `iterations * repeats`. For the example above, each
+iteration evaluates 8 candidates with 3 realizations each, using at most
+960 model transitions per decision across all iterations.
+Proposal probabilities start uniform at each real decision, are masked to legal
+actions during rollout, and use executed elite actions for updates.
+The best evaluated candidate across iterations supplies the selected action.
+`--elite-fraction` defaults to 1/3, rounded up to at least one elite.
+`--smoothing` is the weight of the elite frequencies, default 0.7.
+Use a value strictly between 0 and 1 to retain support for all legal sequences.
+Timesteps with no surviving elite actions retain their previous distribution.
+CEM uses its own proposal and ignores the optional rollout policy.
+With repeats=1, candidate evaluation uses a single stochastic realization.

@@ -4,11 +4,11 @@ import time
 import torch
 from pacman_wam.envs.berkeley import BerkeleyEnv
 
-from pacman_sampling.planners import RandomBaseline, RandomShooting
+from pacman_sampling.planners import CEM, MonteCarlo, RandomBaseline, RandomShooting
 from pacman_sampling.rollout import Config
 
 
-METHODS = {"random": RandomBaseline, "shooting": RandomShooting}
+METHODS = {"random": RandomBaseline, "shooting": RandomShooting, "mc": MonteCarlo, "cem": CEM}
 
 
 def demo(method: str, config: Config, delay: float = 0.15, max_steps: int = 1000) -> None:
@@ -32,7 +32,7 @@ def demo(method: str, config: Config, delay: float = 0.15, max_steps: int = 1000
         print(f"Score {info['episode_return'].item():.0f}, length {step + 1}")
         time.sleep(2)  # Leave the final frame visible before closing.
     finally:
-        if isinstance(agent, RandomShooting):
+        if isinstance(agent, (RandomShooting, MonteCarlo, CEM)):
             agent.wam.close()
         env.close()
 
@@ -43,12 +43,16 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--horizon", type=int, default=5)
     parser.add_argument("--budget", type=int, default=12, help="Total simulated trajectories per decision")
-    parser.add_argument("--repeats", type=int, default=1, help="Realizations per candidate; must divide budget")
+    parser.add_argument("--repeats", type=int, default=1, help="Realizations per candidate for shooting/CEM; ignored by mc")
+    parser.add_argument("--iterations", type=int, default=2)
+    parser.add_argument("--elite-fraction", type=float, default=1 / 3)
+    parser.add_argument("--smoothing", type=float, default=0.7)
     parser.add_argument("--max-steps", type=int, default=1000)
     parser.add_argument("--delay", type=float, default=0.15, help="Seconds between frames")
     args = parser.parse_args()
     torch.set_num_threads(1)
     config = Config(
-        seed=args.seed, horizon=args.horizon, budget=args.budget, repeats=args.repeats
+        seed=args.seed, horizon=args.horizon, budget=args.budget, repeats=args.repeats,
+        iterations=args.iterations, elite_fraction=args.elite_fraction, smoothing=args.smoothing
     )
     demo(args.method, config, args.delay, args.max_steps)

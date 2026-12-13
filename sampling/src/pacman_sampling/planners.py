@@ -1,5 +1,8 @@
 """Receding-horizon planners. Only the caller steps the real environment."""
 
+from dataclasses import replace
+from math import ceil
+
 import torch
 from pacman_wam.envs.pacman import PacmanEnv
 from torch import Tensor
@@ -82,11 +85,111 @@ class RandomShooting(Planner):
 
 
 class MonteCarlo(Planner):
-    """Compare mean returns under balanced legal initial actions, repeats=1."""
+    """Compare legal starts using independent policy continuations, repeats=1."""
+
+    def __init__(
+        self,
+        config: Config,
+        rollout_policy: Policy = uniform_policy,
+        terminal_value: Value = zero_value,
+    ):
+        # Each trajectory is an independent continuation of its initial action.
+        super().__init__(replace(config, repeats=1), rollout_policy, terminal_value)
+        self.wam = PacmanEnv(num_envs=config.budget, device=config.device)
+        self.wam.reset(seed=config.seed)
+        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
+
+    def plan(
+        self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
+    ) -> int:
+        mask = action_mask.to(device=self.config.device).reshape(-1)
+        starts = initial_actions(mask, self.config.budget)
+        result = rollout(
+            self.wam,
+            state,
+            action_mask,
+            self.config,
+            rollout_policy=self.rollout_policy,
+            terminal_value=self.terminal_value,
+            first_actions=starts,
+            remaining_steps=remaining_steps,
+            generator=self.generator,
+        )
+        self.active_transitions = result.active_transitions
+        self.allocated_transitions = result.allocated_transitions
+
+        legal = mask.nonzero().flatten()
+        counts = torch.bincount(starts, minlength=mask.numel())
+        totals = torch.zeros(mask.numel(), device=result.returns.device)
+        totals.scatter_add_(0, starts, result.returns)
+        mean_returns = totals[legal] / counts[legal]
+        return int(legal[mean_returns.argmax()].item())
 
 
 class CEM(Planner):
-    """Fit categorical proposals and return the best evaluated first action."""
+    """Split the trajectory budget equally across CEM iterations and repeats."""
+
+    def __init__(
+        self,
+        config: Config,
+        rollout_policy: Policy = uniform_policy,
+        terminal_value: Value = zero_value,
+    ):
+        super().__init__(config, rollout_policy, terminal_value)
+        self.wam = PacmanEnv(
+            num_envs=config.budget // config.iterations, device=config.device
+        )
+        self.wam.reset(seed=config.seed)
+        self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
+
+    @torch.inference_mode()
+    def plan(
+        self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
+    ) -> int:
+        config = self.config
+        num_actions = action_mask.numel()
+        proposal = torch.full(
+            (config.horizon, num_actions), 1 / num_actions, device=config.device
+        )
+        candidates = self.wam.num_envs // config.repeats
+        num_elites = max(1, ceil(candidates * config.elite_fraction))
+        best_return = -float("inf")
+        best_action = 0
+        self.active_transitions = 0
+        self.allocated_transitions = 0
+
+        for _ in range(config.iterations):
+            result = rollout(
+                self.wam,
+                state,
+                action_mask,
+                config,
+                terminal_value=self.terminal_value,
+                proposal=proposal,
+                remaining_steps=remaining_steps,
+                generator=self.generator,
+            )
+            self.active_transitions += result.active_transitions
+            self.allocated_transitions += result.allocated_transitions
+            means = result.returns.reshape(candidates, config.repeats).mean(dim=1)
+            # Shared actions agree in active replicas. Recover later actions
+            # from survivors if another replica terminated earlier (-1 padding).
+            actions = result.actions.reshape(
+                candidates, config.repeats, config.horizon
+            ).max(dim=1).values
+            candidate = int(means.argmax().item())
+            score = float(means[candidate].item())
+            if score > best_return:
+                best_return = score
+                best_action = int(actions[candidate, 0].item())
+
+            elite_indices = means.topk(num_elites).indices
+            proposal = update_proposal(
+                proposal, actions[elite_indices], config.smoothing
+            )
+
+        self.proposal = proposal
+        return best_action
 
 
 def best_sequence(returns: Tensor, repeats: int) -> int:
@@ -96,13 +199,22 @@ def best_sequence(returns: Tensor, repeats: int) -> int:
 
 
 def initial_actions(action_mask: Tensor, budget: int) -> Tensor:
-    """Allocate [budget] legal MC starts with counts differing by at most one."""
-    raise NotImplementedError
+    """Cycle legal starts in native order; assume budget covers all legal actions."""
+    legal = action_mask.reshape(-1).nonzero().flatten()
+    indices = torch.arange(budget, device=legal.device) % legal.numel()
+    return legal[indices]
 
 
 def update_proposal(proposal: Tensor, elites: Tensor, smoothing: float) -> Tensor:
     """Blend [H, A] proposal with [K, H] elite frequencies, ignoring -1 padding."""
-    raise NotImplementedError
+    valid = elites >= 0
+    counts = torch.zeros_like(proposal)
+    counts.scatter_add_(1, elites.clamp_min(0).T, valid.T.to(proposal.dtype))
+    totals = counts.sum(dim=1, keepdim=True)
+    frequencies = counts / totals.clamp_min(1)
+    frequencies = torch.where(totals > 0, frequencies, proposal)
+    updated = (1 - smoothing) * proposal + smoothing * frequencies
+    return updated / updated.sum(dim=1, keepdim=True)
 
 
 PLANNERS = {

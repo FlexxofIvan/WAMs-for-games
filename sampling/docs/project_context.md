@@ -10,14 +10,41 @@ both transition counters. Assume budget is divisible by repeats and the
 effective horizon is positive. Ties select the first candidate.
 Construction seeds the WAM's global PyTorch RNG once; interleaved planners
 share simulator randomness.
-Monte Carlo, CEM and evaluation remain stubs. Next implement Monte Carlo.
+Monte Carlo now cycles legal initial actions in native order, giving counts
+differing by at most one, then selects the highest mean return under independent
+policy continuations. Assume budget covers every legal action. Any Config.repeats
+setting is replaced with 1 for MC. Ties select the lowest native action index.
+It reuses the WAM and generator and exposes both transition counters.
+CEM is implemented. Its total budget is split equally across iterations,
+with budget divisible by iterations * repeats. Each decision starts uniform.
+Elite selection uses mean candidate returns and ceil(elite_fraction * candidates),
+at least one elite. Elite actions are recovered from surviving replicas so an
+early death of one replica does not discard actions executed by another.
+Updates ignore -1 padding and keep previous probabilities at empty timesteps.
+Smoothing weights elite frequencies, with 0 < smoothing < 1 assumed to retain
+legal support. The best evaluated first action across iterations is returned.
+The final distribution is available as agent.proposal. All iteration/repeat
+work is included in counters. The optional rollout policy is ignored by CEM.
+All 14 existing tests passed. Repeated-candidate CEM CLI and demo smoke runs
+passed with short episodes. Demo rendering was patched out. No tests added.
+The comparison runner remains unimplemented.
+Single-episode evaluation now works for all four methods, using remaining
+real steps to cap planning. It records config, outcome, length, mean planning
+latency in milliseconds, total and mean active/allocated transitions, and
+wall seconds including construction and cleanup. Win means genuine termination
+with no remaining food in the Berkeley observation. CLI uses one CPU thread,
+prints JSON, and optionally writes a new CSV via --output. No overwrites.
+The three existing implemented-method evaluation checks passed, alongside a
+three-step MC CLI smoke run. No tests added.
+Existing balanced-allocation and MC integration checks passed (2 tests), as did
+a three-step MC demo smoke run with rendering and sleep disabled. No tests added.
 
 Random Shooting validation used the existing mean-ranking and Berkeley
 integration checks (2 passed) and a three-decision CPU smoke run with horizon 5,
 12 trajectories and 3 repeats. Each decision used 60 active/allocated
 transitions and preserved the real state. No tests were added. The evaluation
-test still fails at its unimplemented run_episode entry point.
-The demo supports random and shooting with a common rendered episode loop,
+entry point now passes its existing checks for all methods.
+The demo supports random, shooting, mc and cem with a common rendered episode loop,
 remaining-step limits, and WAM cleanup. It defaults to CPU with one PyTorch
 thread and exposes seed, horizon, budget, repeats, max-steps and frame delay.
 CLI help and two-step episodes for both methods passed with rendering and
