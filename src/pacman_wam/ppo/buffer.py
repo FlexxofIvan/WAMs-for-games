@@ -34,7 +34,7 @@ class RolloutBuffer:
         self.returns = self.advantages + self.values
 
     def minibatches(self, batch_size: int, normalize_adv: bool = True,
-                    future_actions: bool = False) -> Iterator[dict[str, torch.Tensor]]:
+                    future_actions: bool = False, future_horizon: int | None = None) -> Iterator[dict[str, torch.Tensor]]:
         total = self.T * self.N
         adv = self.advantages.reshape(total)
         if normalize_adv:
@@ -48,13 +48,15 @@ class RolloutBuffer:
             "values": self.values.reshape(total),
             "advantages": adv,
         }
-        if future_actions:
-            # Ignore future actions after a reset or outside this rollout.
-            targets = torch.full((self.T, self.N, 2), -100, dtype=torch.long, device=self.device)
-            targets[:-1, :, 0] = self.actions[1:].masked_fill(self.dones[:-1].bool(), -100)
-            crossed_end = self.dones[:-2].bool() | self.dones[1:-1].bool()
-            targets[:-2, :, 1] = self.actions[2:].masked_fill(crossed_end, -100)
-            flat["future_actions"] = targets.reshape(total, 2)
+        horizon = (2 if future_actions else 0) if future_horizon is None else future_horizon
+        if horizon:
+            # An action belongs to the episode that was active before its transition.
+            episode = self.dones.long().cumsum(0) - self.dones.long()
+            targets = self.actions.new_full((self.T, self.N, horizon), -100)
+            for offset in range(1, min(self.T, horizon + 1)):
+                crossed_reset = episode[offset:] != episode[:-offset]
+                targets[:-offset, :, offset - 1] = self.actions[offset:].masked_fill(crossed_reset, -100)
+            flat["future_actions"] = targets.reshape(total, horizon)
         perm = torch.randperm(total, device=self.device)
         for start in range(0, total, batch_size):
             idx = perm[start:start + batch_size]

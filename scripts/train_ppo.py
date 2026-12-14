@@ -14,7 +14,7 @@ import torch
 import torch.nn.functional as F
 
 from pacman_wam.ppo.buffer import RolloutBuffer
-from pacman_wam.ppo.models import ActorCritic
+from pacman_wam.ppo.models import ActorCritic, prediction_horizon
 from pacman_wam.ppo.obs import NUM_ACTIONS, NUM_CHANNELS, encode_obs
 
 
@@ -48,7 +48,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--ghost-features", action="store_true", help="encode ghost heading and expiring scare timers")
     p.add_argument("--profile-env", action="store_true", help="time environment calls with CUDA synchronization")
     p.add_argument("--future-actions", action="store_true", help="predict the next two rollout actions as auxiliary targets")
-    return p.parse_args()
+    p.add_argument("--future-horizon", type=int, help="predict rollout actions at offsets 1 through H")
+    args = p.parse_args()
+    if args.future_horizon is not None and not 1 <= args.future_horizon < args.rollout_steps:
+        p.error("--future-horizon must be positive and smaller than --rollout-steps")
+    return args
 
 
 class _NullWriter:  # fallback if tensorboard is not installed
@@ -82,24 +86,34 @@ def main() -> None:
     checkpoint = None
     if args.init_from:
         checkpoint = torch.load(args.init_from, map_location="cpu", weights_only=True)
-        args.future_actions |= checkpoint["args"].get("future_actions", False)
         args.ghost_features |= checkpoint["args"].get("ghost_features", False)
         if checkpoint["args"]["upscale"] != args.upscale:
             raise ValueError("--upscale must match the source checkpoint")
+    old_horizon = prediction_horizon(checkpoint["args"]) if checkpoint else 0
+    if args.future_horizon is None:
+        args.future_horizon = old_horizon or (2 if args.future_actions else 0)
+    args.future_actions = bool(args.future_horizon)
     encode = partial(encode_obs, ghost_features=args.ghost_features)
     obs = encode(obs_dict)
     mask = info["action_mask"].clone()
     _, C, H, W = obs.shape
 
-    model = ActorCritic(C, H, W, NUM_ACTIONS, upscale=args.upscale, future_actions=args.future_actions).to(device)
+    model = ActorCritic(C, H, W, NUM_ACTIONS, upscale=args.upscale, future_horizon=args.future_horizon).to(device)
     if checkpoint is not None:
         weights = checkpoint["model"]
         kernel = weights["conv.0.weight"]
         if args.ghost_features and kernel.shape[1] == NUM_CHANNELS:
             # Preserve the old policy exactly until the new channels learn weights.
             weights["conv.0.weight"] = F.pad(kernel, (0, 0, 0, 0, 0, C - NUM_CHANNELS))
-        if args.future_actions and not checkpoint["args"].get("future_actions", False):
-            weights.update({k: v for k, v in model.state_dict().items() if k.startswith("future_actor.")})
+        if args.future_horizon != old_horizon:
+            # Keep rows for shared offsets; extra rows retain their fresh initialization.
+            shared_rows = min(old_horizon, args.future_horizon) * NUM_ACTIONS
+            for key, tensor in model.future_actor.state_dict().items():
+                name = f"future_actor.{key}"
+                expanded = tensor.cpu().clone()
+                if shared_rows:
+                    expanded[:shared_rows].copy_(weights[name][:shared_rows])
+                weights[name] = expanded
         model.load_state_dict(weights)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, eps=1e-5)
     buf = RolloutBuffer(args.rollout_steps, args.num_envs, (C, H, W), NUM_ACTIONS, device)
@@ -188,7 +202,7 @@ def main() -> None:
         model.train()
         stats = []
         for _ in range(args.ppo_epochs):
-            for mb in buf.minibatches(args.mini_batch_size, future_actions=args.future_actions):
+            for mb in buf.minibatches(args.mini_batch_size, future_horizon=args.future_horizon):
                 inputs = (mb["obs"], None if args.no_action_mask else mb["masks"], mb["actions"])
                 if args.future_actions:
                     new_logp, entropy, new_value, logits = model.evaluate_with_future(*inputs)

@@ -11,6 +11,11 @@ from torch.distributions import Categorical
 MASK_VALUE = -1e9
 
 
+def prediction_horizon(config: dict) -> int:
+    """Checkpoints written before future_horizon used two offsets when enabled."""
+    return config.get("future_horizon", 2 if config.get("future_actions") else 0)
+
+
 def _init(layer: nn.Module, gain: float = np.sqrt(2), bias: float = 0.0) -> nn.Module:
     """Orthogonal init (standard for PPO)."""
     nn.init.orthogonal_(layer.weight, gain)
@@ -28,6 +33,7 @@ class ActorCritic(nn.Module):
         upscale: int = 3,
         hidden: int = 512,
         future_actions: bool = False,
+        future_horizon: int | None = None,
     ) -> None:
         super().__init__()
         self.num_actions = num_actions
@@ -49,7 +55,10 @@ class ActorCritic(nn.Module):
         self.actor = _init(nn.Linear(hidden, num_actions), gain=0.01)  # near-uniform initial policy
         self.critic = _init(nn.Linear(hidden, 1), gain=1.0)
 
-        self.future_actor = _init(nn.Linear(hidden, 2 * num_actions), gain=0.01) if future_actions else None
+        self.future_horizon = (2 if future_actions else 0) if future_horizon is None else future_horizon
+        self.future_actor = None
+        if self.future_horizon:
+            self.future_actor = _init(nn.Linear(hidden, self.future_horizon * num_actions), gain=0.01)
 
     # ------------------------------------------------------------------ utils
     def _prepare(self, obs: torch.Tensor) -> torch.Tensor:
@@ -96,5 +105,5 @@ class ActorCritic(nn.Module):
     def evaluate_with_future(self, obs, mask, actions):
         h = self._features(obs)
         dist = Categorical(logits=self._mask_logits(self.actor(h), mask))
-        future_logits = self.future_actor(h).reshape(-1, 2, self.num_actions)
+        future_logits = self.future_actor(h).reshape(-1, self.future_horizon, self.num_actions)
         return dist.log_prob(actions), dist.entropy(), self.critic(h).squeeze(-1), future_logits

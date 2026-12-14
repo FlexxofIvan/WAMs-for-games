@@ -12,7 +12,7 @@ import torch
 
 from pacman_wam.envs import PacmanEnv
 from pacman_wam.envs.berkeley import BerkeleyEnv
-from pacman_wam.ppo.models import ActorCritic
+from pacman_wam.ppo.models import ActorCritic, prediction_horizon
 from pacman_wam.ppo.obs import NUM_ACTIONS, encode_obs
 
 
@@ -69,7 +69,7 @@ def main():
         env = PacmanEnv(device=args.device, backend="eager", max_episode_steps=limit)
     encode = partial(encode_obs, ghost_features=config.get("ghost_features", False))
     policy = ActorCritic(*encode(env.get_state()).shape[1:], NUM_ACTIONS, upscale=config["upscale"],
-                         future_actions=config.get("future_actions", False))
+                         future_horizon=prediction_horizon(config))
     policy.load_state_dict(checkpoint["model"])
     policy.to(args.device).eval()
     cuda_devices = [torch.cuda.current_device()] if args.device == "cuda" else []

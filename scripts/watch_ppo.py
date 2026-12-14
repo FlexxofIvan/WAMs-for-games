@@ -10,7 +10,7 @@ import torch
 
 from pacman_wam.envs import PacmanEnv
 from pacman_wam.envs.berkeley import BerkeleyEnv
-from pacman_wam.ppo.models import ActorCritic
+from pacman_wam.ppo.models import ActorCritic, prediction_horizon
 from pacman_wam.ppo.obs import NUM_ACTIONS, encode_obs
 
 
@@ -123,7 +123,7 @@ def main():
         ghost_features = config.get("ghost_features", False)
         shape = encode_obs(obs, ghost_features).shape[1:]
         policy = ActorCritic(*shape, NUM_ACTIONS, upscale=config["upscale"],
-                         future_actions=config.get("future_actions", False)).to(args.device)
+                         future_horizon=prediction_horizon(config)).to(args.device)
         policy.load_state_dict(checkpoint["model"])
         policy.eval()
         obs, info = env.reset(seed=args.seed)
