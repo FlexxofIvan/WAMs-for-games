@@ -1,10 +1,11 @@
 """Optional experimental planning rewards. Real game scores remain native."""
 
-from math import sqrt
+from functools import partial
 
+import torch
 from torch import Tensor
 
-from .rollout import State
+from .rollout import Reward, State
 
 
 def exploration_reward(
@@ -15,11 +16,20 @@ def exploration_reward(
     terminated: Tensor,
     truncated: Tensor,
     dt: int,
+    *,
+    food_reward: float = 20.0,
+    ghost_reward: float = 400.0,
+    win_reward: float = 500.0,
+    inactivity_penalty: float = 2.0,
+    death_penalty: float = 50.0,
+    early_death_penalty: float = 1000.0,
+    turn_penalty: float = 1.0,
+    reversal_only: bool = False,
 ) -> Tensor:
     """Penalize inactivity, direction changes and earlier predicted death.
 
     dt counts turns from the current planning root, starting at 1.
-    Keep food, ghost-eating and win bonuses in native score units.
+    A loss costs death_penalty + early_death_penalty / dt.
     """
     food_before = state["map"][:, 1].bool().flatten(1).sum(dim=1)
     food_after = next_state["map"][:, 1].bool().flatten(1).sum(dim=1)
@@ -31,19 +41,65 @@ def exploration_reward(
         next_state["positions"][:, 0] == state["positions"][:, 0]
     ).all(dim=-1)
     # STOP preserves the WAM heading and only incurs the inactivity cost.
-    turned = next_state["directions"][:, 0] != state["directions"][:, 0]
+    before = state["directions"][:, 0]
+    after = next_state["directions"][:, 0]
+    turned = after != before
+    if reversal_only:
+        # WAM direction 0 is STOP. Opposite pairs are (1, 2) and (3, 4).
+        opposite = before.new_tensor([0, 2, 1, 4, 3])
+        turned = (before != 0) & (after == opposite[before.long()])
 
-    food_bonus = 20.0 * food_eaten
-    ghost_bonus = 400.0 * events["ghosts_eaten"]
-    win_bonus = 500.0 * won
-    inactivity_cost = 2.0 * stationary
-    turn_cost = 1.0 * turned
-    death_cost = ((1000.0 / dt)+50) * lost
-
+    loss_cost = death_penalty + early_death_penalty / dt
     return (
-        food_bonus + ghost_bonus + win_bonus
-        - inactivity_cost - turn_cost - death_cost
+        food_reward * food_eaten
+        + ghost_reward * events["ghosts_eaten"]
+        + win_reward * won
+        - inactivity_penalty * stationary
+        - turn_penalty * turned
+        - loss_cost * lost
     )
 
 
-REWARDS = {"native": None, "exploration": exploration_reward}
+class VisitationReward:
+    """Add a linear real-position revisit cost to exploration_reward."""
+
+    def __init__(
+        self,
+        penalty: float = 1.0,
+        decay: float = 1.0,
+        *,
+        base_reward: Reward = partial(exploration_reward, turn_penalty=0.0),
+    ):
+        self.base_reward = base_reward
+        self.penalty = penalty
+        self.decay = decay
+        self.visit_counts = None
+
+    def observe(self, state: State) -> None:
+        """Record the real position once before each planning decision."""
+        if self.visit_counts is None:
+            self.visit_counts = torch.zeros_like(state["map"][0, 0], dtype=torch.float32)
+        # Only real turns age the memory. Rollouts leave it unchanged.
+        self.visit_counts *= self.decay
+        row, col = state["positions"][0, 0].long()
+        self.visit_counts[row, col] += 1
+
+    def __call__(
+        self, state, actions, next_state, events, terminated, truncated, dt
+    ) -> Tensor:
+        reward = self.base_reward(
+            state, actions, next_state, events, terminated, truncated, dt
+        )
+        row, col = next_state["positions"][:, 0].long().T
+        counts = self.visit_counts.to(row.device)
+        return reward - self.penalty * counts[row, col]
+
+
+REWARDS = {
+    "native": None,
+    "exploration": exploration_reward,
+    "half_turn_cost": partial(exploration_reward, turn_penalty=0.5),
+    "reversal_only": partial(exploration_reward, reversal_only=True),
+    "visitation": VisitationReward(),
+    "visitation_decay": VisitationReward(penalty=0.5, decay=1.0),
+}

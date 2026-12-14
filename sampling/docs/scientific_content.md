@@ -50,3 +50,47 @@ comparison above to H=20/30 gave medians −326.5/−388.5 (MC), −107/−332.5
 CEM the differences were 290 [152,427] and 120 [−40,275]. Same bootstrap
 method as above, one shared resampling matrix. Selection on these seeds
 limits generalization. Neither alternative rewards nor risk filters were tested.
+
+## Provisional — MC real visitation, 20 seeds
+
+Source: results/mc_visitation_20261214_020538 (episodes.csv, settings.json,
+rewards_snapshot.py). H=5, B=192, seeds 0–19. Both rewards had decay=1,
+so this experiment compares cumulative penalties 1 and 0.5, not decay.
+Mean/median native scores were 795/615.5 and 881.85/881, versus 522.6/595
+for native MC on the same seeds from the completed sweep. Mean lengths were
+189, 202.65 and 164.4. No wins. Paired mean improvements versus native were
+272.4 (95% bootstrap interval −52 to 606) and 359.25 (91 to 673).
+Penalty 0.5 minus penalty 1 gave 86.85 (−205 to 384). Bootstrap uses 10,000
+paired seed resamples, NumPy default_rng(42), no multiplicity correction.
+Small exploratory sample. The base exploration_reward2 also changes food,
+ghost, death and inactivity scoring relative to native, so improvements
+cannot be attributed specifically to visitation without a base-reward control.
+
+## Provisional — exploration reward, seeds 0–19, budget 192
+
+results/exploration_h5_20261214_021447 and exploration_h10_20261214_021424
+contain 100 episodes with zero wins. CEM H5 led with mean 1134.8 and median
+1261, versus 609.1 and 573.5 at H10. Shooting means were 725.85 and 425.6.
+MC H10 averaged 724.25. MC H5 was absent. The native sweep used CEM elite
+fraction 0.25 versus 1/3 here, confounding reward comparisons. Small sample.
+
+## Provisional — matched MC and CEM reward comparison
+
+results/mc_cem_h5_20261214_023057/episodes.csv, H5 B192 seeds 0–19,
+CEM two iterations and elite fraction 1/3 throughout. Native, exploration
+and visitation mean scores were 522.6, 902.2, 795 for MC and 428.9, 1134.8,
+1080.2 for CEM. No wins in 120 episodes. CEM exploration exceeded CEM native
+by 706 points on average (95% paired bootstrap interval 325 to 1027), MC
+exploration by 233 (−245 to 734), and CEM visitation by 55 (−494 to 586).
+10,000 paired resamples, NumPy default_rng(42), no multiplicity correction.
+Same seeds as earlier pilots. Visitation also omits the turn cost, so memory
+is not isolated.
+
+## Provisional — turn cost comparison
+
+results/mc_cem_h5_20261214_024307 versus 023057 exploration, H5 B192,
+seeds 0–19. Halving the cost and charging only reversals changed mean scores
+by −59 and −205 for MC, −343 and −135 for CEM. Only CEM half cost had a
+paired 95% bootstrap interval excluding zero [−659, −13] (10,000 resamples,
+NumPy default_rng(42), no multiplicity correction). MC half cost increased
+median from 869.5 to 1000. No wins. Small sample, reused seeds.

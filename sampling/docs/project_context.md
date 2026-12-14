@@ -123,3 +123,16 @@ the default. The adapter uses eager transitions and leaves upstream untouched.
 The current inactivity coefficient is 2 (preserved from the working code).
 Direct food/ghost/win reward calculations, two-capture respawn counting, all 14
 existing tests, and three-step runs of all planners passed. No tests added.
+
+VisitationReward subtracts penalty × real position count from base_reward,
+which defaults to exploration_reward with turn_penalty=0. Each planner copies
+the reward and observes each real decision once, including stationary turns.
+Counts decay before the new observation. Both visitation presets use decay=1,
+with penalties 1 and 0.5 respectively. All exploration coefficients are keyword
+arguments. All five custom presets matched the earlier implementation exactly
+on seeded batches for dt=1 through 10.
+
+Exploration variants half_turn_cost (0.5 per heading change) and reversal_only
+(1 for 1↔2 or 3↔4) use the same base reward. Checked against WAM motion
+vectors and synthetic headings. All 14 tests passed. run_mc_cem_h5.py accepts
+--rewards and records registry names for each configuration.

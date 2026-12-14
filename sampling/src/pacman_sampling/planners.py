@@ -1,5 +1,6 @@
 """Receding-horizon planners. Only the caller steps the real environment."""
 
+from copy import deepcopy
 from dataclasses import replace
 from math import ceil
 
@@ -21,7 +22,7 @@ class Planner:
         self.config = config
         self.rollout_policy = rollout_policy
         self.terminal_value = terminal_value
-        self.reward_fn = reward_fn
+        self.reward_fn = deepcopy(reward_fn)
         self.generator = torch.Generator(device=config.device).manual_seed(config.seed)
         self.active_transitions = 0
         self.allocated_transitions = 0
@@ -39,6 +40,9 @@ class RandomBaseline(Planner):
     def plan(
         self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
     ) -> int:
+        if hasattr(self.reward_fn, "observe"):
+            self.reward_fn.observe(state)
+
         weights = action_mask.flatten().to(self.config.device, dtype=torch.float32)
         self.active_transitions = 0
         self.allocated_transitions = 0
@@ -64,6 +68,9 @@ class RandomShooting(Planner):
     def plan(
         self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
     ) -> int:
+        if hasattr(self.reward_fn, "observe"):
+            self.reward_fn.observe(state)
+
         result = rollout(
             self.wam,
             state,
@@ -101,6 +108,9 @@ class MonteCarlo(Planner):
     def plan(
         self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
     ) -> int:
+        if hasattr(self.reward_fn, "observe"):
+            self.reward_fn.observe(state)
+
         mask = action_mask.to(device=self.config.device).reshape(-1)
         starts = initial_actions(mask, self.config.budget)
         result = rollout(
@@ -147,6 +157,9 @@ class CEM(Planner):
     def plan(
         self, state: State, action_mask: Tensor, *, remaining_steps: int | None = None
     ) -> int:
+        if hasattr(self.reward_fn, "observe"):
+            self.reward_fn.observe(state)
+
         config = self.config
         num_actions = action_mask.numel()
         proposal = torch.full(
