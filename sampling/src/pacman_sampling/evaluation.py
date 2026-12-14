@@ -1,6 +1,7 @@
 """Common Berkeley evaluation interface."""
 
 import argparse
+from collections import deque
 import csv
 import json
 from dataclasses import asdict, replace
@@ -11,8 +12,9 @@ import torch
 from pacman_wam.envs.berkeley import BerkeleyEnv
 
 from .planners import PLANNERS
-from .rewards import REWARDS
-from .rollout import Config, Reward
+from .rewards import REWARDS, reward_metadata
+from .rollout import Config, Reward, Value, zero_value
+from .position_value import PositionValue
 
 
 def run_episode(
@@ -22,8 +24,18 @@ def run_episode(
     max_steps: int = 1000,
     render: bool = False,
     reward_fn: Reward | None = None,
+    diagnostics: Path | None = None,
+    terminal_value: Value = zero_value,
 ) -> dict:
     """Return one flat record with configuration, outcomes and decision costs."""
+    if diagnostics is not None and method != "mc":
+        raise ValueError("Per-action diagnostics currently support MC only")
+    if diagnostics is not None:
+        diagnostics.mkdir(parents=True, exist_ok=True)
+        diagnostic_path = diagnostics / f"{method}_seed{config.seed}.json"
+        if diagnostic_path.exists():
+            raise FileExistsError(diagnostic_path)
+    recent_decisions = deque(maxlen=15)
     started = perf_counter()
     env = BerkeleyEnv(max_episode_steps=max_steps)
     agent = None
@@ -33,7 +45,8 @@ def run_episode(
     try:
         # The WAM uses the global PyTorch RNG for ghost transitions.
         torch.manual_seed(config.seed)
-        agent = PLANNERS[method](config, reward_fn=reward_fn)
+        agent = PLANNERS[method](config, reward_fn=reward_fn, terminal_value=terminal_value)
+        agent.collect_diagnostics = diagnostics is not None
         state, info = env.reset(seed=config.seed)
         if render:
             env.render()
@@ -50,6 +63,19 @@ def run_episode(
             planning_seconds += perf_counter() - before
             active_transitions += agent.active_transitions
             allocated_transitions += agent.allocated_transitions
+            if diagnostics is not None:
+                # Manhattan distance ignores walls. Scared ghosts are excluded.
+                distances = (state["positions"][:, 1:] - state["positions"][:, :1]).abs().sum(-1)
+                dangerous = state["scared_timers"] <= 0
+                nearest = distances[dangerous].min().item() if dangerous.any() else None
+                recent_decisions.append({
+                    "turn": step + 1,
+                    "position": state["positions"][0, 0].tolist(),
+                    "food_remaining": int(state["map"][:, 1].bool().sum().item()),
+                    "nearest_dangerous_ghost_manhattan": nearest,
+                    "selected_action": action,
+                    "actions": agent.diagnostics,
+                })
             state, _, terminated, truncated, info = env.step(action)
             if render:
                 env.render()
@@ -59,10 +85,14 @@ def run_episode(
         length = step + 1
         # Berkeley wins when the final food is consumed. Truncation is separate.
         win = bool(terminated.item() and not state["map"][:, 1].bool().any())
+        reward_info = reward_metadata(None if method == "random" else reward_fn)
         record = {
+            "terminal_value": type(terminal_value).__name__ if isinstance(terminal_value, PositionValue)
+            else getattr(terminal_value, "__name__", type(terminal_value).__name__),
+            "position_penalty": terminal_value.penalty if isinstance(terminal_value, PositionValue) else None,
             "method": method,
-            "planning_reward": getattr(reward_fn, "__name__", type(reward_fn).__name__)
-            if reward_fn is not None and method != "random" else "native",
+            "planning_reward": reward_info["name"],
+            "reward_parameters": json.dumps(reward_info["parameters"], sort_keys=True),
             **asdict(agent.config),
             "max_steps": max_steps,
             "score": float(info["episode_return"].item()),
@@ -81,8 +111,10 @@ def run_episode(
             agent.wam.close()
         env.close()
     record["wall_seconds"] = perf_counter() - started
+    if diagnostics is not None:
+        with diagnostic_path.open("x") as stream:
+            json.dump({"episode": record, "last_decisions": list(recent_decisions)}, stream, indent=2)
     return record
-
 
 
 def run_seeds(
@@ -93,6 +125,8 @@ def run_seeds(
     max_steps: int = 1000,
     render: bool = False,
     reward_fn: Reward | None = None,
+    diagnostics: Path | None = None,
+    terminal_value: Value = zero_value,
 ) -> list[dict]:
     """Evaluate the same method and settings once per seed, in input order."""
     return [
@@ -102,6 +136,8 @@ def run_seeds(
             max_steps=max_steps,
             render=render,
             reward_fn=reward_fn,
+            diagnostics=diagnostics,
+            terminal_value=terminal_value,
         )
         for seed in seeds
     ]
@@ -130,16 +166,9 @@ def summarize_scores(records: list[dict]) -> dict:
     }
 
 
-def run_comparison(output: Path) -> None:
-    """Write the 30-episode CPU pilot to a new CSV without overwriting results."""
-    raise NotImplementedError("The comparison runner is not implemented yet")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--method", choices=PLANNERS)
-    mode.add_argument("--comparison", type=Path, metavar="CSV")
+    parser.add_argument("--method", choices=PLANNERS, required=True)
     parser.add_argument(
         "--seeds", type=int, nargs="+",
         help="Evaluate one episode per listed seed and print score statistics",
@@ -147,36 +176,39 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=1000)
     parser.add_argument("--reward", choices=REWARDS, default="native")
     parser.add_argument("--render", action="store_true")
+    parser.add_argument("--diagnostics", type=Path, help="Directory for MC last-15-decision JSON logs")
     parser.add_argument("--output", type=Path, help="Save per-episode records to a new CSV")
+    parser.add_argument("--value", choices=["zero", "position"], default="zero")
+    parser.add_argument("--position-penalty", type=float, default=10.0)
     defaults = Config()
     for name, value in vars(defaults).items():
         parser.add_argument("--" + name.replace("_", "-"), type=type(value), default=value)
 
     args = vars(parser.parse_args())
-    comparison = args.pop("comparison")
     output = args.pop("output")
     seeds = args.pop("seeds")
     method = args.pop("method")
     max_steps = args.pop("max_steps")
     render = args.pop("render")
+    diagnostics = args.pop("diagnostics")
     reward_fn = REWARDS[args.pop("reward")]
     torch.set_num_threads(1)
-    if comparison is not None:
-        run_comparison(comparison)
-        return
 
     if output is not None and output.exists():
         raise FileExistsError(output)
 
+    value_name = args.pop("value")
+    position_penalty = args.pop("position_penalty")
+    terminal_value = PositionValue(position_penalty) if value_name == "position" else zero_value
     config = Config(**args)
     if seeds is None:
         records = [run_episode(
-            method, config, max_steps=max_steps, render=render, reward_fn=reward_fn
+            method, config, max_steps=max_steps, render=render, reward_fn=reward_fn, diagnostics=diagnostics, terminal_value=terminal_value
         )]
         result = records[0]
     else:
         records = run_seeds(
-            method, config, seeds, max_steps=max_steps, render=render, reward_fn=reward_fn
+            method, config, seeds, max_steps=max_steps, render=render, reward_fn=reward_fn, diagnostics=diagnostics, terminal_value=terminal_value
         )
         result = summarize_scores(records)
     if output is not None:

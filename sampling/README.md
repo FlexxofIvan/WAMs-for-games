@@ -40,10 +40,10 @@ uv run python scripts/evaluate.py --method mc --horizon 5 --budget 192 \
 
 The output path must not already exist. The CSV contains one record per
 episode, including native game score, win, length, planning latency, and active
-and allocated model transitions. Multi-seed runs print score statistics as
+and allocated model transitions. Reward coefficients are saved in the
+`reward_parameters` JSON column. Multi-seed runs print score statistics as
 JSON. Real game scores always come from Berkeley, including when a custom
-planning reward is used. Use `--help` for all options. The `--comparison`
-entry point is currently unimplemented.
+planning reward is used. Use `--help` for all options.
 
 ## Planner parameters
 
@@ -99,3 +99,19 @@ and other findings.
 local CSV is available. The `results/` and `scripts/job_runners/`
 directories are ignored locally, so those experiment artifacts may be absent
 from a checkout.
+
+### MC death diagnostics
+
+Add --diagnostics results/diagnostics to evaluation to save one JSON per seed
+with the last 15 decisions. Each legal action includes rollout count, deaths,
+observed death fraction, mean predicted death turn conditional on death, and
+mean planning return. Logs also record the selected action, real position,
+food count and nearest dangerous ghost's Manhattan distance (ignoring walls).
+These estimates describe the rollout policy within the horizon. They are
+not estimates of unavoidable death. Logs add no simulation trajectories.
+Existing seed files are never overwritten.
+
+Use --value position --position-penalty 10 in evaluation or demo to apply
+V(s) = -10 × max(0, (8 - C3(s))/8)² at the rollout endpoint.
+C3 counts legal three-move walks excluding STOP. Default --value zero
+disables this heuristic. Genuine terminal states receive no continuation value.

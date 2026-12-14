@@ -33,6 +33,7 @@ class RolloutResult:
     actions: Tensor  # [B, H], executed actions, -1 after stopping
     active_transitions: int
     allocated_transitions: int
+    death_steps: Tensor | None = None  # [B], zero if no death observed
 
 
 def uniform_policy(states: State, action_mask: Tensor) -> Tensor:
@@ -62,6 +63,7 @@ def rollout(
     proposal: Tensor | None = None,
     remaining_steps: int | None = None,
     generator: torch.Generator | None = None,
+    collect_diagnostics: bool = False,
 ) -> RolloutResult:
     """Reset B rows from one root and simulate at most min(H, remaining_steps).
 
@@ -100,6 +102,7 @@ def rollout(
     lengths = torch.zeros(batch_size, device=device, dtype=torch.long)
     terminated = torch.zeros(batch_size, device=device, dtype=torch.bool)
     active = torch.ones_like(terminated)
+    death_steps = torch.zeros_like(lengths) if collect_diagnostics else None
     allocated_transitions = 0
     horizon = config.horizon if remaining_steps is None else min(config.horizon, remaining_steps)
 
@@ -142,6 +145,11 @@ def rollout(
         if reward_fn is not None:
             reward = reward_fn(current, actions, next_state, info["events"], done, truncated, t + 1)
 
+        if death_steps is not None:
+            food_remaining = next_state["map"][:, 1].bool().flatten(1).any(dim=1)
+            died = active & done & food_remaining
+            death_steps[died] = t + 1
+
         current = next_state
         allocated_transitions += batch_size
         returns += config.gamma ** t * torch.where(active, reward, 0)
@@ -156,4 +164,4 @@ def rollout(
         values = terminal_value(final_state)
         returns[continuing] += config.gamma ** lengths[continuing] * values
 
-    return RolloutResult(returns, history, int(lengths.sum().item()), allocated_transitions)
+    return RolloutResult(returns, history, int(lengths.sum().item()), allocated_transitions, death_steps)

@@ -19,6 +19,8 @@ class Planner:
         terminal_value: Value = zero_value,
         reward_fn: Reward | None = None,
     ):
+        self.collect_diagnostics = False
+        self.diagnostics = []
         self.config = config
         self.rollout_policy = rollout_policy
         self.terminal_value = terminal_value
@@ -122,6 +124,7 @@ class MonteCarlo(Planner):
             terminal_value=self.terminal_value,
             reward_fn=self.reward_fn,
             first_actions=starts,
+            collect_diagnostics=self.collect_diagnostics,
             remaining_steps=remaining_steps,
             generator=self.generator,
         )
@@ -133,6 +136,21 @@ class MonteCarlo(Planner):
         totals = torch.zeros(mask.numel(), device=result.returns.device)
         totals.scatter_add_(0, starts, result.returns)
         mean_returns = totals[legal] / counts[legal]
+        if self.collect_diagnostics:
+            self.diagnostics = []
+            for action, mean_return in zip(legal.tolist(), mean_returns.tolist()):
+                rows = starts == action
+                times = result.death_steps[rows]
+                deaths = times > 0
+                self.diagnostics.append({
+                    "action": action,
+                    "samples": int(rows.sum().item()),
+                    "deaths": int(deaths.sum().item()),
+                    "death_probability": deaths.float().mean().item(),
+                    "mean_death_step": times[deaths].float().mean().item()
+                    if deaths.any() else None,
+                    "mean_return": mean_return,
+                })
         return int(legal[mean_returns.argmax()].item())
 
 

@@ -63,13 +63,16 @@ Run a small reproducible CPU comparison and vary both the planning horizon and r
 
 The branch is complete when:
 
-- [ ] All three planners run end-to-end through the common interface and select legal actions.
-- [ ] The shared batched rollout engine correctly handles rewards, discounting, action masks, early termination, and optional terminal values.
-- [ ] A random baseline and a common evaluation entry point are available; each planner can be run on CPU with documented commands.
-- [ ] Small targeted correctness checks pass: return calculation, legal actions, no mutation of the real environment, balanced initial-action evaluation in Monte Carlo, and normalized categorical probabilities in CEM. Where feasible, verify trajectory scoring against exhaustive enumeration on a tiny deterministic example.
-- [ ] A reproducible CPU experiment compares the baseline and all three planners, includes horizon and rollout-budget variations, and records the metrics above. No required performance ranking is assumed.
-- [ ] A visual demo works with the existing renderer, or any renderer limitation is documented with a reproducible alternative.
-- [ ] The optional policy and value interfaces work with simple test substitutes; no trained RL checkpoint is required.
-- [ ] A short README documents setup, execution, algorithm parameters, stochastic evaluation, results, and known limitations. Existing dependency management and upstream WAM interfaces remain intact.
+- [x] All three planners run end-to-end through the common interface and select legal actions.
+- [x] The shared batched rollout engine correctly handles rewards, discounting, action masks, early termination, and optional terminal values.
+- [x] A random baseline and a common evaluation entry point are available; each planner can be run on CPU with documented commands.
+- [x] Small targeted correctness checks pass: return calculation, legal actions, no mutation of the real environment, balanced initial-action evaluation in Monte Carlo, and normalized categorical probabilities in CEM. Where feasible, verify trajectory scoring against exhaustive enumeration on a tiny deterministic example.
+- [x] A reproducible CPU experiment compares the baseline and all three planners, includes horizon and rollout-budget variations, and records the metrics above. No required performance ranking is assumed.
+- [x] A visual demo works with the existing renderer, or any renderer limitation is documented with a reproducible alternative.
+- [x] The optional policy and value interfaces work with simple test substitutes; no trained RL checkpoint is required.
+- [x] A short README documents setup, execution, algorithm parameters, stochastic evaluation, results, and known limitations. Existing dependency management and upstream WAM interfaces remain intact.
 
 GPU benchmarking and hybrid RL integration are follow-up tasks, not acceptance requirements. Keep the code minimal and readable. Run focused tests after substantial changes and a final integration check; avoid redundant testing after minor edits.
+
+The optional exhaustive-enumeration check is deferred by the user at this stage.
+Exploration rewards and visitation memory were subsequently authorized extensions.

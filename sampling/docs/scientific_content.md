@@ -94,3 +94,94 @@ by −59 and −205 for MC, −343 and −135 for CEM. Only CEM half cost had a
 paired 95% bootstrap interval excluding zero [−659, −13] (10,000 resamples,
 NumPy default_rng(42), no multiplicity correction). MC half cost increased
 median from 869.5 to 1000. No wins. Small sample, reused seeds.
+
+## Provisional — MC turn-penalty sweep, horizons 5 and 10
+
+Source: results/mc_turn_sweep_20261214_172126/episodes.csv, settings.json
+and rewards_snapshot.py. All 160 episodes completed, B192, gamma=1,
+seeds 0–19 per configuration. Only turn cost and horizon changed.
+
+| Horizon | Turn cost | Mean score | Median score | Mean turns |
+|---|---|---|---|---|
+| 5 | 0 | 576.15 | 542.5 | 169.35 |
+| 5 | 0.5 | 842.9 | 1000 | 213.6 |
+| 5 | 1 | 902.2 | 869.5 | 196.3 |
+| 5 | 2 | 873.85 | 793 | 199.65 |
+| 10 | 0 | 755.6 | 549.5 | 181.4 |
+| 10 | 0.5 | 929.75 | 609.5 | 208.75 |
+| 10 | 1 | 724.25 | 685.5 | 177.25 |
+| 10 | 2 | 1007.75 | 813.5 | 223.25 |
+
+Zero wins. H10 turn2 had highest mean and survival, H5 turn0.5 highest median.
+Against turn1 within each horizon, H5 turn0 mean difference was −326
+(exploratory 95% paired bootstrap −646 to −37), H10 turn2 was +284
+(2 to 608). Other within-horizon differences and all matched-cost horizon
+differences included zero. Bootstrap used 10,000 paired seed resamples,
+NumPy default_rng(42), no multiplicity correction. Reused pilot seeds,
+small samples and selection among eight settings limit conclusions.
+The previous blanket preference for shorter horizons is not supported
+uniformly across these exploration reward settings.
+
+## Provisional — survival and minimum clearance time
+
+In results/mc_cem_h5_20261214_023057/episodes.csv, exploration H5 B192,
+12/20 MC and 13/20 CEM episodes ended before 229 turns. Berkeley originalClassic
+starts with 229 food pellets (reset seed 0), so even one pellet per turn
+would be insufficient in these episodes. Pearson score–length correlations
+were 0.81 and 0.78 respectively. The small sample and aggregate records
+cannot identify which decisions caused losses or measure route efficiency.
+
+## Provisional — initial MC death diagnostics
+
+Source: results/death_diagnostics_20261214_174924/h{5,10}/mc_seed{0,1,2}.json.
+Exploration reward, B192, seeds 0–2 at both horizons. All six final decisions
+had deaths in every sampled rollout for every legal initial action.
+Scores exactly reproduced previous runs. This supports investigating earlier
+decisions where escape options were lost, but does not establish unavoidable
+death or explain most losses. Diagnostics retain only the last 15 decisions.
+
+Across the same six traces, MC selected a minimum observed death fraction
+(including ties) in 81/90 decisions. Every sampled action had 100% observed
+mortality for the final 3–5 decisions per trace. H10 seed 1 stopped six
+consecutive times at (26,13), a dead end in originalClassic. H5 seed 1 turn
+100 selected STOP (100% mortality, mean return −347) over an alternative
+(91%, −366). These are rollout-policy estimates. H10 seed 0 survived beyond
+its entire horizon despite all samples predicting death at turn 116.
+
+## Provisional — MC death and ghost reward sweep
+
+Source: results/mc_reward_sweep_20261214_174132/episodes.csv, settings.json
+and rewards_snapshot.py. All 280 episodes completed, B192, horizons 5/10,
+seeds 0–19 per setting, turn=1 and zero terminal value. One coefficient at
+a time varied from baseline early_death=1000, constant_death=50, ghost=400.
+Mean/median scores at H5 and H10 respectively:
+baseline 902/870 and 724/686;
+early_death=500 875/651 and 866/789;
+early_death=2000 670/595 and 954/934;
+constant_death=0 990/870 and 1053/1032;
+constant_death=500 688/545 and 495/441;
+ghost=200 886/870 and 731/618;
+ghost=800 856/749 and 806/706.
+Zero wins. Best mean and median in this sweep occurred at H10 constant=0,
+mean improvement +329 versus H10 baseline (paired 95% bootstrap −24 to 679).
+All other individual mean-difference intervals included zero or touched zero.
+10,000 paired seed resamples, NumPy default_rng(42), no multiplicity adjustment.
+H5 ghost=200 beat baseline on no seeds, with unchanged median.
+Stronger death penalties did not consistently improve survival. Horizons
+interact with coefficient effects. Small reused samples, selection among
+settings and absent interaction tests limit inference. PositionValue was
+not enabled in this sweep.
+
+## Provisional — positional terminal value comparison
+
+Source: `results/position_value_comparison_20261214_191312/` and
+`results/zero_value_comparison_20261214_191525/` (`episodes.csv`,
+`settings.json`). Matched CEM and MC runs used exploration reward, H5, B192,
+two CEM iterations, position penalty 1 when enabled, and seeds 0–9. The
+wall-based `PositionValue` did not produce a consistent improvement over
+zero terminal value. CEM mean/median scores were 786/598 with the value and
+864/605 without; the paired median score change was −153. MC scores were
+identical for all ten seeds in both conditions (mean/median 404/172). Both
+conditions had zero wins. The sample is small and variable; the comparison
+does not establish that the value is generally ineffective. Food-targeting
+value variants were not tested in this comparison.

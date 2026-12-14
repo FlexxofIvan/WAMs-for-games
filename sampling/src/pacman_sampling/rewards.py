@@ -1,6 +1,7 @@
 """Optional experimental planning rewards. Real game scores remain native."""
 
 from functools import partial
+from inspect import Parameter, signature
 
 import torch
 from torch import Tensor
@@ -20,8 +21,8 @@ def exploration_reward(
     food_reward: float = 20.0,
     ghost_reward: float = 400.0,
     win_reward: float = 500.0,
-    inactivity_penalty: float = 2.0,
-    death_penalty: float = 50.0,
+    inactivity_penalty: float = 300.0,
+    death_penalty: float = 00.0,
     early_death_penalty: float = 1000.0,
     turn_penalty: float = 1.0,
     reversal_only: bool = False,
@@ -103,3 +104,35 @@ REWARDS = {
     "visitation": VisitationReward(),
     "visitation_decay": VisitationReward(penalty=0.5, decay=1.0),
 }
+
+
+def reward_metadata(reward_fn: Reward | None) -> dict:
+    """Describe built-in reward settings without serializing episode memory."""
+    name = next(
+        (name for name, preset in REWARDS.items() if preset is reward_fn),
+        getattr(reward_fn, "__name__", type(reward_fn).__name__),
+    )
+    if reward_fn is None:
+        return {"name": "native", "parameters": {}}
+    if isinstance(reward_fn, VisitationReward):
+        return {
+            "name": name,
+            "parameters": {
+                "penalty": reward_fn.penalty,
+                "decay": reward_fn.decay,
+                "base_reward": reward_metadata(reward_fn.base_reward),
+            },
+        }
+
+    parameters = {
+        key: parameter.default
+        for key, parameter in signature(reward_fn).parameters.items()
+        if parameter.kind == Parameter.KEYWORD_ONLY
+        and parameter.default is not Parameter.empty
+    }
+    if isinstance(reward_fn, partial):
+        name = next(
+            (key for key, preset in REWARDS.items() if preset is reward_fn),
+            getattr(reward_fn.func, "__name__", type(reward_fn.func).__name__),
+        )
+    return {"name": name, "parameters": parameters}
