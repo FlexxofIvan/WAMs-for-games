@@ -1,26 +1,102 @@
 # PPO for PacmanEnv
 
+## Results on Berkeley Pac-Man
+
+We trained two policies from scratch in the WAM using training seed 0, the same 11-channel observations, and 9,994,240 transitions each. Both used 128 parallel games, 64 steps per rollout, and minibatches of 256. The auxiliary head predicted the next two actions (H=2) or the next four (H=4).
+
+| Checkpoint | Mean return | Median return | Episode return SD |
+|---|---:|---:|---:|
+| `ppo-h2.pt` | 1,823.05 | 1,793.0 | 319.5 |
+| `ppo-h4.pt` | 1,443.31 | 1,443.5 | 270.6 |
+
+Each checkpoint played 100 complete episodes in Berkeley `originalClassic` with seeds 1000–1099, greedy legal actions, no search, and a 1,000-turn limit. Return is the raw game score. SD is the sample standard deviation across evaluation episodes. H=4 scored higher on 10 of the 100 matched seeds. Its mean score was 379.74 points lower than H=2. This comparison covers one training seed per architecture.
+
+To reproduce the table, run this command for each checkpoint, substituting its filename.
+
+```bash
+OMP_NUM_THREADS=1 uv run --locked python scripts/eval_ppo_search.py ppo-h4.pt \
+  --env berkeley --depths 0 --seed 1000 --episodes 100 --csv outputs/h4-berkeley.csv
+```
+
+## Release files
+
+The `ppo-horizons-v1` bundle includes both checkpoints, `berkeley-returns.csv` with paired scores, `SHA256SUMS`, and the matching source archive. Extract the source archive, place the checkpoints at its repository root, and run the examples there. From the directory containing the bundle files, verify downloads with `sha256sum -c SHA256SUMS`.
+
+## Load the policy in Python
+
+Use the source code from the same revision as the checkpoints. The model definition lives in [models.py](../src/pacman_wam/ppo/models.py) and the board encoder in [obs.py](../src/pacman_wam/ppo/obs.py). Each checkpoint contains the PyTorch state dictionary (`model`), training configuration (`args`), and transition count (`global_step`).
+
+Place `ppo-h4.pt` in the repository root and start Python there with `uv run --locked python`. The same example works with `ppo-h2.pt`.
+
+```python
+import torch
+
+from pacman_wam.envs.berkeley import BerkeleyEnv
+from pacman_wam.ppo.models import ActorCritic, prediction_horizon
+from pacman_wam.ppo.obs import NUM_ACTIONS, encode_obs
+
+checkpoint = torch.load("ppo-h4.pt", map_location="cpu", weights_only=True)
+config = checkpoint["args"]
+env = BerkeleyEnv(max_episode_steps=config["max_episode_steps"])
+try:
+    obs, info = env.reset(seed=1000)
+    board = encode_obs(obs, config["ghost_features"])
+    policy = ActorCritic(*board.shape[1:], NUM_ACTIONS, upscale=config["upscale"],
+                         future_horizon=prediction_horizon(config))
+    policy.load_state_dict(checkpoint["model"])
+    policy.eval()
+    with torch.inference_mode():
+        while True:
+            action, _, _ = policy.act(board, info["action_mask"], deterministic=True)
+            obs, _, terminated, truncated, info = env.step(action)
+            if (terminated | truncated).item():
+                break
+            board = encode_obs(obs, config["ghost_features"])
+    print(info["episode_return"].item())
+finally:
+    env.close()
+```
+
+To fine-tune the loaded H=4 model, start a new run with its weights. The training script restores the observation settings and prediction horizon. Adam and the learning-rate schedule restart.
+
+```bash
+uv run --locked --extra train python scripts/train_ppo.py \
+  --init-from ppo-h4.pt --device cuda --seed 0 --lr 0.000025 \
+  --num-envs 128 --rollout-steps 64 --mini-batch-size 256 \
+  --total-timesteps 2000000 --run-name h4_release_finetune
+```
+
+## Policy architecture
+
+```mermaid
+flowchart TD
+    board["11 board planes · 27 × 28"] --> zoom["Nearest-neighbor upscaling ×3"]
+    zoom --> cnn["Conv + ReLU ×3<br/>32 filters 8×8 / stride 4<br/>64 filters 4×4 / stride 2<br/>64 filters 3×3 / stride 1"]
+    cnn --> fc["Flatten → Linear 512 → ReLU"]
+    fc --> actor["Actor · 5 action logits"]
+    mask["Legal-action mask"] --> decision["Masked distribution → greedy move"]
+    actor --> decision
+    fc --> critic["Critic · scalar state value"]
+    fc --> aux["Training only · H × 5 logits<br/>predict actions at offsets 1 through H"]
+```
+
+Both checkpoints execute one action per observation. The auxiliary head learns from future actions in the same rollout and episode. Its mean cross-entropy over valid targets has weight 0.1 in the training loss.
+
 ## Watch a checkpoint
 
-Run the following command from the repository root in an environment with the package installed.
+Run these examples from the repository root. uv sets up the project environment using the versions in `uv.lock`.
 
 ```bash
-python scripts/watch_ppo.py outputs/ppo/pacman_ppo_1797256319/model.pt
+uv run --locked python scripts/watch_ppo.py outputs/ppo/pacman_ppo_1797256319/model.pt
 ```
 
-The command opens a Berkeley Pac-Man window using Tk and plays one episode in PacmanEnv. If you have the local PPO virtual environment, you can also run
-
-```bash
-PYTHONPATH=src OMP_NUM_THREADS=1 PPO/.venv/bin/python scripts/watch_ppo.py outputs/ppo/pacman_ppo_1797256319/model.pt
-```
-
-The actor picks the most likely legal action by default. Use `--sample` to sample from the policy, `--seed 42` to change the random seed, or `--headless` to print the result without opening a window. The script reads the action masking and input scaling settings from the checkpoint. The path above refers to a local training run. Substitute your own checkpoint from `outputs/ppo/<run-name>/model.pt`.
+The command opens a Berkeley Pac-Man window using Tk and plays one episode in PacmanEnv. The actor picks the most likely legal action by default. Use `--sample` to sample from the policy, `--seed 42` to change the random seed, or `--headless` to print the result without opening a window. The script reads the action masking and input scaling settings from the checkpoint. The path above refers to a local training run. Substitute your own checkpoint from `outputs/ppo/<run-name>/model.pt`.
 
 ## Train a policy
 
 ```bash
-python scripts/train_ppo.py --device cuda --num-envs 64 --total-timesteps 3000000
-tensorboard --logdir outputs/ppo
+uv run --locked --extra train python scripts/train_ppo.py --device cuda --num-envs 64 --total-timesteps 3000000
+uv run --locked --extra train tensorboard --logdir outputs/ppo
 ```
 
 Use `--device cpu` for CPU training. TensorBoard is optional. Each rollout collects a fixed number of steps from every parallel game. With the settings above, the last full rollout ends at 2,998,272 transitions. The checkpoint stores the actor and critic weights, run arguments, and transition count. An exact training restart would also require the optimizer and training state.
@@ -40,7 +116,7 @@ Generalized advantage estimation (GAE) runs independently for each game. At a te
 Run this example from the repository root on a machine with CUDA.
 
 ```bash
-PYTHONPATH=src OMP_NUM_THREADS=1 PPO/.venv/bin/python scripts/train_ppo.py \
+OMP_NUM_THREADS=1 uv run --locked --extra train python scripts/train_ppo.py \
   --device cuda --init-from outputs/ppo/pacman_ppo_1797256319/model.pt \
   --ghost-features --lr 0.00005 --num-envs 64 --rollout-steps 128 \
   --mini-batch-size 128 --total-timesteps 10000000 --save-every 25
@@ -51,11 +127,11 @@ The actor and critic start from the saved weights. When adding ghost features, t
 ## Train from scratch and compare search depths
 
 ```bash
-export PYTHONPATH=src OMP_NUM_THREADS=1
-PPO/.venv/bin/python scripts/train_ppo.py --device cuda --ghost-features \
+export OMP_NUM_THREADS=1
+uv run --locked --extra train python scripts/train_ppo.py --device cuda --ghost-features \
   --num-envs 128 --rollout-steps 64 --mini-batch-size 256 --lr 0.00025 \
   --total-timesteps 10000000 --save-every 25 --run-name scratch_gpu_01
-PPO/.venv/bin/python scripts/eval_ppo_search.py outputs/ppo/scratch_gpu_01/model.pt \
+uv run --locked python scripts/eval_ppo_search.py outputs/ppo/scratch_gpu_01/model.pt \
   --device cpu --seed 42 --episodes 100 --depths 0 1 3 --samples 4
 ```
 
