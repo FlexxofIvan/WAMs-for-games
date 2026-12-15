@@ -70,7 +70,7 @@ are selected with `--reward`.
 
 | Name | Planning objective |
 |---|---|
-| `exploration` | 20 per food, 400 per ghost, 500 for a win, −2 for inactivity, −1 for a heading change, and −(1000/dt + 50) for a loss |
+| `exploration` | 20 per food, 400 per ghost, 500 for a win, −300 for inactivity, −1 for a heading change, and −1000/dt for a loss |
 | `half_turn_cost` | Exploration reward with a −0.5 heading-change cost |
 | `reversal_only` | Exploration reward with a −1 cost only for a 180° reversal |
 | `visitation` | Exploration-style reward without the heading-change cost, plus −1 per recorded real visit to the predicted cell |
