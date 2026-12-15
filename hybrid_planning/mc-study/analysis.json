@@ -1,0 +1,107 @@
+{
+  "paired_comparisons": [
+    {
+      "a": [
+        "mc",
+        "stochastic",
+        "critic",
+        "native",
+        5,
+        64
+      ],
+      "b": [
+        "mc",
+        "stochastic",
+        "critic",
+        "native",
+        5,
+        32
+      ],
+      "mean_delta": 349.5,
+      "ci95": [
+        7.5,
+        703.5
+      ]
+    },
+    {
+      "a": [
+        "mc",
+        "stochastic",
+        "critic",
+        "native",
+        10,
+        32
+      ],
+      "b": [
+        "mc",
+        "stochastic",
+        "critic",
+        "native",
+        5,
+        32
+      ],
+      "mean_delta": 164.0,
+      "ci95": [
+        -109.6,
+        452.1149999999998
+      ]
+    },
+    {
+      "a": [
+        "mc",
+        "stochastic",
+        "critic",
+        "native",
+        10,
+        64
+      ],
+      "b": [
+        "mc",
+        "stochastic",
+        "critic",
+        "native",
+        5,
+        64
+      ],
+      "mean_delta": 6.3,
+      "ci95": [
+        -324.405,
+        318.00499999999994
+      ]
+    },
+    {
+      "a": [
+        "mc",
+        "stochastic",
+        "zero",
+        "exploration",
+        5,
+        32
+      ],
+      "b": [
+        "mc",
+        "stochastic",
+        "zero",
+        "native",
+        5,
+        32
+      ],
+      "mean_delta": 267.8,
+      "ci95": [
+        -104.905,
+        626.0174999999997
+      ]
+    }
+  ],
+  "diagnostic": {
+    "states": 30,
+    "seeds": 10,
+    "disagreements": 14,
+    "confident_disagreements": 11,
+    "short_gap_median": 5.054821014404297,
+    "reference_positive": 6,
+    "reference_negative": 8,
+    "reference_gap_mean": 8.729071642671313,
+    "reference_gap_median": -4.275155067443848
+  }
+}

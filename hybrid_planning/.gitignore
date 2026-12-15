@@ -1,0 +1,16 @@
+*.pt
+__pycache__/
+.pytest_cache/
+WAMs-for-games-ppo-policies-v2.tar.gz
+WAMs-for-games-ppo-policies-v2/
+smoke.jsonl
+decisions/
+pilot-decisions/
+trained-*.jsonl
+pilot.log
+pilot-status.json
+search-pilot/*.jsonl
+search-pilot/run.log
+mc-study/*.jsonl
+mc-study/run.log
+diagnostic-smoke.jsonl
