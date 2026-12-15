@@ -297,3 +297,7 @@ AI projects.
 
 All original Berkeley licensing and attribution notices are
 retained in the bundled source files.
+
+## PPO
+
+[Train a PPO policy and play an episode from a checkpoint](docs/ppo.md)
