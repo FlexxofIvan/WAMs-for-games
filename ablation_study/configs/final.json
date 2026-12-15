@@ -1,0 +1,43 @@
+{
+  "name": "final",
+  "frozen": false,
+  "layout": "originalClassic",
+  "turn_limit": 1000,
+  "seed_start": 2000,
+  "episodes_per_controller": 50,
+  "ordinary_roots": 40,
+  "replicas_per_action": 128,
+  "horizons": [
+    1,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "ppo_checkpoint": null,
+  "planner_configs": [
+    {
+      "method": "mc",
+      "config": {
+        "horizon": 5,
+        "budget": 12
+      }
+    },
+    {
+      "method": "shooting",
+      "config": {
+        "horizon": 5,
+        "budget": 12
+      }
+    },
+    {
+      "method": "cem",
+      "config": {
+        "horizon": 5,
+        "budget": 12
+      }
+    }
+  ]
+}
