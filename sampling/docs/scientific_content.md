@@ -185,3 +185,166 @@ identical for all ten seeds in both conditions (mean/median 404/172). Both
 conditions had zero wins. The sample is small and variable; the comparison
 does not establish that the value is generally ineffective. Food-targeting
 value variants were not tested in this comparison.
+
+## Provisional — hybrid development baseline
+
+In Berkeley originalClassic (1,000 turns), uniform MC with zero value, native
+rewards, H=5, B=32 and provisional gamma=0.99 lost all ten episodes on
+development seeds 0–9 (planning seeds 100000–100009). Mean score 378.4,
+median 159, range −384 to 1879. Episode-averaged decision latency was
+10.99 ms on one CPU thread with 147.22 active and 157.66 allocated WAM
+transitions per decision. Source `hybrid_planning/uniform.jsonl`, produced
+by evaluate.py and summarized by summarize.py. Two high scores strongly
+influence the mean. This small reused sample cannot establish a PPO effect.
+No trained weights were used. Historical exploration coefficients may differ
+from current defaults (inactivity 300, fixed death penalty 0).
+
+## Provisional — matched H=2 PPO pilot in Berkeley
+
+Source files in hybrid_planning/ are trained-pilot.jsonl, pilot-summary.jsonl,
+docs/checkpoint.json and the final decisions in decisions/ and pilot-decisions/.
+All 60 originalClassic games ended in losses. Development seeds 0–9,
+planning offset 100000, native rewards, gamma .99, H5 B32, one CPU thread.
+Greedy PPO averaged 1883.7 at 1.11 ms/decision. Best observed MC mean was
+1532.2 (greedy continuation and critic, 87.87 ms), paired difference −351.5
+[−607, −121]. Stochastic PPO continuation improved zero-value MC over uniform
+by 972.7 [331, 1533]. Adding the critic to stochastic MC changed the mean
+by +165.4 [−344, 609]. Intervals are exploratory paired percentile bootstraps
+(10000 draws, NumPy default_rng(42), no multiplicity correction).
+On the final turn all sampled trajectories for every action died within H
+in 6/10 greedy and 8/10 stochastic actor-plus-critic episodes. Earlier
+decisions warrant inspection. Finite simulated samples cannot establish
+unavoidable loss. One checkpoint and ten reused seeds limit generalization.
+
+## Provisional — PPO Shooting and critic-guided CEM pilot
+
+Source hybrid_planning/search-pilot/ (status.json, comparison.jsonl,
+summary.jsonl, run.log). All 20 new Berkeley originalClassic episodes
+completed as losses on development seeds 0–9, planning seeds 100000–100009,
+H5 B32 repeats=2, native rewards, gamma .99, one CPU thread and the same
+H=2 checkpoint as the MC pilot. Shooting used stochastic PPO actions and
+critic, averaging 1744.2 (median 1685.5) at 61.95 ms/decision. Reused direct
+PPO averaged 1883.7 at 1.11 ms/decision. Shooting beat PPO on 2/10 seeds,
+paired mean difference −139.5, exploratory 95% bootstrap interval [−343,92].
+Against stochastic actor-plus-critic MC, Shooting gained 227.7 [−27,530].
+CEM used its existing categorical proposal and PPO critic, two iterations,
+eight candidates per iteration and two realizations each. Mean −102.9,
+median −132.5, 28.39 ms/decision, no seed exceeded PPO. Mean paired gap
+was −1986.6 [−2231,−1739]. Episode-averaged active/allocated transitions
+per decision were 158.75/159.37 for Shooting and 141.44/151.95 for CEM.
+Bootstrap used 10000 paired draws, default_rng(42), no multiplicity correction.
+Shooting is closer to PPO but substantially slower. Differences from MC
+include action selection and allocation to repeated candidate sequences.
+CEM does not use PPO actor initialization. The pilot cannot attribute its
+poor performance specifically to the critic without a matched zero-value
+CEM comparison. Ten reused development seeds and one checkpoint limit
+inference. No held-out validation or critic calibration was performed.
+
+## Provisional — MC budget/horizon/reward sensitivity and disagreements
+
+Source hybrid_planning/mc-study/ (status.json, summary.jsonl, analysis.json,
+diagnostic.jsonl and episode JSONLs), scripts run_mc_study.py and diagnose.py.
+Forty new Berkeley originalClassic episodes completed as losses, ten per
+setting. Seeds 0–9 reused for development, planning offset 100000, native
+reported scores, stochastic H=2 PPO continuation, gamma .99, one CPU thread.
+Native-reward critic MC mean scores / ms per decision were H5 B64 1866.0 /
+137.68, H10 B32 1680.5 / 153.13, H10 B64 1872.3 / 281.69. Direct greedy PPO
+from prior runs scored 1883.7 / 1.11. The H10 B64 median was 1950.5 and it
+beat direct PPO on 7/10 seeds, with mean paired gap −11.4 [−418,347].
+H5 B64 improved H5 B32 by 349.5 [8,704], but H10 B64 exceeded H5 B64 by
+only 6.3 [−324,318]. H10 B32 versus H5 B32 gained 164 [−110,452].
+Exploration reward, zero value, H5 B32 scored 1618.9 / 66.63 ms, compared
+with matched native/zero mean 1351.1. Difference +267.8 [−105,626].
+Exploration used current defaults, including inactivity=300. No alternative
+coefficient fitting was performed. Intervals use 10000 paired percentile
+bootstrap draws, default_rng(42), with no correction for multiple comparisons.
+Nominal work H5B64 and H10B32 is matched, but neural calls and measured costs
+differ. These ten reused seeds and one checkpoint cannot establish superiority.
+
+The diagnostic sampled turns 0/50/200 along direct PPO on each seed (30
+states, including repeated initial states). H5 B32 native/critic MC disagreed
+with PPO 14 times, including 11 with PPO action probability above .9. Median
+short-search predicted advantage of overrides was 5.05 points. Independent
+H50 B64 zero-bootstrap PPO WAM continuations favored the override in 6/14
+cases and PPO in 8/14. Their mean/median override advantage was +8.73/−4.28.
+This provides mixed evidence on overrides. Long rollouts have model and
+sampling errors and omit the post-H50 tail. Critic-to-finite-return differences
+are not a calibration error estimate. The diagnostic evaluates PPO-visited
+roots only, not uniform-rollout leaves, and has no Berkeley counterfactual
+continuations. It does not establish that overrides or critic errors cause
+the episode-score gaps. Longer horizon did not yield an economical gain at
+B64 on this pilot. Larger budget reduced the observed gap, at substantial cost.
+
+## Provisional — food-based configuration comparison
+
+Per user instruction, selection now uses mean fraction of ordinary food
+pellets collected, excluding capsules, with score/wins/cost secondary. Source
+hybrid_planning/food-sweep/ (settings.json, episodes.jsonl, summary.json,
+comparisons.json, status.json), script food_sweep.py. All 100 episodes across
+ten configurations completed as losses. Each starts with 229 pellets in
+Berkeley originalClassic, 1000-turn limit, seeds 0–9, planning offset100000,
+gamma .99, one CPU thread. PPO/hybrids use the same H=2 checkpoint. These
+are reused development seeds and results remain conditional on this checkpoint.
+
+Mean pellets / fraction percent / ms per decision, in descending food rank:
+direct PPO 191.1 / 83.45 / .92; hybrid Shooting H5B32 repeats2 185.0 / 80.79 /
+62.66; hybrid MC H10B32 native/critic 167.0 / 72.93 / 154.13; hybrid MC H5B32
+exploration/zero 167.0 / 72.93 / 68.52; hybrid MC H5B32 native/critic 161.5 /
+70.52 / 74.08; hybrid MC H5B64 native/critic 155.7 / 67.99 / 135.78; uniform
+CEM H5B192 exploration/zero (two iterations, repeats1) 143.9 / 62.84 / 23.34;
+uniform MC H5B192 native/zero 92.9 / 40.57 / 15.06; uniform MC H5B32
+native/zero 72.8 / 31.79 / 8.88; uniform MC H5B192 exploration/zero 71.0 /
+31.00 / 16.82. All hybrid rollouts use stochastic PPO. CEM uses its proposal.
+The two 167.0 means tie despite floating-point differences in fraction means.
+
+Shooting versus PPO mean food gap −6.1 pellets, exploratory 95% paired
+percentile bootstrap interval [−17.2,6.2], 4/10 better and one tie. H5B64 MC
+versus H5B32 food difference −5.8 [−31.3,19.9]. Earlier score gains from
+larger B therefore do not establish greater food collection. Score decomposition
+for these all-loss episodes is 10*food + ghost_reward − turns −500. Larger-B
+MC's mean ghost reward rose from 760 to1120 while food fell by5.8. Exploration
+uniform MC versus native H5B192 changed food by −21.9 [−44.3,−.2]. Bootstrap
+uses 10000 paired draws, default_rng(42), no multiplicity correction. This
+small selected comparison does not establish a general reward ranking or
+held-out superiority. Food logging was verified against Berkeley getNumFood().
+
+## Provisional — Shooting horizon and repeats sensitivity
+
+Source hybrid_planning/shooting-study/ (settings, episodes, summary,
+comparisons and status JSON files), script run_shooting_study.py. All30 new
+Berkeley originalClassic episodes completed as losses, ten development seeds
+0–9 per configuration. Native reward, stochastic H=2 PPO actor and native
+critic, gamma.99, planning offset100000, one CPU thread, 1000-turn limit.
+Sixteen candidate sequences per decision throughout. H10B32R2 collected
+187.6/229 pellets (81.92%) at104.47ms/decision; H5B64R4 collected183.8
+(80.26%) at72.93ms; H10B64R4 collected185.1 (80.83%) at117.09ms. Reused
+H5B32R2 baseline collected185.0 (80.79%) at62.66ms, versus direct PPO191.1
+(83.45%) at.92ms. Paired pellet changes versus baseline were +2.6 [−3.4,9.8],
+−1.2 [−15.6,14.1], and +.1 [−11.4,12.2] respectively. H10B32R2 versus PPO
+was −3.5 pellets [−14.2,7.7]. Each new configuration exceeded PPO food on4/10
+seeds. Intervals use10000 paired percentile bootstrap draws, default_rng(42),
+without multiplicity correction. Neither increased horizon nor repeated
+realizations established a food improvement on this small reused sample.
+H10B32R2 has the best observed Shooting mean, with additional cost. Single
+checkpoint and development-seed selection limit inference. No held-out run.
+
+## Provisional — Shooting larger candidate budgets at H10 repeats4
+
+Source hybrid_planning/shooting-budget-study/ (settings, episodes, summary,
+comparisons and status JSON files), run_shooting_study.py --larger-budget.
+All20 new Berkeley originalClassic episodes completed as losses, ten seeds
+0–9 per budget, native reward, stochastic H=2 PPO actor and critic, gamma.99,
+planning offset100000, one CPU thread and 1000-turn limit. B128 evaluates32
+candidates with4 realizations each, collecting192.5/229 food (84.06%) at
+220.89ms/decision, mean score1843.5. B256 evaluates64 candidates, collecting
+185.4 (80.96%) at440.99ms, mean score1824.8. Prior B64 collected185.1
+(80.83%) at117.09ms; direct PPO191.1 (83.45%) at.92ms. B128 exceeded PPO
+food on7/10 seeds, mean paired difference +1.4 pellets [−8.1,10.1]. Relative
+to B64, B128 gained7.4 [.5,15.4], better on8 seeds and tied on1. B256 versus
+B128 changed food by−7.1 [−20.8,8.1]. Intervals are exploratory10000-draw
+paired percentile bootstraps, default_rng(42), no multiplicity correction.
+No monotonic budget improvement or advantage over PPO is established.
+B128 has the highest observed hybrid mean so far but about239 times PPO's
+measured decision cost. Selection across repeated studies on these same ten
+seeds limits generalization. A frozen comparison on fresh seeds is needed
+before claiming improvement. No held-out run or fitted critic calibration.

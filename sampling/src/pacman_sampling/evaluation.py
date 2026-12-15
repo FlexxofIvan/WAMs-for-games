@@ -26,6 +26,8 @@ def run_episode(
     reward_fn: Reward | None = None,
     diagnostics: Path | None = None,
     terminal_value: Value = zero_value,
+    planner_factory=None,
+    environment_seed: int | None = None,
 ) -> dict:
     """Return one flat record with configuration, outcomes and decision costs."""
     if diagnostics is not None and method != "mc":
@@ -45,9 +47,11 @@ def run_episode(
     try:
         # The WAM uses the global PyTorch RNG for ghost transitions.
         torch.manual_seed(config.seed)
-        agent = PLANNERS[method](config, reward_fn=reward_fn, terminal_value=terminal_value)
+        factory = planner_factory or PLANNERS[method]
+        agent = factory(config, reward_fn=reward_fn, terminal_value=terminal_value)
         agent.collect_diagnostics = diagnostics is not None
-        state, info = env.reset(seed=config.seed)
+        state, info = env.reset(seed=config.seed if environment_seed is None else environment_seed)
+        initial_food = int(state["map"][:, 1].bool().sum().item())
         if render:
             env.render()
 
@@ -86,7 +90,13 @@ def run_episode(
         # Berkeley wins when the final food is consumed. Truncation is separate.
         win = bool(terminated.item() and not state["map"][:, 1].bool().any())
         reward_info = reward_metadata(None if method == "random" else reward_fn)
+        food_remaining = int(state["map"][:, 1].bool().sum().item())
+        food_collected = initial_food - food_remaining
         record = {
+            "initial_food": initial_food,
+            "food_remaining": food_remaining,
+            "food_collected": food_collected,
+            "food_fraction": food_collected / initial_food,
             "terminal_value": type(terminal_value).__name__ if isinstance(terminal_value, PositionValue)
             else getattr(terminal_value, "__name__", type(terminal_value).__name__),
             "position_penalty": terminal_value.penalty if isinstance(terminal_value, PositionValue) else None,

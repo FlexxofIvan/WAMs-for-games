@@ -22,7 +22,7 @@ def exploration_reward(
     ghost_reward: float = 400.0,
     win_reward: float = 500.0,
     inactivity_penalty: float = 300.0,
-    death_penalty: float = 00.0,
+    death_penalty: float = 0.0,
     early_death_penalty: float = 1000.0,
     turn_penalty: float = 1.0,
     reversal_only: bool = False,
@@ -82,7 +82,7 @@ class VisitationReward:
             self.visit_counts = torch.zeros_like(state["map"][0, 0], dtype=torch.float32)
         # Only real turns age the memory. Rollouts leave it unchanged.
         self.visit_counts *= self.decay
-        row, col = state["positions"][0, 0].long()
+        col, row = state["positions"][0, 0].long()
         self.visit_counts[row, col] += 1
 
     def __call__(
@@ -91,7 +91,7 @@ class VisitationReward:
         reward = self.base_reward(
             state, actions, next_state, events, terminated, truncated, dt
         )
-        row, col = next_state["positions"][:, 0].long().T
+        col, row = next_state["positions"][:, 0].long().T
         counts = self.visit_counts.to(row.device)
         return reward - self.penalty * counts[row, col]
 
