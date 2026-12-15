@@ -1,0 +1,4 @@
+# Minimal, tested dependencies for the NoMaD-Pacman scripts and unittest suite.
+# Use Python 3.10, 3.11, or 3.12. See README.md for CPU-only PyTorch installation.
+numpy==1.26.4
+torch==2.9.1

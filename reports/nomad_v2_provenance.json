@@ -1,0 +1,35 @@
+{
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "torch": "2.9.1+cu128",
+  "numpy": "1.26.4",
+  "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+  "device": "cpu",
+  "threads": 2,
+  "format": "nomad-pacman-v2",
+  "model_config": {
+    "horizon": 8,
+    "diffusion_steps": 20,
+    "width": 128,
+    "context": 2,
+    "feature_dim": 32
+  },
+  "selected_epoch": 56,
+  "unit_tests_passed": 21,
+  "evaluation_episodes": 180,
+  "original_checkout_clean": true,
+  "original_v1_artifacts_preserved": true,
+  "weights_unchanged_by_post_benchmark_safeguards": true,
+  "sha256": {
+    "src/pacman_wam/nomad_v2.py": "672540983fbbfdb15a523f8a4c203f14f098aba818e902eec87b7ab56ac849d2",
+    "scripts/improve_nomad.py": "2fa7d460c9a13ae736c166d9fe30eeef17e90a8c8bd1ae1129a40b942e194989",
+    "scripts/play_nomad.py": "2018f4634ff068f380d93aef3d19c1f639b219e4f07522512f75877f1ab22a62",
+    "scripts/select_nomad_v2.py": "ae0a90e18301ea3714ddc7c3213576ac82e7848b3e9f9b03545ad38dd9021301",
+    "scripts/report_nomad_v2.py": "3e046f23865a5baed82e631e4b4ccbb4e56e511c93ac000a0c3e71fc1591678d",
+    "artifacts/nomad_v2/best.pt": "9eeea8a2ad6173516f3e20f980e99f7505a66a7428996cf1c5dbb70ae2baff8a",
+    "artifacts/nomad_v2/policy.pt": "9eeea8a2ad6173516f3e20f980e99f7505a66a7428996cf1c5dbb70ae2baff8a",
+    "artifacts/nomad_v2/dagger_policy.pt": "35be2a7ac40488838b30c1373d462bd6230c10dbf88a3844b13a798e86ef5e3c",
+    "artifacts/nomad_v2/results.json": "8f33bcadf8def9496fac79ab0754bf1a7aa3bffb9df9e2000b2078a2e6084a8d",
+    "artifacts/nomad_v2/selection.json": "27b8fb87e9120db093f23eb3218c9c10aff324bc2e138e5c5071be73aa875c7b"
+  }
+}
