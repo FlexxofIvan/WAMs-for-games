@@ -2,20 +2,53 @@
 
 ## Results on Berkeley Pac-Man
 
-We trained two policies from scratch in the WAM using training seed 0, the same 11-channel observations, and 9,994,240 transitions each. Both used 128 parallel games, 64 steps per rollout, and minibatches of 256. The auxiliary head predicted the next two actions (H=2) or the next four (H=4).
+All available policy checkpoints played the same 100 episodes in Berkeley `originalClassic` with seeds 1000–1099, greedy legal actions, no search, and a 1,000-turn limit. Return is the raw game score. SD is the sample standard deviation across episodes. All models used training seed 0. “None” means standard PPO with the actor and critic only. H=2 and H=4 add auxiliary predictions for the next two or four actions.
 
-| Checkpoint | Mean return | Median return | Episode return SD |
-|---|---:|---:|---:|
-| `ppo-h2.pt` | 1,823.05 | 1,793.0 | 319.5 |
-| `ppo-h4.pt` | 1,443.31 | 1,443.5 | 270.6 |
+[Download episode returns and lengths for both environments](ppo-evaluation.csv).
 
-Each checkpoint played 100 complete episodes in Berkeley `originalClassic` with seeds 1000–1099, greedy legal actions, no search, and a 1,000-turn limit. Return is the raw game score. SD is the sample standard deviation across evaluation episodes. H=4 scored higher on 10 of the 100 matched seeds. Its mean score was 379.74 points lower than H=2. This comparison covers one training seed per architecture.
+### Matched training runs
 
-To reproduce the table, run this command for each checkpoint, substituting its filename.
+These three policies used the same training budget, 11-channel input, 128 parallel games, 64 steps per rollout, and minibatches of 256. The release assets `ppo-h2.pt` and `ppo-h4.pt` correspond to the second and third rows.
+
+| Run | Horizon | Training setup | Total training steps | Mean return | Median | SD |
+|---|---|---|---:|---:|---:|---:|
+| `scratch_gpu_01` | None | From scratch, 11 planes | 9,994,240 | 1,344.60 | 1,382.0 | 455.7 |
+| `future_gpu_01` | 2 | From scratch, 11 planes | 9,994,240 | 1,823.05 | 1,793.0 | 319.5 |
+| `future_gpu_h4_scratch_01` | 4 | From scratch, 11 planes | 9,994,240 | 1,443.31 | 1,443.5 | 270.6 |
+
+The mean return differences relative to standard PPO were +478.45 for H=2 and +98.71 for H=4. H=2 exceeded H=4 on 90 of the matched seeds. These results describe one trained checkpoint per configuration.
+
+### Other training checkpoints
+
+| Run | Horizon | Training setup | Total training steps | Mean return | Median | SD |
+|---|---|---|---:|---:|---:|---:|
+| `pacman_ppo_1797256319` | None | From scratch, 6 planes | 2,998,272 | 961.12 | 892.0 | 327.4 |
+| `pacman_ppo_1797258584` | None | Fine-tuned from the 6-plane model, 11 planes | 4,841,472 | 1,076.67 | 949.5 | 418.1 |
+| `future_gpu_01_ft_2m` | 2 | Fine-tuned from H=2 | 11,993,088 | 1,760.03 | 1,768.0 | 321.3 |
+| `future_gpu_01_h4_ft_2m` | 4 | Fine-tuned from H=2, partial checkpoint | 10,403,840 | 1,822.29 | 1,806.0 | 317.0 |
+
+### Short GPU throughput benchmarks
+
+| Run | Horizon | Training setup | Total training steps | Mean return | Median | SD |
+|---|---|---|---:|---:|---:|---:|
+| `bench/pacman_ppo_1797259831` | None | 128 games, minibatch 256 | 327,680 | -128.06 | -89.5 | 195.2 |
+| `bench/pacman_ppo_1797260047` | None | 256 games, minibatch 512 | 327,680 | -202.64 | -268.5 | 135.8 |
+
+### WAM evaluation
+
+The checkpoint file for `scratch_gpu_01_ft_2m` is missing locally. Its saved evaluation covers the WAM simulator, so its score is reported here with the two other runs measured under the same WAM protocol (100 episodes, seeds 1000–1099, depth 0).
+
+| Run | Horizon | Total training steps | Mean return | Median | SD |
+|---|---|---:|---:|---:|
+| `scratch_gpu_01` | None | 9,994,240 | 1,412.80 | 1,433.5 | 424.0 |
+| `scratch_gpu_01_ft_2m` | None | 11,993,088 | 1,583.45 | 1,588.0 | 309.9 |
+| `future_gpu_01` | 2 | 9,994,240 | 1,824.02 | 1,833.5 | 305.7 |
+
+To reproduce a Berkeley row, substitute the run directory and export the episode scores.
 
 ```bash
-OMP_NUM_THREADS=1 uv run --locked python scripts/eval_ppo_search.py ppo-h4.pt \
-  --env berkeley --depths 0 --seed 1000 --episodes 100 --csv outputs/h4-berkeley.csv
+OMP_NUM_THREADS=1 uv run --locked python scripts/eval_ppo_search.py outputs/ppo/scratch_gpu_01/model.pt \
+  --env berkeley --depths 0 --seed 1000 --episodes 100 --csv outputs/baseline-berkeley.csv
 ```
 
 ## Release files
