@@ -2,47 +2,33 @@
 
 ## Results on Berkeley Pac-Man
 
-All available policy checkpoints played the same 100 episodes in Berkeley `originalClassic` with seeds 1000–1099, greedy legal actions, no search, and a 1,000-turn limit. Return is the raw game score. SD is the sample standard deviation across episodes. All models used training seed 0. “None” means standard PPO with the actor and critic only. H=2 and H=4 add auxiliary predictions for the next two or four actions.
+The four release policies played the same 100 episodes in Berkeley `originalClassic` with seeds 1000–1099, greedy legal actions, no search, and a 1,000-turn limit. Return is the raw game score. SD is the sample standard deviation across episodes. All models used training seed 0. “None” means standard PPO with the actor and critic only. H=2 and H=4 add auxiliary predictions for the next two or four actions.
 
 [Download episode returns and lengths for both environments](ppo-evaluation.csv).
 
-### Matched training runs
+### Berkeley evaluation
 
-These three policies used the same training budget, 11-channel input, 128 parallel games, 64 steps per rollout, and minibatches of 256. The release assets `ppo-h2.pt` and `ppo-h4.pt` correspond to the second and third rows.
+All four policies use 11 input planes. The three from-scratch runs used the same training budget, 128 parallel games, 64 steps per rollout, and minibatches of 256. The fine-tuned scratch model started from the baseline checkpoint and received 1,998,848 additional transitions.
 
-| Run | Horizon | Training setup | Total training steps | Mean return | Median | SD |
-|---|---|---|---:|---:|---:|---:|
-| `scratch_gpu_01` | None | From scratch, 11 planes | 9,994,240 | 1,344.60 | 1,382.0 | 455.7 |
-| `future_gpu_01` | 2 | From scratch, 11 planes | 9,994,240 | 1,823.05 | 1,793.0 | 319.5 |
-| `future_gpu_h4_scratch_01` | 4 | From scratch, 11 planes | 9,994,240 | 1,443.31 | 1,443.5 | 270.6 |
+| Run | Horizon | Total training steps | Mean return | Median | SD |
+|---|---|---:|---:|---:|---:|
+| `scratch_gpu_01` | None | 9,994,240 | 1,344.60 | 1,382.0 | 455.7 |
+| `scratch_gpu_01_ft_2m` | None | 11,993,088 | 1,501.70 | 1,577.0 | 468.6 |
+| `future_gpu_01` | 2 | 9,994,240 | 1,823.05 | 1,793.0 | 319.5 |
+| `future_gpu_h4_scratch_01` | 4 | 9,994,240 | 1,443.31 | 1,443.5 | 270.6 |
 
-The mean return differences relative to standard PPO were +478.45 for H=2 and +98.71 for H=4. H=2 exceeded H=4 on 90 of the matched seeds. These results describe one trained checkpoint per configuration.
-
-### Other training checkpoints
-
-| Run | Horizon | Training setup | Total training steps | Mean return | Median | SD |
-|---|---|---|---:|---:|---:|---:|
-| `pacman_ppo_1797256319` | None | From scratch, 6 planes | 2,998,272 | 961.12 | 892.0 | 327.4 |
-| `pacman_ppo_1797258584` | None | Fine-tuned from the 6-plane model, 11 planes | 4,841,472 | 1,076.67 | 949.5 | 418.1 |
-| `future_gpu_01_ft_2m` | 2 | Fine-tuned from H=2 | 11,993,088 | 1,760.03 | 1,768.0 | 321.3 |
-| `future_gpu_01_h4_ft_2m` | 4 | Fine-tuned from H=2, partial checkpoint | 10,403,840 | 1,822.29 | 1,806.0 | 317.0 |
-
-### Short GPU throughput benchmarks
-
-| Run | Horizon | Training setup | Total training steps | Mean return | Median | SD |
-|---|---|---|---:|---:|---:|---:|
-| `bench/pacman_ppo_1797259831` | None | 128 games, minibatch 256 | 327,680 | -128.06 | -89.5 | 195.2 |
-| `bench/pacman_ppo_1797260047` | None | 256 games, minibatch 512 | 327,680 | -202.64 | -268.5 | 135.8 |
+Among the from-scratch runs, the mean return differences relative to standard PPO were +478.45 for H=2 and +98.71 for H=4. H=2 exceeded H=4 on 90 of the matched seeds. These results describe one trained checkpoint per configuration.
 
 ### WAM evaluation
 
-The checkpoint file for `scratch_gpu_01_ft_2m` is missing locally. Its saved evaluation covers the WAM simulator, so its score is reported here with the two other runs measured under the same WAM protocol (100 episodes, seeds 1000–1099, depth 0).
+The same four checkpoints played 100 episodes in the WAM using the same seeds, action selection, and turn limit.
 
 | Run | Horizon | Total training steps | Mean return | Median | SD |
-|---|---|---:|---:|---:|
+|---|---|---:|---:|---:|---:|
 | `scratch_gpu_01` | None | 9,994,240 | 1,412.80 | 1,433.5 | 424.0 |
-| `scratch_gpu_01_ft_2m` | None | 11,993,088 | 1,583.45 | 1,588.0 | 309.9 |
+| `scratch_gpu_01_ft_2m` | None | 11,993,088 | 1,472.85 | 1,551.0 | 401.8 |
 | `future_gpu_01` | 2 | 9,994,240 | 1,824.02 | 1,833.5 | 305.7 |
+| `future_gpu_h4_scratch_01` | 4 | 9,994,240 | 1,440.67 | 1,435.5 | 353.3 |
 
 To reproduce a Berkeley row, substitute the run directory and export the episode scores.
 
@@ -53,13 +39,20 @@ OMP_NUM_THREADS=1 uv run --locked python scripts/eval_ppo_search.py outputs/ppo/
 
 ## Release files
 
-The `ppo-horizons-v1` bundle includes both checkpoints, `berkeley-returns.csv` with paired scores, `SHA256SUMS`, and the matching source archive. Extract the source archive, place the checkpoints at its repository root, and run the examples there. From the directory containing the bundle files, verify downloads with `sha256sum -c SHA256SUMS`.
+Use the source code at the release tag with the corresponding checkpoint. The four model assets are:
+
+| Asset | Training run |
+|---|---|
+| `ppo-scratch.pt` | `scratch_gpu_01` |
+| `ppo-scratch-ft.pt` | `scratch_gpu_01_ft_2m` |
+| `ppo-h2.pt` | `future_gpu_01` |
+| `ppo-h4.pt` | `future_gpu_h4_scratch_01` |
 
 ## Load the policy in Python
 
 Use the source code from the same revision as the checkpoints. The model definition lives in [models.py](../src/pacman_wam/ppo/models.py) and the board encoder in [obs.py](../src/pacman_wam/ppo/obs.py). Each checkpoint contains the PyTorch state dictionary (`model`), training configuration (`args`), and transition count (`global_step`).
 
-Place `ppo-h4.pt` in the repository root and start Python there with `uv run --locked python`. The same example works with `ppo-h2.pt`.
+Place `ppo-h4.pt` in the repository root and start Python there with `uv run --locked python`. Change the filename to load any of the four release checkpoints.
 
 ```python
 import torch
@@ -113,7 +106,7 @@ flowchart TD
     fc --> aux["Training only · H × 5 logits<br/>predict actions at offsets 1 through H"]
 ```
 
-Both checkpoints execute one action per observation. The auxiliary head learns from future actions in the same rollout and episode. Its mean cross-entropy over valid targets has weight 0.1 in the training loss.
+All four checkpoints execute one action per observation. Only H=2 and H=4 use the auxiliary head during training. The auxiliary head learns from future actions in the same rollout and episode. Its mean cross-entropy over valid targets has weight 0.1 in the training loss.
 
 ## Watch a checkpoint
 
