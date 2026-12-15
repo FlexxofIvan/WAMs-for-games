@@ -1,0 +1,29 @@
+[
+  {
+    "setting": "shooting-h10-b32-r2",
+    "food_delta_vs_original": 2.6,
+    "ci95": [
+      -3.4024999999999976,
+      9.8
+    ],
+    "better_than_ppo": 4
+  },
+  {
+    "setting": "shooting-h5-b64-r4",
+    "food_delta_vs_original": -1.2,
+    "ci95": [
+      -15.6,
+      14.1
+    ],
+    "better_than_ppo": 4
+  },
+  {
+    "setting": "shooting-h10-b64-r4",
+    "food_delta_vs_original": 0.1,
+    "ci95": [
+      -11.4,
+      12.2
+    ],
+    "better_than_ppo": 4
+  }
+]

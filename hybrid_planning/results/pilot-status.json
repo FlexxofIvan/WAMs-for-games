@@ -1,0 +1,1 @@
+{"returncode": 0, "command": ["/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/../sampling/.venv/bin/python", "evaluate.py", "--checkpoint", "ppo-h2.pt", "--method", "pilot", "--seeds", "1", "2", "3", "4", "5", "6", "7", "8", "9", "--diagnostics", "pilot-decisions", "--output", "trained-pilot-rest.jsonl"]}

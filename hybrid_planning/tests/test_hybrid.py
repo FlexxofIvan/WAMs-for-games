@@ -8,8 +8,9 @@ from pacman_wam.envs.berkeley import BerkeleyEnv
 from pacman_wam.ppo.models import ActorCritic
 from pacman_wam.ppo.obs import encode_obs
 
-from evaluate import PILOT, evaluate
-from hybrid import PPO
+from pacman_hybrid.evaluation import PILOT, evaluate
+from pacman_hybrid import CHECKPOINT
+from pacman_hybrid.ppo import PPO
 
 
 @pytest.fixture(scope="module")
@@ -78,9 +79,7 @@ def test_one_step_actor_unused(example):
 
 
 def test_release_episode():
-    from pathlib import Path
-
-    path = Path(__file__).with_name("ppo-h2.pt")
+    path = CHECKPOINT
     if not path.exists():
         pytest.skip("Missing release asset ppo-h2.pt")
     torch.set_num_threads(1)
@@ -103,3 +102,44 @@ def test_release_episode():
     row = evaluate(config, 1000, "direct", "greedy", "zero", ppo)
     # docs/ppo-evaluation.csv, Berkeley future_gpu_01, seed 1000.
     assert (row["score"], row["length"]) == (2804, 296)
+
+
+def test_food_count_matches_berkeley(example):
+    ppo, _, _ = example
+    env = BerkeleyEnv(max_episode_steps=20)
+    try:
+        state, info = env.reset(seed=42)
+        initial = env._game.getNumFood()
+        for _ in range(20):
+            action = int(ppo.greedy(state, info['action_mask']).argmax(-1))
+            state, _, done, truncated, info = env.step(action)
+            if (done | truncated).item():
+                break
+        collected = initial - env._game.getNumFood()
+    finally:
+        env.close()
+    row = evaluate(Config(seed=100042, gamma=ppo.gamma), 42, 'direct', 'greedy', 'zero',
+                   ppo, max_steps=20)
+    assert row['initial_food'] == initial
+    assert row['food_remaining'] == initial - collected
+    assert row['food_collected'] == collected > 0
+    assert row['food_fraction'] == collected / initial
+
+
+def test_food_summary_pairs_seeds(example):
+    from pacman_hybrid.analysis import summarize_food
+
+    ppo, _, _ = example
+    row = evaluate(Config(seed=100042, gamma=ppo.gamma), 42, 'direct', 'greedy', 'zero',
+                   ppo, max_steps=2)
+    rows = []
+    for seed, fraction in [(2, .5), (1, .2)]:
+        rows.append(dict(row, setting='ppo', environment_seed=seed, food_fraction=fraction))
+    for seed, fraction in [(1, .3), (2, .6)]:
+        rows.append(dict(row, setting='mc', environment_seed=seed, food_fraction=fraction))
+    summary = summarize_food(rows)
+    assert summary[0]['setting'] == 'mc'
+    assert summary[0]['delta_food_fraction_vs_ppo'] == pytest.approx(.1)
+    assert summary[0]['delta_ci95'] == pytest.approx([.1, .1])
+    with pytest.raises(ValueError, match='Incomplete pairing'):
+        summarize_food(rows[:-1])

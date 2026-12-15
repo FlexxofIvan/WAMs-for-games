@@ -1,0 +1,46 @@
+[
+  {
+    "a": "hybrid-mc-64",
+    "b": "hybrid-mc-32",
+    "food_delta": -5.8,
+    "ci95": [
+      -31.3,
+      19.90249999999996
+    ],
+    "better_seeds": 5,
+    "ties": 0
+  },
+  {
+    "a": "hybrid-mc-h10",
+    "b": "hybrid-mc-32",
+    "food_delta": 5.5,
+    "ci95": [
+      -21.0,
+      34.6
+    ],
+    "better_seeds": 4,
+    "ties": 0
+  },
+  {
+    "a": "hybrid-shooting",
+    "b": "ppo",
+    "food_delta": -6.1,
+    "ci95": [
+      -17.2,
+      6.2
+    ],
+    "better_seeds": 4,
+    "ties": 1
+  },
+  {
+    "a": "mc-exploration-192",
+    "b": "mc-native-192",
+    "food_delta": -21.9,
+    "ci95": [
+      -44.3,
+      -0.2
+    ],
+    "better_seeds": 2,
+    "ties": 0
+  }
+]

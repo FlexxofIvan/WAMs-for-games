@@ -1,0 +1,80 @@
+{
+  "settings": [
+    [
+      "shooting-h10-b32-r2",
+      10,
+      32,
+      2
+    ],
+    [
+      "shooting-h5-b64-r4",
+      5,
+      64,
+      4
+    ],
+    [
+      "shooting-h10-b64-r4",
+      10,
+      64,
+      4
+    ]
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "candidates": 16,
+  "policy": "stochastic",
+  "reward": "native",
+  "terminal_value": "critic",
+  "gamma": 0.99,
+  "planning_offset": 100000,
+  "threads": 1,
+  "device": "cpu",
+  "max_steps": 1000,
+  "layout": "originalClassic",
+  "checkpoint": {
+    "path": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/ppo-h2.pt",
+    "sha256": "0ca3511872c6b051d131dfb7eaa7196fedc2e9fd071a81738a55054d5d8bedb6",
+    "args": {
+      "rollout_steps": 64,
+      "ppo_epochs": 4,
+      "mini_batch_size": 256,
+      "lr": 0.00025,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.01,
+      "value_loss_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "num_envs": 128,
+      "total_timesteps": 10000000,
+      "reward_scale": 0.01,
+      "max_episode_steps": 1000,
+      "upscale": 3,
+      "no_action_mask": false,
+      "no_lr_anneal": false,
+      "backend": null,
+      "device": "cuda",
+      "seed": 0,
+      "run_name": "future_gpu_01",
+      "log_dir": "outputs/ppo",
+      "save_every": 25,
+      "init_from": null,
+      "ghost_features": true,
+      "profile_env": false,
+      "future_actions": true
+    },
+    "global_step": 9994240
+  },
+  "primary_metric": "mean_food_fraction",
+  "baseline": "food-sweep/episodes.jsonl"
+}

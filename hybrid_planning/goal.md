@@ -86,3 +86,12 @@ Save reproducible commands, configuration files and machine-readable results; up
 - [ ] README and scientific notes describe setup, checkpoint provenance, commands, results, limitations and remaining work. No performance improvement is required for completion.
 
 Keep the implementation minimal, readable and consistent with existing repository conventions. Run focused tests after substantive changes and a final integration check, rather than after every minor edit. Coordinate changes with the other contributors and record task ownership/status according to existing project conventions.
+
+## Updated provisional selection criterion
+
+Per the user's instruction, compare candidate configurations primarily by
+mean fraction of ordinary food pellets collected in Berkeley, with capsules
+excluded. Report food counts, win rate, native score and inference cost as
+secondary outcomes. Planning rewards and critic units retain their existing
+definitions. The initial comparison uses development seeds 0–9 and remains
+provisional. Previous score-based rankings do not establish food rankings.

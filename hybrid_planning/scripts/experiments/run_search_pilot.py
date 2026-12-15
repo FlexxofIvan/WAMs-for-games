@@ -7,22 +7,22 @@ import sys
 
 
 def main():
-    root = Path(__file__).resolve().parent
-    output = root / 'search-pilot'
+    root = Path(__file__).resolve().parents[2]
+    output = root / 'results/search-pilot'
     output.mkdir()  # Preserve earlier results.
     commands = []
     try:
         with (output / 'run.log').open('x') as log:
             for method, policy in [('shooting', 'stochastic'), ('cem', 'uniform')]:
-                command = [sys.executable, 'evaluate.py', '--checkpoint', 'ppo-h2.pt',
+                command = [sys.executable, 'scripts/evaluate.py', '--checkpoint', 'checkpoints/ppo-h2.pt',
                            '--method', method, '--policy', policy, '--value', 'critic',
                            '--horizon', '5', '--budget', '32', '--repeats', '2',
                            '--seeds', *map(str, range(10)),
-                           '--output', f'search-pilot/{method}.jsonl']
+                           '--output', f'results/search-pilot/{method}.jsonl']
                 commands.append(command)
                 subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
                                check=True)
-        rows = [json.loads(line) for line in (root / 'trained-pilot.jsonl').read_text().splitlines()]
+        rows = [json.loads(line) for line in (root / 'results/trained-pilot.jsonl').read_text().splitlines()]
         baseline = [row for row in rows if row['method'] == 'direct']
         if len(baseline) != 10:
             raise ValueError('Expected ten direct PPO baseline episodes')
@@ -32,7 +32,7 @@ def main():
             for method in ('shooting', 'cem'):
                 stream.write((output / f'{method}.jsonl').read_text())
         with (output / 'summary.jsonl').open('x') as stream:
-            subprocess.run([sys.executable, 'summarize.py', 'search-pilot/comparison.jsonl'],
+            subprocess.run([sys.executable, 'scripts/summarize.py', 'results/search-pilot/comparison.jsonl'],
                            cwd=root, stdout=stream, check=True)
     except Exception as error:
         (output / 'status.json').write_text(json.dumps(dict(success=False,

@@ -1,67 +1,76 @@
-# Hybrid handoff
+# Hybrid technical handoff
 
-Codex owns the integration on feature/hybrid-planning. Sampling c12eea5 and
-PPO c229954 share the sampling environment. The evaluator accepts an optional
-planner factory and Berkeley seed. Existing CLI defaults are preserved.
-See README for commands.
+## Scope and interfaces
 
-The user supplied all four PPO assets. H=2 checkpoint provenance and its
-SHA-256 are in checkpoint.json. It restores gamma .99, reward_scale .01,
-11 input planes, upscale 3, and two future-action offsets. All 21 targeted
-tests pass including batched release inference and the published Berkeley
-seed-1000 outcome (2804 points, 296 turns). Source archive copies within
-hybrid_planning were removed at the user's request.
+Work is confined to hybrid_planning/ on feature/hybrid-planning, except the
+minimal shared sampling integration already performed. Sampling c12eea5 and
+PPO c229954 are merged. Standalone sampling and PPO implementations remain.
+`src/pacman_hybrid/ppo.py` loads the checkpoint and exposes batched policy and
+native-unit value callbacks. `evaluation.py` injects them into the shared
+sampling evaluator through its planner factory and independent Berkeley seed.
+One rollout engine remains in pacman_sampling. H=2 auxiliary predictions do
+not provide an autoregressive action sequence.
 
-Uniform MC development measurements are in uniform.jsonl. Trained smoke
-measurements use seed 0, with diagnostics in decisions/. run_pilot.py runs
-seeds 1–9 independently, records pilot.log and pilot-status.json, combines
-all episodes into trained-pilot.jsonl and writes pilot-summary.jsonl.
-The script refuses to overwrite results. Do not select settings before
-reviewing the completed pilot and death diagnostics. Horizon selection,
-strong sampling baseline comparisons and held-out evaluation remain pending.
+## Layout and environment
 
-The pilot completed with 60 matched losses. See pilot-summary.jsonl and
-sampling/docs/scientific_content.md in the repository. Direct PPO led all
-MC variants. Inspect earlier action rankings before increasing search cost.
+The structure follows sampling/, with src/, scripts/, tests/, docs/ and
+results/. `pyproject.toml` and uv.lock install both local packages as editable
+dependencies in the existing sampling/.venv. Use the README setup command.
+Checkpoints moved to checkpoints/ and completed output directories to results/.
+Recorded artifact contents and historical command/provenance strings are kept
+unchanged. Old path references in scientific notes map to the same paths under
+results/. Earlier standalone Python entry points are now in scripts/.
+The pre-refactor H15 process was interrupted at the user's request after six
+complete episodes (seeds0–5). Partial records, run.log and pause status are in
+results/shooting-h15-study/. No process remains running.
 
-The next requested experiment interprets “ecs with pro” as CEM with PPO.
-run_search_pilot.py tests Shooting with stochastic PPO and critic, and CEM
-with its categorical proposal and PPO critic. Both use H5 B32 repeats=2,
-native rewards, seeds 0–9 and planning offset 100000 on one CPU thread.
-Repeats=2 reduces selection on single lucky trajectories. CEM uses two
-iterations with eight candidate sequences per iteration and two realizations.
-Outputs and completion/failure status are in search-pilot/. The comparison
-reuses direct PPO episodes from trained-pilot.jsonl. Calibration is deferred.
+## Scientific conventions
 
-search-pilot/status.json reports success. All 20 new episodes were losses.
-Shooting/PPO/critic mean 1744.2, 61.95 ms/decision. CEM/critic mean −102.9,
-28.39 ms/decision. Direct PPO mean 1883.7, 1.11 ms/decision. Shooting's paired
-PPO gap was −139.5 [−343,92]. These ten development seeds give no established
-improvement. Scientific notes contain the full conditions and limitations.
+Primary selection uses mean fraction of ordinary food pellets collected in
+Berkeley originalClassic, excluding capsules. All games begin with229 pellets.
+The turn limit is1000. Native score, wins and inference costs remain secondary.
+WAM is used exclusively for planning. Seeds0–9 are reused development seeds,
+with planning offset100000. One CPU thread is used. Intervals use10000 paired
+bootstrap draws with seed42 and no multiple-comparison correction.
 
-User requested disagreement diagnostics, larger MC horizons/budgets, and
-exploration rewards. run_mc_study.py runs H5/B64, H10/B32 and H10/B64 with
-stochastic PPO and native critic, plus H5/B32 exploration with stochastic PPO
-and zero value. Existing native/zero episodes provide the reward control.
-Both larger H and B are tested independently before their combination.
-Exploration uses the existing coefficients, including inactivity=300.
+The user supplied all four PPO assets. H=2 metadata and SHA-256 are in
+checkpoint.json. Encoding has11 planes, upscale3 and two auxiliary offsets.
+Gamma=.99 and reward_scale=.01. Critic values divide by reward_scale. Native
+reward/critic and exploration/zero remain separate objectives. Exploration
+uses current sampling coefficients, including inactivity=300. No weights have
+been retrained or calibrated.
 
-The diagnostic follows direct PPO in Berkeley on seeds 0–9, samples turns
-0/50/200 if reached, logs PPO probabilities and short MC action values,
-and independently reevaluates action rankings with H50 B64 stochastic PPO
-and zero bootstrap in WAM. It also compares root critic predictions with
-finite H50 stochastic-policy returns. This reference has sampling error,
-model error and omitted tail return. It is not ground truth or a complete
-critic calibration. Counterfactual Berkeley continuations are not implemented.
-The diagnostic does not change executed PPO actions or share evaluation RNG.
-Study outputs, logs and failure/completion status go to mc-study/.
+## Measurements and limitations
 
-mc-study/status.json reports success. All 40 new episodes were losses.
-H5B64 and H10B64 native/critic means 1866.0 and 1872.3 approached direct
-PPO 1883.7 at 138 and 282 ms/decision. Exploration/zero H5B32 mean 1618.9
-versus native/zero 1351.1, with uncertain paired gain. See analysis.json for
-paired intervals and diagnostic counts. MC overrode PPO on 14/30 sampled
-PPO-visited roots, 11 at actor confidence above .9. Independent finite H50
-WAM estimates favored 6 overrides and opposed 8. This does not establish
-critic calibration or counterfactual Berkeley improvement. Scientific notes
-record limitations. No held-out run or fitted calibration has been performed.
+See the existing sampling/docs/scientific_content.md for provisional findings.
+Food-sweep PPO mean was191.1 pellets, original Shooting185.0. H10B128R4
+Shooting collected192.5, versus185.4 at B256. B128's paired PPO food difference
++1.4 [−8.1,10.1] is uncertain and costs221ms/decision versus.92ms for PPO.
+All completed pilot episodes lost. There is no established held-out advantage.
+H15B128R4 is paused with seeds6–9 outstanding. Its partial records must be
+preserved if the run is resumed.
+Diagnostics at30 PPO-visited states found14 MC overrides,11 with actor
+confidence above.9. Independent finite WAM returns gave mixed support. These
+references omit future tails and do not establish calibration or causality.
+
+## Refactor validation
+
+The package keeps evaluation formulas, seeds and planner parameters unchanged.
+Tests cover release inference, native scaling, terminal/truncation semantics,
+legal actions, immutability, budget counts, food logging and paired summaries.
+Saved score/food summaries are compared directly with their recomputation.
+Study integration checks preserve completed records and reject overwrites.
+The release test reproduces published Berkeley seed1000 (2804 points,296 turns).
+The GIF demo uses the PPO branch renderer, and its short headless smoke passes.
+
+## Paused handoff
+
+User requested pausing work. The directory refactor is in place and the locked
+shared environment setup succeeded. Twenty-five tests passed, including the
+original sampling tests, release inference, saved-summary equality and study
+output preservation. A short demo passed after relocation. Hashes verified
+104 historical artifact files unchanged after moving them. Final checks passed with25 tests. The relocated CLI food summary and
+seed0 diagnostic reproduce the saved results. Checkpoints, raw episodes, logs
+and demo artifacts stay local, while source and small summaries are versioned. The standalone H15 experiment needs seeds6–9 in a new
+output directory, then combination with the six preserved episode records.
+Do not rerun a study into an existing result directory or overwrite its data.

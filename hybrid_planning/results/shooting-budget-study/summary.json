@@ -1,0 +1,117 @@
+[
+  {
+    "setting": "shooting-h10-b128-r4",
+    "n": 10,
+    "mean_food_fraction": 0.8406113537117903,
+    "median_food_fraction": 0.8711790393013101,
+    "delta_food_fraction_vs_ppo": 0.006113537117903934,
+    "delta_ci95": [
+      -0.035371179039301315,
+      0.044104803493449786
+    ],
+    "mean_initial_food": 229.0,
+    "mean_food_collected": 192.5,
+    "mean_food_remaining": 36.5,
+    "mean_score": 1843.5,
+    "mean_win": 0.0,
+    "mean_length": 321.5,
+    "mean_planning_ms": 220.8892409040945,
+    "mean_wall_seconds": 71.31567194179806,
+    "mean_active_transitions": 402210.5,
+    "mean_allocated_transitions": 409331.2,
+    "mean_active_per_decision": 1250.9634605988597,
+    "mean_allocated_per_decision": 1272.9975482054374
+  },
+  {
+    "setting": "ppo",
+    "n": 10,
+    "mean_food_fraction": 0.8344978165938863,
+    "median_food_fraction": 0.8427947598253275,
+    "delta_food_fraction_vs_ppo": 0.0,
+    "delta_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_initial_food": 229.0,
+    "mean_food_collected": 191.1,
+    "mean_food_remaining": 37.9,
+    "mean_score": 1883.7,
+    "mean_win": 0.0,
+    "mean_length": 327.3,
+    "mean_planning_ms": 0.9237610676480283,
+    "mean_wall_seconds": 0.49469435090140906,
+    "mean_active_transitions": 0.0,
+    "mean_allocated_transitions": 0.0,
+    "mean_active_per_decision": 0.0,
+    "mean_allocated_per_decision": 0.0
+  },
+  {
+    "setting": "shooting-h10-b256-r4",
+    "n": 10,
+    "mean_food_fraction": 0.8096069868995635,
+    "median_food_fraction": 0.8406113537117903,
+    "delta_food_fraction_vs_ppo": -0.024890829694323147,
+    "delta_ci95": [
+      -0.06986899563318778,
+      0.01921397379912664
+    ],
+    "mean_initial_food": 229.0,
+    "mean_food_collected": 185.4,
+    "mean_food_remaining": 43.6,
+    "mean_score": 1824.8,
+    "mean_win": 0.0,
+    "mean_length": 289.2,
+    "mean_planning_ms": 440.98899330512506,
+    "mean_wall_seconds": 127.69860907560215,
+    "mean_active_transitions": 725553.8,
+    "mean_allocated_transitions": 735795.2,
+    "mean_active_per_decision": 2508.2444238232374,
+    "mean_allocated_per_decision": 2544.2347346354677
+  },
+  {
+    "setting": "shooting-h10-b64-r4",
+    "n": 10,
+    "mean_food_fraction": 0.8082969432314411,
+    "median_food_fraction": 0.8384279475982532,
+    "delta_food_fraction_vs_ppo": -0.02620087336244541,
+    "delta_ci95": [
+      -0.07598253275109171,
+      0.0200873362445415
+    ],
+    "mean_initial_food": 229.0,
+    "mean_food_collected": 185.1,
+    "mean_food_remaining": 43.9,
+    "mean_score": 1781.4,
+    "mean_win": 0.0,
+    "mean_length": 289.6,
+    "mean_planning_ms": 117.09166308836434,
+    "mean_wall_seconds": 34.118965939701596,
+    "mean_active_transitions": 181081.7,
+    "mean_allocated_transitions": 183840.0,
+    "mean_active_per_decision": 625.4483478386626,
+    "mean_allocated_per_decision": 634.8717323425274
+  },
+  {
+    "setting": "hybrid-shooting",
+    "n": 10,
+    "mean_food_fraction": 0.8078602620087338,
+    "median_food_fraction": 0.8209606986899562,
+    "delta_food_fraction_vs_ppo": -0.026637554585152844,
+    "delta_ci95": [
+      -0.07510917030567685,
+      0.027074235807860246
+    ],
+    "mean_initial_food": 229.0,
+    "mean_food_collected": 185.0,
+    "mean_food_remaining": 44.0,
+    "mean_score": 1744.2,
+    "mean_win": 0.0,
+    "mean_length": 325.8,
+    "mean_planning_ms": 62.65745943925883,
+    "mean_wall_seconds": 20.637998464697738,
+    "mean_active_transitions": 51744.7,
+    "mean_allocated_transitions": 51942.4,
+    "mean_active_per_decision": 158.75152223346444,
+    "mean_allocated_per_decision": 159.36666151915477
+  }
+]
