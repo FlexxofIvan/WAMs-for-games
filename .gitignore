@@ -28,6 +28,9 @@ rollout_quality.png
 /artifacts/nomad_v2/expert.pt
 /artifacts/nomad_v2/dagger[0-9]*.pt
 /artifacts/nomad_v2/*.last.pt
+/artifacts/nomad_v3/expert.pt
+/artifacts/nomad_v3/dagger[0-9]*.pt
+/artifacts/nomad_v3/*.last.pt
 
 # Temporary isolated review checkouts
 /.claude/worktrees/

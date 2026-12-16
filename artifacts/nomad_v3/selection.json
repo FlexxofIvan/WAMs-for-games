@@ -1,0 +1,9 @@
+{
+  "selected_checkpoint": "artifacts/nomad_v3/best.pt",
+  "sha256": "5bfadee6db627880ae44e48f4038b48bf6d5620fdb3a0cc6954b46ccaeed9e70",
+  "criterion": "new candidate improves development return on seeds 5000-5019",
+  "development_mean": 1598.5,
+  "old_development_mean": 1089.15,
+  "fresh_test_seeds": "40000-40029",
+  "test_outcomes_used_for_selection": false
+}

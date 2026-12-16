@@ -169,7 +169,11 @@ class NoMaDPacmanV2(nn.Module):
 class DiffusionControllerV2:
     def __init__(self, model, maze, seed=0, samples=8, masked=False):
         self.model = model.eval()
-        self.encoder = FeatureEncoder(maze)
+        if model.config["feature_dim"] == len(FEATURE_NAMES) + 4:
+            from pacman_wam.route_features import RoutedFeatureEncoder
+            self.encoder = RoutedFeatureEncoder(maze)
+        else:
+            self.encoder = FeatureEncoder(maze)
         self.generator = torch.Generator().manual_seed(seed)
         self.samples, self.masked = samples, masked
         self.last_features = None

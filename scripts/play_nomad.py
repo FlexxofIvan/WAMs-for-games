@@ -14,8 +14,9 @@ from pacman_wam.nomad_v2 import DiffusionControllerV2, NoMaDPacmanV2
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    improved = Path("artifacts/nomad_v2/best.pt")
-    default_checkpoint = improved if improved.exists() else Path("artifacts/nomad/policy.pt")
+    candidates = [Path("artifacts/nomad_v3/best.pt"), Path("artifacts/nomad_v2/best.pt"),
+                  Path("artifacts/nomad/policy.pt")]
+    default_checkpoint = next((path for path in candidates if path.exists()), candidates[-1])
     parser.add_argument("--checkpoint", type=Path, default=default_checkpoint)
     parser.add_argument("--seed", type=int, default=20000)
     parser.add_argument("--max-steps", type=int, default=500)

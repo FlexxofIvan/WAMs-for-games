@@ -19,6 +19,9 @@ import torch
 from pacman_wam.envs.berkeley import BerkeleyEnv
 from pacman_wam.nomad import DiffusionController, MOVES, Maze, NoMaDPacman
 from pacman_wam.nomad_v2 import DiffusionControllerV2, FeatureEncoder, NoMaDPacmanV2, load_policy
+from pacman_wam.strong_teacher import StrongMaze
+from pacman_wam.routed_teacher import RoutedMaze
+from pacman_wam.route_features import RoutedFeatureEncoder
 from nomad_experiment import WAMPlanner, summarize
 
 
@@ -34,14 +37,15 @@ def collect(args):
     rng = np.random.default_rng(args.seed)
     env = BerkeleyEnv(max_episode_steps=args.max_steps)
     state, _ = env.reset(seed=args.seed)
-    maze = Maze(state["map"][0, 0])
+    maze = {"original": Maze, "strong": StrongMaze, "routed": RoutedMaze}[getattr(args, "teacher", "original")](state["map"][0, 0])
     learner = load_policy(args.behavior)[0] if args.behavior else None
     features, actions, valid, ids, returns, stats = [], [], [], [], [], []
     started = time.perf_counter()
     for episode in range(args.episodes):
         state, info = env.reset(seed=args.seed + episode)
         controller = DiffusionControllerV2(learner, maze, args.seed + episode + 1000000, args.samples) if learner else None
-        encoder = controller.encoder if controller else FeatureEncoder(maze)
+        encoder_class = RoutedFeatureEncoder if getattr(args, "teacher", "original") == "routed" else FeatureEncoder
+        encoder = controller.encoder if controller else encoder_class(maze)
         episode_features, episode_labels = [], []
         executed_stop, disagreements = 0, 0
         for step in range(args.max_steps):
@@ -85,6 +89,7 @@ def collect(args):
             print(f"collect {episode + 1}/{args.episodes}: windows={len(features)} recent_return={np.mean(returns[-20:]):.1f}", flush=True)
     metadata = dict(format=FORMAT, seed=args.seed, episodes=args.episodes, max_steps=args.max_steps,
                     behavior=str(args.behavior) if args.behavior else "teacher", teacher_mix=args.teacher_mix,
+                    teacher=getattr(args, "teacher", "original"),
                     exploration=args.exploration, horizon=args.horizon,
                     seconds=time.perf_counter() - started, returns=returns, stats=stats)
     output = dict(features=torch.stack(features), actions=torch.stack(actions), valid=torch.stack(valid),
@@ -149,7 +154,8 @@ def train(args):
         offset += len(dataset["features"])
     data = {key: torch.cat([d[key] for d in datasets]) for key in ("features", "actions", "valid")}
     train_idx, val_idx = torch.cat(train_indices), torch.cat(val_indices)
-    model = NoMaDPacmanV2(horizon=data["actions"].shape[1], diffusion_steps=args.diffusion_steps)
+    model = NoMaDPacmanV2(horizon=data["actions"].shape[1], diffusion_steps=args.diffusion_steps,
+                          feature_dim=data["features"].shape[-1])
     if args.initialize:
         pretrained, _ = load_policy(args.initialize)
         model.load_state_dict(pretrained.state_dict(), strict=True)
@@ -226,10 +232,11 @@ def evaluate(args):
     v1.load_state_dict(v1_checkpoint["model"])
     env = BerkeleyEnv(max_episode_steps=args.max_steps)
     state, _ = env.reset(seed=args.eval_seed)
-    maze = Maze(state["map"][0, 0])
+    maze = {"original": Maze, "strong": StrongMaze, "routed": RoutedMaze}[getattr(args, "teacher", "original")](state["map"][0, 0])
     rows, started = [], time.perf_counter()
     metadata = dict(checkpoint=str(args.checkpoint), checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
                     checkpoint_epoch=checkpoint["epoch"], eval_seed=args.eval_seed, episodes=args.episodes,
+                    teacher=getattr(args, "teacher", "original"),
                     max_steps=args.max_steps, samples=args.samples, controllers=args.controllers,
                     wam_particles=args.particles, wam_horizon=args.wam_horizon, threads=torch.get_num_threads(),
                     torch=str(torch.__version__), device="cpu", protocol="v2-improvement")
@@ -313,6 +320,7 @@ def main():
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--behavior", type=Path)
+    parser.add_argument("--teacher", choices=["original", "strong", "routed"], default="original")
     parser.add_argument("--teacher-mix", type=float, default=0.2)
     parser.add_argument("--exploration", type=float, default=0)
     parser.add_argument("--initialize", type=Path)
