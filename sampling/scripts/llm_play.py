@@ -1,15 +1,18 @@
-import json, sys
+import argparse, json, sys
 from pathlib import Path
 import torch
 from pacman_wam.envs.pacman import PacmanEnv
 
-OUT = Path(__file__).resolve().parents[2] / 'experiments/llm_gameplay/luna6/seed_42'
-OUT.mkdir(parents=True, exist_ok=True)
+parser = argparse.ArgumentParser()
+parser.add_argument('--seed', type=int, default=42)
+parser.add_argument('--attempt', type=int, default=1)
+args = parser.parse_args()
+OUT = Path(__file__).resolve().parents[2] / f'experiments/llm_gameplay/luna6/seed_{args.seed}/attempt_{args.attempt:02d}'
+OUT.mkdir(parents=True, exist_ok=False)
 trajectory = OUT / 'trajectory.jsonl'
-trajectory.write_text('')
 torch.set_num_threads(1)
 env = PacmanEnv(num_envs=1, device='cpu', backend='eager', max_episode_steps=1000)
-state, info = env.reset(seed=42)
+state, info = env.reset(seed=args.seed)
 step = 0
 food0 = int(state['map'][0, 1].sum().item())
 
