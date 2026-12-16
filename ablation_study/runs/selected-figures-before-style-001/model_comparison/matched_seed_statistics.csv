@@ -1,0 +1,73 @@
+family,high,label,low,mean,metric,n,name,seeds,truncations,wins
+Direct PPO,1997.215,direct_ppo,1731.99,1868.4,native_score,10,Direct greedy PPO,10 11 12 13 14 15 16 17 18 19,0,0
+Direct PPO,84.06113537117902,direct_ppo,77.03056768558952,80.69868995633186,food_fraction,10,Direct greedy PPO,10 11 12 13 14 15 16 17 18 19,0,0
+Direct PPO,1.1619320904866737,direct_ppo,1.0993769563419697,1.1284275127964223,step_ms,10,Direct greedy PPO,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,628.3049999999998,mc_base,77.2775,357.1,native_score,10,MC · uniform / zero,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,37.81659388646288,mc_base,23.013100436681224,30.873362445414852,food_fraction,10,MC · uniform / zero,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,9.021822713768493,mc_base,8.815367536205272,8.911472717165012,step_ms,10,MC · uniform / zero,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,1471.0424999999993,actor,1003.5975,1241.6,native_score,10,MC · PPO / zero,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,76.41921397379913,actor,58.993449781659386,67.81659388646288,food_fraction,10,MC · PPO / zero,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,42.499860493555275,actor,39.91493261403753,41.1509538314062,step_ms,10,MC · PPO / zero,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,282.31249999999983,critic,-127.21,71.5,native_score,10,MC · uniform / critic,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,27.379912663755455,critic,14.847161572052403,20.56768558951965,food_fraction,10,MC · uniform / critic,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,16.56397890081992,critic,15.288439134087769,15.899549604906976,step_ms,10,MC · uniform / critic,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,1574.3374999999994,actor_critic,702.1,1143.1,native_score,10,MC · PPO / critic,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,70.21834061135371,actor_critic,40.17248908296943,55.283842794759835,food_fraction,10,MC · PPO / critic,10 11 12 13 14 15 16 17 18 19,0,0
+Actor / critic,46.92563783720838,actor_critic,44.56153578166494,45.67323263250519,step_ms,10,MC · PPO / critic,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,197.20499999999993,shooting_base,-138.815,24.2,native_score,10,Shooting · R=1,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,26.507641921397365,shooting_base,15.675764192139738,21.179039301310045,food_fraction,10,Shooting · R=1,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,8.891308972929906,shooting_base,8.360096942734069,8.60056043626377,step_ms,10,Shooting · R=1,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,48.504999999999924,shooting_R2,-250.5025,-107.3,native_score,10,Shooting · R=2,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,19.78165938864629,shooting_R2,12.139737991266376,15.938864628820962,food_fraction,10,Shooting · R=2,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,8.628441889489425,shooting_R2,8.199552822210377,8.374600528226953,step_ms,10,Shooting · R=2,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,-119.39750000000004,shooting_R4,-364.4,-255.8,native_score,10,Shooting · R=4,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,18.210698689956317,shooting_R4,7.685589519650655,12.40174672489083,food_fraction,10,Shooting · R=4,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,8.215780352992393,shooting_R4,7.993723049523783,8.113031384587428,step_ms,10,Shooting · R=4,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,-324.29750000000007,shooting_R8,-421.90999999999997,-375.2,native_score,10,Shooting · R=8,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,10.91703056768559,shooting_R8,5.676855895196506,8.16593886462882,food_fraction,10,Shooting · R=8,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,8.202076416311499,shooting_R8,8.107537532836325,8.15049116212819,step_ms,10,Shooting · R=8,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,240.70749999999987,cem_base,-238.31,-16.9,native_score,10,CEM · R=1,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,33.44978165938865,cem_base,13.144104803493448,22.445414847161572,food_fraction,10,CEM · R=1,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,16.62235117286027,cem_base,15.655120775464937,16.121468562212836,step_ms,10,CEM · R=1,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,39.3,cem_R2,-260.3025,-122.4,native_score,10,CEM · R=2,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,22.096069868995635,cem_R2,12.270742358078602,17.074235807860262,food_fraction,10,CEM · R=2,10 11 12 13 14 15 16 17 18 19,0,0
+Candidate search,16.87230964069375,cem_R2,15.738224408373915,16.258634194099148,step_ms,10,CEM · R=2,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,576.6,position,112.28,350.5,native_score,10,MC · positional value,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,37.4235807860262,position,24.671397379912666,31.353711790393014,food_fraction,10,MC · positional value,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,8.483847714179014,position,8.284440755775197,8.389903113768653,step_ms,10,MC · positional value,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,834.7,nearest,255.085,554.2,native_score,10,MC · nearest food,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,48.03493449781659,nearest,28.994541484716162,38.733624454148476,food_fraction,10,MC · nearest food,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,8.772607226463668,nearest,8.629359176633132,8.704043098724082,step_ms,10,MC · nearest food,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,612.8274999999995,median,110.18,354.2,native_score,10,MC · median food,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,41.57205240174673,median,25.93886462882096,33.493449781659386,food_fraction,10,MC · median food,10 11 12 13 14 15 16 17 18 19,0,0
+Food attraction,9.010043565524201,median,8.824401321590006,8.914730932753958,step_ms,10,MC · median food,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,-251.8,mc_long,-402.5025,-336.3,native_score,10,MC · native · H=20,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,13.668122270742359,mc_long,6.899563318777292,9.825327510917031,food_fraction,10,MC · native · H=20,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,30.394018231431954,mc_long,27.525507168558335,29.166979238325933,step_ms,10,MC · native · H=20,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,591.0124999999998,exploration_H5,-22.81,243.6,native_score,10,MC · exploration,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,33.056768558951966,exploration_H5,19.781659388646286,26.02620087336245,food_fraction,10,MC · exploration,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.260851261482482,exploration_H5,8.839358077539833,9.0608804567778,step_ms,10,MC · exploration,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,-11.997500000000036,exploration_H20,-286.8075,-156.8,native_score,10,MC · exploration · H=20,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,22.35917030567684,exploration_H20,12.22707423580786,17.074235807860262,food_fraction,10,MC · exploration · H=20,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,31.981488720860362,exploration_H20,25.38644067135042,28.849488442214618,step_ms,10,MC · exploration · H=20,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,529.1099999999999,native_no_turn,-14.104999999999999,252.7,native_score,10,MC · native without turn cost,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,36.5938864628821,native_no_turn,20.829694323144107,28.64628820960699,food_fraction,10,MC · native without turn cost,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.734009678863044,native_no_turn,9.52688924333593,9.632031023824993,step_ms,10,MC · native without turn cost,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,306.60249999999996,exploration_without_food_reward,-143.20749999999998,72.5,native_score,10,Exploration without food reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,26.943231441048034,exploration_without_food_reward,15.633187772925762,21.31004366812227,food_fraction,10,Exploration without food reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.532467198840257,exploration_without_food_reward,9.234335978564381,9.368766587547366,step_ms,10,Exploration without food reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,317.4249999999996,exploration_without_ghost_reward,-20.764999999999976,154.8,native_score,10,Exploration without ghost reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,28.122270742358076,exploration_without_ghost_reward,19.388646288209607,24.06113537117904,food_fraction,10,Exploration without ghost reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.376732102561563,exploration_without_ghost_reward,9.024543220138693,9.212605087353275,step_ms,10,Exploration without ghost reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,583.3249999999996,exploration_without_win_reward,-19.117499999999996,243.6,native_score,10,Exploration without win reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,32.969432314410476,exploration_without_win_reward,19.781659388646286,26.02620087336245,food_fraction,10,Exploration without win reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.265588817339031,exploration_without_win_reward,8.829014060602875,9.063110472429585,step_ms,10,Exploration without win reward,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,755.5074999999999,exploration_without_inactivity_penalty,32.58250000000001,377.2,native_score,10,Exploration without inactivity penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,47.51200873362444,exploration_without_inactivity_penalty,24.27838427947598,35.633187772925766,food_fraction,10,Exploration without inactivity penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.515512058755716,exploration_without_inactivity_penalty,9.330347500348049,9.42482255079462,step_ms,10,Exploration without inactivity penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,237.9,exploration_without_turn_penalty,-137.61999999999998,52.4,native_score,10,Exploration without turn penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,26.42030567685588,exploration_without_turn_penalty,16.46288209606987,21.746724890829693,food_fraction,10,Exploration without turn penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.49940532925491,exploration_without_turn_penalty,9.050432778924113,9.29024921034441,step_ms,10,Exploration without turn penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,-336.1,exploration_without_early_death_penalty,-396.5025,-366.5,native_score,10,Exploration without early-death penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,9.475982532751091,exploration_without_early_death_penalty,6.899563318777292,8.209606986899564,food_fraction,10,Exploration without early-death penalty,10 11 12 13 14 15 16 17 18 19,0,0
+Reward / horizon,10.008921574125768,exploration_without_early_death_penalty,9.804119021755241,9.901655613605026,step_ms,10,Exploration without early-death penalty,10 11 12 13 14 15 16 17 18 19,0,0

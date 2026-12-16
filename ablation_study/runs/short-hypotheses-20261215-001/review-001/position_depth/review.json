@@ -1,0 +1,13 @@
+{
+  "job": "position_depth",
+  "bootstrap_replicates": 5000,
+  "analysis_seed": 4141,
+  "own_episodes": 50,
+  "plotted_episodes": 50,
+  "outcomes": {
+    "win": 0,
+    "loss": 50,
+    "truncation": 0
+  },
+  "audit": "passed"
+}

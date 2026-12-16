@@ -1,0 +1,13 @@
+{
+  "job": "actor_critic",
+  "bootstrap_replicates": 5000,
+  "analysis_seed": 4141,
+  "own_episodes": 32,
+  "plotted_episodes": 40,
+  "outcomes": {
+    "win": 0,
+    "loss": 40,
+    "truncation": 0
+  },
+  "audit": "passed"
+}

@@ -1,0 +1,17 @@
+START unit_tests
+DONE unit_tests 3.77s
+START source_collect
+DONE source_collect 1.87s
+START source_bank
+DONE source_bank 0.34s
+START source_risk
+DONE source_risk 39.59s
+START planner_previews
+DONE planner_previews 114.97s
+START source_events
+DONE source_events 0.01s
+START saved_replay
+DONE saved_replay 1.58s
+START preliminary_figures
+DONE preliminary_figures 3.81s
+Preview artifacts saved in /home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/first-checks-20261215-001

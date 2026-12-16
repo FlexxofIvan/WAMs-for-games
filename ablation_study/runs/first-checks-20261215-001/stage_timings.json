@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "unit_tests",
+    "status": "passed",
+    "seconds": 3.7745954249985516
+  },
+  {
+    "stage": "source_collect",
+    "status": "passed",
+    "seconds": 1.8693348060041899
+  },
+  {
+    "stage": "source_bank",
+    "status": "passed",
+    "seconds": 0.33722960800514556
+  },
+  {
+    "stage": "source_risk",
+    "status": "passed",
+    "seconds": 39.593193681008415
+  },
+  {
+    "stage": "planner_previews",
+    "status": "passed",
+    "seconds": 114.97117653200985
+  },
+  {
+    "stage": "source_events",
+    "status": "passed",
+    "seconds": 0.005557205993682146
+  },
+  {
+    "stage": "saved_replay",
+    "status": "passed",
+    "seconds": 1.579890824999893
+  },
+  {
+    "stage": "preliminary_figures",
+    "status": "passed",
+    "seconds": 3.812117921988829
+  }
+]

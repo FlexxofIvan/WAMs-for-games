@@ -1,0 +1,16 @@
+{
+  "episodes": 80,
+  "baseline_mismatch_seeds": [],
+  "checked_fields": [
+    "score",
+    "length",
+    "active_transitions",
+    "allocated_transitions"
+  ],
+  "wins": {
+    "baseline": 0,
+    "nearest": 0,
+    "no_wait_cost": 0,
+    "both": 0
+  }
+}

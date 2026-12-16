@@ -1,0 +1,2102 @@
+{
+  "seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "episodes_per_strategy": 40,
+  "analysis_seed": 4141,
+  "bootstrap_replicates": 2000,
+  "formula": "sqrt(mean(sum((food_xy - mean(food_xy))**2,axis=1)))",
+  "units": "Euclidean grid cells",
+  "capsules_excluded": true,
+  "none_definition": "legacy positional value retained, food attraction removed",
+  "time_support": "pre-action states only, no extrapolation after episode ends",
+  "fraction_support": "first observed attainment of each fraction, no extrapolation",
+  "empty_food": "undefined (NaN)",
+  "records": [
+    {
+      "strategy": "position",
+      "seed": 10,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/0aa35aca45b03619c36d3c5fc7ceff3614dc886dd3d3b92f540b1220d9b8012c.json",
+      "episode_turns": 74,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 11,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/ebb0e66c3d20f46044f36cac70daac904f6ccc3758f0b11b23711892f0bd53c7.json",
+      "episode_turns": 135,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 12,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/aa4d3dd197a8fcdb8ae7d0309fa7cec80d092179de5ed3c363ede41d42550887.json",
+      "episode_turns": 150,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 13,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/ae0507ad054c32185a2eff0faaf755f94e062b644075ef58068e1946f6d112a1.json",
+      "episode_turns": 98,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 14,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/4632ef9cea9b2b7fac809776ad5064c9eb4abd62aa4459a2fcc08640a35366a2.json",
+      "episode_turns": 153,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 15,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/92601126493b300cad90e2555833c245a71125928a4143fd046de1f5cb084f65.json",
+      "episode_turns": 118,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 16,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/b72cab0bb73ec9d459f20fc489876b1351fc023b1d409e92153f7c5f0b2e1a18.json",
+      "episode_turns": 49,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 17,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/2f4be8dc3e06b660f0d3b0922cd4011d40c60027f0fb764ae50079bf954d0db5.json",
+      "episode_turns": 134,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 18,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/731b31c93dfc0a5331f485a76f4464e97843c0ec9c4310425a7d62157eb37a8e.json",
+      "episode_turns": 123,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 19,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/a19465810427b0ddd84826126409602aeb1e0b4626b150d08a2c0607b29686cd.json",
+      "episode_turns": 41,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 20,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/8a42deaa2709107a658cc934c60301c4ebbe161d4c3efaa65628f89910268d7d.json",
+      "episode_turns": 81,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 21,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/023ac6039543a2d5d38194a504dbc31acd52c335c1ce647bee3f08e2d75c9971.json",
+      "episode_turns": 67,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 22,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/06c282e9437c279384883cdd57498ea0fe82002e5db3f884e0d2eae40b31fbf2.json",
+      "episode_turns": 135,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 23,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/2bea4b99744456cfbaf21a3d7cfffcb179cb0dbb18ad7bb7ed8637bd838710ae.json",
+      "episode_turns": 63,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 24,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/7b2c5f675d7e2938bce250e46396d3e411acb28be751b5df4f0d8269ec9a5eac.json",
+      "episode_turns": 152,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 25,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/70075039f80f5b7b7feabd6a956326776bc36455769d1c5f0e75588eb0228ddf.json",
+      "episode_turns": 138,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 26,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/7bf5c6403bed2155673c42d6ff4aa0ed9ddca092cbc8c44c2b303c8244218b71.json",
+      "episode_turns": 46,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 27,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/86b5528286d586be439ce9b7cdf5e9d0bfab645e5b93e2c5f35e2dfde1f9e056.json",
+      "episode_turns": 26,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 28,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/9266d61401b923168d3f84f7c2f30f30a41f73fdb6b764f308a0035511c97372.json",
+      "episode_turns": 91,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 29,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/90727d1e799fc65b16cb09071a2f2cc5e5186fa15545235f327c531494df1bac.json",
+      "episode_turns": 51,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 30,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/0b498f79b8621a32f0e9fed7fabe6b445eb23614c8d9b39db96e36e619f9e1fa.json",
+      "episode_turns": 22,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 31,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/5ac68f0667f5e6c40743af43de8509ea9e1aaefcb1c8a53b502455121e256dde.json",
+      "episode_turns": 166,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 32,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/da9c1a2945b018a309f0e109989e567f9877a92e3db42fafa5616a72abd45a7f.json",
+      "episode_turns": 92,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 33,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/3b514c42db6aa97547a5d4d20f8f313e2575e0a840af259c7c2cea8a484de8c8.json",
+      "episode_turns": 66,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 34,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/d6749756d4b3e2748300096941ee9ae06d307b509a417d2d5d770578188b1821.json",
+      "episode_turns": 93,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 35,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/4a4504a0689ceb26f925babc2e689300700084a5648de3e781cb58bc8b086992.json",
+      "episode_turns": 24,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 36,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/64ce1c63726a5f460bbd5c7a3da9c600b2109c1ad68e0e7046cb22b2a0b81e93.json",
+      "episode_turns": 186,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 37,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/745b2fa5d4542c2c75b82c7de0daa30832f1fefcb63dfec1fb9f40700ee30dee.json",
+      "episode_turns": 144,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 38,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/76a31c8b5a28d8c53b082d8eacf6fb0aa875c082576add5aac0bb6a38045514e.json",
+      "episode_turns": 236,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 39,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/7310c503ddc8bc78cfa1418ead99d967a0148164c6ae9fb22063d07200f4be0f.json",
+      "episode_turns": 119,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 40,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/fe46f9d6a280c3e5af092596af099e22578783e3eb0ea3f3671e6312ce5e11fc.json",
+      "episode_turns": 79,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 41,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/81ffe79f2a4953e8f394f0933b84cf77769e219c50714993d982c2617c5a8dd5.json",
+      "episode_turns": 134,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 42,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/17c5e8f3b866af027f0c616cbfb5290f82d7b53dc93f8f18944b3edcdfe38b9a.json",
+      "episode_turns": 26,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 43,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/c6ebd1836c0a17a57983a4bba17082c9de3e9812adc369b6bc29122eb8335fb6.json",
+      "episode_turns": 167,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 44,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/480235e339ad876036c805da5b332fc87872aab66d463a2a56b49c0f1c515b9a.json",
+      "episode_turns": 58,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 45,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/4cd5388af8f554d756c104f60bcb1966f484bb953270c4ef65a1682028960e9c.json",
+      "episode_turns": 77,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 46,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/cd7dae04491a119c13c5fdd20be3d56164918008ad95f75d5b838100df2cfe05.json",
+      "episode_turns": 136,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 47,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/d4c4dead9e3ab526ba4e42b57fbadf8128e60dcce803dfcd266af1baa806dcc8.json",
+      "episode_turns": 105,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 48,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/3618d3dc5bd54fd8b0c31f93a6e8a8b2d87d58c574cb13998cea9655588ff278.json",
+      "episode_turns": 115,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "position",
+      "seed": 49,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/daa05512b1383f6b2978dcd4f21614f5a142eebbb1e58a31203d3eae75d96534.json",
+      "episode_turns": 136,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "position",
+        "method": "mc",
+        "value": "position"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 10,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/d6ee88b409179c29ff3d5c480c3fd6161eef1105beed9329c9bd9d4dc37e5474.json",
+      "episode_turns": 80,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 11,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/115ce6b39b681f7fc5df37c19b391fe14e5084451d05fabd6729b5dcb8fa99e0.json",
+      "episode_turns": 135,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 12,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/9f2586638eff433d50a08044104aa0b09d0b87d48a9e6c390bd1b5397e2b66d4.json",
+      "episode_turns": 127,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 13,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/7be1303e40afc2c55db3fc38463601350e059cdc6b10c59d0747a8ebfee98c3a.json",
+      "episode_turns": 117,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 14,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/ecd801a59348ecd4571f4c2f1770255a35f2f07075a366a4da462ff4e49621e6.json",
+      "episode_turns": 119,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 15,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/a10a159dd32d97495955341f86852b6af165387a3e0c4b0ae25253605d00f5c9.json",
+      "episode_turns": 118,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 16,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/a50f47bf58d4af833cccd974a5cd5092e441470461b1d689685ed29c70d1b3d8.json",
+      "episode_turns": 49,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 17,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/7fdff8e2f60613178d11722663dcbb8e8cb4492187640bf0560d826e41b316db.json",
+      "episode_turns": 134,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 18,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/1279f2388b445173db7ca242fd6a17757056d5855334bb5886905cc00d332cd3.json",
+      "episode_turns": 208,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 19,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/7592e0d46b0780b512eda71096a8756e8f24e42e20751b42803fce363e0a056d.json",
+      "episode_turns": 41,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 20,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/1f292fe062fca464084b65453e0388aba6dd3839f377f6f7d55a19b7741ce267.json",
+      "episode_turns": 81,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 21,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/ffc7dec8126e0d3087ce088ffdc731ae1e191933e5c0d6fbbba41e9305297372.json",
+      "episode_turns": 67,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 22,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/2bd85da7c965326652ab24d0c429f70bf676eaf8bdbfa6538ded46ac7a83fe68.json",
+      "episode_turns": 135,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 23,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/500f8b519ee6c86007cf2b909ca4e5e4c635c78d6d55dfeaf1693892e52754e0.json",
+      "episode_turns": 63,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 24,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/788cbe19e602beb4b1733a8f1e6dcdd2e1236f77cd26168722888baf88e2bb65.json",
+      "episode_turns": 152,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 25,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/3d07c19ac6e121cd02b67eae2ef0dd370b3a1a3ef30d7d0cdcff5c2948f34a8f.json",
+      "episode_turns": 138,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 26,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/fd93a8abfa843ea015e3769efb8f57a00c7c64a2e4a52d2f4c22ab2b798656c7.json",
+      "episode_turns": 46,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 27,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/ec7a0e48dbed2bd964802469abe0b99f0057b8a3d965e8d3e79fa2f2acd58ef0.json",
+      "episode_turns": 26,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 28,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/e6a4460534bffaec68782d7900401260236092f7472267816f32e9be2ae2058b.json",
+      "episode_turns": 161,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 29,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/c9d870d15b9a5ce96419ee55929c9b6ebe1db4df5dca1413f6818425bac51084.json",
+      "episode_turns": 51,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 30,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/cb7d994fa7050c5a44e48f4328d54a0cbed3028c719dd6ddf122c66fd914b275.json",
+      "episode_turns": 22,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 31,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/2d9c8777ab550863947006014a0e229b396554b5f64da83dad1b5ce9ac98ac79.json",
+      "episode_turns": 166,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 32,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/2a377591fb53aedd9b137dbdaec8162ec52403a1bfb0e2c5ea656356201ff244.json",
+      "episode_turns": 85,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 33,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/4249898626d6138bb72c7b0a35fe9487f3f0ff65ac22b64c8a48fd68cce6d6ff.json",
+      "episode_turns": 138,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 34,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/d5cdfc89abe1d5a2f0658f75e597349acf0cf010c5d11c4e98cd614ee336ee5e.json",
+      "episode_turns": 93,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 35,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/cb97788317c5779da78b68b5231171266986da047574d90dc9349a1b02ba64cb.json",
+      "episode_turns": 90,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 36,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/e122e25e376a43a270dba7bd84e4e511878911c3461eb1be4505580372f68b88.json",
+      "episode_turns": 127,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 37,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/3839c2b8cbf5ece0e8fc07d6f1b894a7da0fac93b0b0b8acd8625889a27a0143.json",
+      "episode_turns": 156,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 38,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/9a14d383c7ede910411b38e789a68bf157cf4ecf936201733c1315e71ef66a56.json",
+      "episode_turns": 137,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 39,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/534e86fa95269c03b346742c29d7b6c98be3aa48e908117987012275b6299771.json",
+      "episode_turns": 112,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 40,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/f32ac7db522cafe27a68277af457fdbbf758d0553895d28577b8a717a9c2dab5.json",
+      "episode_turns": 79,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 41,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/e09ca862304dbf11d8b148d5d2e5858b36ce696222744d0c2ecddf821a3b90fb.json",
+      "episode_turns": 134,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 42,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/8a76feebf3f5ba59aa98c72f9f46943873408d9ad9a89c2bd5f783dde98fd730.json",
+      "episode_turns": 26,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 43,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/52642ef3c9875ea8c025b3f8dcb9ebd01eb093d6700ed68b1afae08540f245af.json",
+      "episode_turns": 79,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 44,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/35c4d0a79e5309e64c67ee39ce1d2399f7f02b2448ba8f0b783957fe8520c37d.json",
+      "episode_turns": 58,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 45,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/5e06481f9a2ba37eff226f85aeecb4eba8fd76e2e0196200c8cc5999c0fdd06d.json",
+      "episode_turns": 77,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 46,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/6bf45b4b77c07c3982d3db148f25401c812fe79dff18f9f8ee31473ac96ab1e8.json",
+      "episode_turns": 261,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 47,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/14363a3a9250f26792b218b444aa4b7773e66db529e6741e6689933fdef364f1.json",
+      "episode_turns": 196,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 48,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/aa4f23e6f1e632eb4cd400ea978a4ed0df426fcf9d7aab1507e37ef8e192e539.json",
+      "episode_turns": 128,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "median",
+      "seed": 49,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/b2248c5319a46ac44092e654b0085f65124a2f11dd95a8a82ed8dee442c2901c.json",
+      "episode_turns": 174,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "median",
+        "method": "mc",
+        "value": "median"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 10,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/409a4523c9ccccd7ddc9e747d77b57656a92af1ec5ea8a527109de971c5b3c99.json",
+      "episode_turns": 182,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 11,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/91c21e71a458e905e75449c5a272c25cce13dd664329be659087496899e586d0.json",
+      "episode_turns": 135,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 12,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/88ba7f9d6c20865eef5cb9591d50cd433c87fd09aad5f0f40c587b69b36dc45b.json",
+      "episode_turns": 202,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 13,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/31957a2f06df472dce77b0ad2f248f523b278f9b79bb1509b6bb24e97159253c.json",
+      "episode_turns": 120,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 14,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/565522e461de51b31424432ccda3b1fbd2571b5066700011f7ed9f1fb5f401e9.json",
+      "episode_turns": 165,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 15,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/31b02b2041209fc0804f2e6f456652c24d83bec5f514b7073e518664b21fb840.json",
+      "episode_turns": 118,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 16,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/08e19acf0f1d20e4964848f35c82b988421933cab21b1fb490f1404dcaab8925.json",
+      "episode_turns": 49,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 17,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/dc2202a3df99ecf475241d57d8c1d89052b8b8e70d7bb99c3de875d4be369ea2.json",
+      "episode_turns": 108,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 18,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/554c9de5bc8b9a6b701c5f4660eed4facc6170cd0fdcf7d1d4614338764e8f52.json",
+      "episode_turns": 208,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 19,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/short-hypotheses-20261215-001/food_attraction/data/evaluations/ce2bb2f199372f08c61f9c7b512354d820e83c481906fee5bc31be3404ebdba3.json",
+      "episode_turns": 41,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 20,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/656c75a71140606171ad03d224bb13aa7c196356aafa7a1cf32b2995b3070f3e.json",
+      "episode_turns": 118,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 21,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/980aa3e49c8c715707c018d689069df296cece587d1c8db5e4b7e8a8104e56a7.json",
+      "episode_turns": 93,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 22,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/e874499acf8e4b153ad4c6859b3f1d1cc4bc2e8c38911df8c3a0a3b19dcd2c63.json",
+      "episode_turns": 135,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 23,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/0509c85aaebe9aa5707f64de68784ecfc54535069ea6aa0c41090098ca8873dd.json",
+      "episode_turns": 63,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 24,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/4b46b962e925862a6e69f70f349f77bb41dee8406ed47a12857ee42b96d50693.json",
+      "episode_turns": 186,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 25,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/7b5c891c8756da6bab9166ce79aea52fd79fa517de61f018cc30822693ab4cf4.json",
+      "episode_turns": 138,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 26,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/4d211c5821f228b19f959705bad77fd274a9fdc3660f447e7dcad3d7ea2383e1.json",
+      "episode_turns": 46,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 27,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/50e773fe88759734a966609eeeed678a3bc643e7a35d2a2649e06e7ade79c8fb.json",
+      "episode_turns": 26,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 28,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/c7a67d88290577a36d0971e5bfbd9da4e823626eba792a555c58518531df9287.json",
+      "episode_turns": 81,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 29,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/006787f1f8b3a2f8467756c12c9d9d3cb47899c91783850189d36ca08ca0b2e9.json",
+      "episode_turns": 51,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 30,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/a757befd17a3ddc71be80090b8a05b1777f02af07def4e985e88103e3dbc5adc.json",
+      "episode_turns": 22,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 31,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/3a84d639aa62a4f7eb5f72c7a074160ed7baa3a9d7f553851485e82dc6422cc9.json",
+      "episode_turns": 195,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 32,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/ab40e1c4d2c0595db6291ebc5e4418c0c0efe80068186580aa6aed520aa6d21e.json",
+      "episode_turns": 75,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 33,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/f41a94623dd90a9cfa0b8fc643546741d8a318f81d89d4e572669928cbf873fa.json",
+      "episode_turns": 181,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 34,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/6bd1feb20731419e7ed71e122d164b69d7b0fe89a4be3354a6212e327c412a56.json",
+      "episode_turns": 93,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 35,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/8e2ad9b3cb8d2f8923d0e88e2567600b11ea910da291549f32deb8f28dadcf8e.json",
+      "episode_turns": 24,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 36,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/56031a1f075baa45bd081c24b4dfbe85baf66aefdba9dc61015e6d75caf3b42a.json",
+      "episode_turns": 164,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 37,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/952b7264266dbd0fca69a774a44ed96ee9e90c67e99d89b9be7bb2bf2300b4b8.json",
+      "episode_turns": 139,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 38,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/bd68683256010fd76efe6dffbb90f15cf75864fcd4e6324155faf871b6319c53.json",
+      "episode_turns": 181,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 39,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/6f340c889091ef2fa1229e4bbf2ba3ab2d0ae2f06d1dffa23c3e300dc3b2d51b.json",
+      "episode_turns": 112,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 40,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/4e7c047fac8b1f3c08f32c7f865a6e39e2e3b7dbd5e3ce0f7c28a30422e1540c.json",
+      "episode_turns": 79,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 41,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/080ec049885a3f1360f29c06c8fbf6226a71ee91c4f94579a56cd7486f056a57.json",
+      "episode_turns": 134,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 42,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/093340e40cfab5b06aa6854bf42d6b92fb64d791437b26b801d4ec3981781f49.json",
+      "episode_turns": 26,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 43,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/c3335a9701207a42082e52f6ee8e8b533e55c1f0b095e7b2e82231c4473da6dd.json",
+      "episode_turns": 74,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 44,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/cdd9b3f4b5c389856eabcfa9815259a6952e5c5b32613ba7789488b67dbdeb2b.json",
+      "episode_turns": 58,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 45,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/95d907a3a22de3e170cd2d3555b74557f78b8e27b4c2bc313c6dbfca72632590.json",
+      "episode_turns": 175,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 46,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/8141d869f9c30f26b31021ea39fa43eb5f22cb820b0a9ea24f7493f2b980a969.json",
+      "episode_turns": 221,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 47,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/40f18d73102a70176a7bd11a37e1b97318509468d215a1dd39b8fd9eff2114fe.json",
+      "episode_turns": 206,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 48,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/52f53b1a7385e6e72f3f322af830a52fec58cab664683e67ad51d46d9e0fb516.json",
+      "episode_turns": 193,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    },
+    {
+      "strategy": "nearest",
+      "seed": 49,
+      "record": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/food-attraction-extension-001/new_seeds/evaluations/0d0aa6e89793cf0fa369531d8917eda3fb63f527593d9e6eb0b34b1e23b0230a.json",
+      "episode_turns": 177,
+      "settings": {
+        "backend": "wam",
+        "config": {
+          "budget": 16,
+          "horizon": 5
+        },
+        "food_weight": 1.0,
+        "label": "nearest",
+        "method": "mc",
+        "value": "nearest"
+      }
+    }
+  ],
+  "limits": [
+    "descriptive dispersion, not prediction error",
+    "Euclidean distance ignores maze walls",
+    "later turns/fractions have changing episode support",
+    "coordinate-wise RMSE would be this value divided by sqrt(2)"
+  ]
+}

@@ -1,0 +1,14 @@
+START risk_horizon estimate=10.3min
+END risk_horizon complete 534.9s
+START native_caution estimate=13.9min
+END native_caution complete 78.5s
+START reward_components estimate=14.0min
+END reward_components complete 118.8s
+START food_attraction estimate=5.0min
+END food_attraction complete 38.3s
+START position_depth estimate=8.1min
+END position_depth complete 60.6s
+START candidate_repeats estimate=13.9min
+END candidate_repeats complete 69.6s
+START actor_critic estimate=15.2min
+END actor_critic complete 231.6s

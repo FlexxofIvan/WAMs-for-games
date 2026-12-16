@@ -1,0 +1,61 @@
+{
+  "variants": {
+    "baseline": [
+      false,
+      2.0
+    ],
+    "nearest": [
+      true,
+      2.0
+    ],
+    "no_wait_cost": [
+      false,
+      0.0
+    ],
+    "both": [
+      true,
+      0.0
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "workers": 8,
+  "threads": 1,
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "bootstrap_seed": 42,
+  "bootstrap_samples": 10000,
+  "source_sha256": {
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/results/mc_cem_h5_20261214_023057/episodes.csv": "2b7ab0d18e04db073a93c129faeac2c98aaa0b74c5123ee5915ab9a1341258a0",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/results/mc_cem_h5_20261214_023057/rewards_snapshot.py": "0536fef3c33ecaadd82522975dfb771ca6fe85862e09a9f46ebbd4835f63b008",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/results/mc_cem_h5_20261214_023057/settings.json": "9d780bce5d5112981b0718cdf0a5bef73f1bb1a345d319f518789e068adc8302",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/src/pacman_wam/envs/berkeley.py": "28ea7ef931f2b46b268f4e7b53e6acd829a228dd56e82bfcafe3b733ab1f69fa",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/src/pacman_sampling/__init__.py": "46747fc29c23da2c293441543165216a645de196f414d67fad66bdd16af845fa",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/src/pacman_sampling/evaluation.py": "d4263ae7d953f2f0fe80b439bafc53f85f4c3f9b3951d761a1f12d243fe741ea",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/src/pacman_sampling/planners.py": "27d65ebd3bd67fdf467d4b4376e8f94831d687f9b6ec78f8a5bbf0a4ab6e8ad5",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/src/pacman_sampling/position_value.py": "6443a203803ba338ed5fe56ba6bd1c9ab8c87a50e06d510cfb09df2fc43d4a35",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/src/pacman_sampling/rewards.py": "04897c51088c7cb291ada7e3c55d9eb76e6b5c5fbd6c7481589f1947ae498c50",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/src/pacman_sampling/rollout.py": "5220d6bf923e8cffd968fb423768ab32366403395ab8caedad3f5e358564e1a5",
+    "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/sampling/src/pacman_sampling/simulator.py": "e206fa512404dd2fe428517a410d4f0cac610796c375b1c58aba4e467492260f"
+  }
+}

@@ -79,3 +79,32 @@ class Backends(unittest.TestCase):
             torch.testing.assert_close(result.returns, expected)
             if gamma == 1:
                 self.assertGreater(float(result.returns[0]), float(result.returns[1]))
+
+    def test_capture_capsule_and_win(self):
+        env = RecordedBerkeley()
+        try:
+            state, _ = env.reset(seed=4)
+            # Eating a capsule and capturing a collocated ghost happen in one turn.
+            y, x = state["map"][0, 2].nonzero()[0].tolist()
+            state["positions"][0, 0] = torch.tensor([x, y])
+            state["positions"][0, 1] = torch.tensor([x, y])
+            env.set_state(state)
+            _, _, done, _, info = env.step(0)
+            kinds = [event["kind"] for event in info["event_trace"]]
+            self.assertIn("capsule", kinds)
+            self.assertIn("capture", kinds)
+            self.assertEqual(int(info["events"]["ghosts_eaten"][0]), kinds.count("capture"))
+            self.assertFalse(bool(done[0]))
+            # Put the last pellet at Pac-Man and check true win semantics.
+            state, _ = env.reset(seed=4)
+            x, y = state["positions"][0, 0].long().tolist()
+            state["map"][0, 1] = 0
+            state["map"][0, 1, y, x] = 1
+            env.set_state(state)
+            _, reward, done, timeout, _ = env.step(0)
+            self.assertTrue(bool(done[0]))
+            self.assertFalse(bool(timeout[0]))
+            self.assertTrue(env._game.isWin())
+            self.assertEqual(float(reward[0]), 509.)
+        finally:
+            env.close()

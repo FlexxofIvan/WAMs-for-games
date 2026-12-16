@@ -60,7 +60,7 @@ def mine(run):
                 start = index+1
     path = run.output / "events.json"
     if not path.exists():
-        publish(path, dict(candidates=candidates, ghost_hunting="unverified: capture instrumentation pending"))
+        publish(path, dict(candidates=candidates, ghost_hunting="unverified: capsule-wait and chase detector not implemented"))
 
 
 def replay(run):

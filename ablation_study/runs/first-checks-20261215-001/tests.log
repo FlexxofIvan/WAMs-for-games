@@ -1,0 +1,19 @@
+test_capture_capsule_and_win (test_backends.Backends.test_capture_capsule_and_win) ... ok
+test_exact_snapshot_and_timeout (test_backends.Backends.test_exact_snapshot_and_timeout) ... ok
+test_rollout_terminal_bootstrap_and_reward_order (test_backends.Backends.test_rollout_terminal_bootstrap_and_reward_order) ... ok
+test_shared_planners_and_rng (test_backends.Backends.test_shared_planners_and_rng) ... ok
+test_episodes (test_completion.Completion.test_episodes) ... skipped 'set ABLATION_RUN to completed smoke output'
+test_matched_risk (test_completion.Completion.test_matched_risk) ... skipped 'set ABLATION_RUN to completed smoke output'
+test_offline_artifacts (test_completion.Completion.test_offline_artifacts) ... skipped 'set ABLATION_RUN to completed smoke output'
+test_provenance (test_completion.Completion.test_provenance) ... skipped 'set ABLATION_RUN to completed smoke output'
+test_invalid_prefixes_rejected (test_completion.RiskChecks.test_invalid_prefixes_rejected) ... ok
+test_failure_stops_downstream_stages (test_interfaces.Interfaces.test_failure_stops_downstream_stages) ... ok
+test_guards_before_execution (test_interfaces.Interfaces.test_guards_before_execution) ... ok
+test_inspection (test_interfaces.Interfaces.test_inspection) ... ok
+test_identity_and_resume (test_storage.Storage.test_identity_and_resume) ... ok
+test_publication_preserves_completed_data (test_storage.Storage.test_publication_preserves_completed_data) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.595s
+
+OK (skipped=4)

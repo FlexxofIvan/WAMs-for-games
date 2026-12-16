@@ -1,0 +1,89 @@
+[
+  {
+    "job": "risk_horizon",
+    "bootstrap_replicates": 5000,
+    "analysis_seed": 4141,
+    "roots": 16,
+    "tasks": 300,
+    "trajectories": 9600,
+    "audit": "passed"
+  },
+  {
+    "job": "native_caution",
+    "bootstrap_replicates": 5000,
+    "analysis_seed": 4141,
+    "own_episodes": 40,
+    "plotted_episodes": 40,
+    "outcomes": {
+      "win": 0,
+      "loss": 40,
+      "truncation": 0
+    },
+    "audit": "passed"
+  },
+  {
+    "job": "reward_components",
+    "bootstrap_replicates": 5000,
+    "analysis_seed": 4141,
+    "own_episodes": 80,
+    "plotted_episodes": 90,
+    "outcomes": {
+      "win": 0,
+      "loss": 90,
+      "truncation": 0
+    },
+    "audit": "passed"
+  },
+  {
+    "job": "food_attraction",
+    "bootstrap_replicates": 5000,
+    "analysis_seed": 4141,
+    "own_episodes": 30,
+    "plotted_episodes": 30,
+    "outcomes": {
+      "win": 0,
+      "loss": 30,
+      "truncation": 0
+    },
+    "audit": "passed"
+  },
+  {
+    "job": "position_depth",
+    "bootstrap_replicates": 5000,
+    "analysis_seed": 4141,
+    "own_episodes": 50,
+    "plotted_episodes": 50,
+    "outcomes": {
+      "win": 0,
+      "loss": 50,
+      "truncation": 0
+    },
+    "audit": "passed"
+  },
+  {
+    "job": "candidate_repeats",
+    "bootstrap_replicates": 5000,
+    "analysis_seed": 4141,
+    "own_episodes": 70,
+    "plotted_episodes": 70,
+    "outcomes": {
+      "win": 0,
+      "loss": 70,
+      "truncation": 0
+    },
+    "audit": "passed"
+  },
+  {
+    "job": "actor_critic",
+    "bootstrap_replicates": 5000,
+    "analysis_seed": 4141,
+    "own_episodes": 32,
+    "plotted_episodes": 40,
+    "outcomes": {
+      "win": 0,
+      "loss": 40,
+      "truncation": 0
+    },
+    "audit": "passed"
+  }
+]

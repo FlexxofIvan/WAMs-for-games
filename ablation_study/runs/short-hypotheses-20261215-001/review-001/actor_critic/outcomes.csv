@@ -1,0 +1,16 @@
+configuration,count,outcome
+actor,0,win
+actor_critic,0,win
+critic,0,win
+direct_ppo,0,win
+mc_base,0,win
+actor,8,loss
+actor_critic,8,loss
+critic,8,loss
+direct_ppo,8,loss
+mc_base,8,loss
+actor,0,truncation
+actor_critic,0,truncation
+critic,0,truncation
+direct_ppo,0,truncation
+mc_base,0,truncation

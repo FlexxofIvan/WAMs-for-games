@@ -1,0 +1,313 @@
+{"turn": 0, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 9.0, "food_remaining": 228, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 1, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 18.0, "food_remaining": 227, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 2, "action": 4, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 27.0, "food_remaining": 226, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 3, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 36.0, "food_remaining": 225, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 4, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 45.0, "food_remaining": 224, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 5, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 54.0, "food_remaining": 223, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 6, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 63.0, "food_remaining": 222, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 7, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 72.0, "food_remaining": 221, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 8, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 81.0, "food_remaining": 220, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 9, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 90.0, "food_remaining": 219, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 10, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 99.0, "food_remaining": 218, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 11, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 108.0, "food_remaining": 217, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 12, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 117.0, "food_remaining": 216, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 13, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": 9.0, "score": 126.0, "food_remaining": 215, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 14, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 135.0, "food_remaining": 214, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 15, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": 9.0, "score": 144.0, "food_remaining": 213, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 16, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 153.0, "food_remaining": 212, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 17, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 162.0, "food_remaining": 211, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 18, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 171.0, "food_remaining": 210, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 19, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 180.0, "food_remaining": 209, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 20, "action": 4, "legal_mask": [true, true, false, false, true], "score_delta": -1.0, "score": 179.0, "food_remaining": 209, "events": []}
+{"turn": 21, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 178.0, "food_remaining": 209, "events": []}
+{"turn": 22, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 177.0, "food_remaining": 209, "events": []}
+{"turn": 23, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 176.0, "food_remaining": 209, "events": []}
+{"turn": 24, "action": 4, "legal_mask": [true, true, false, false, true], "score_delta": -1.0, "score": 175.0, "food_remaining": 209, "events": []}
+{"turn": 25, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 174.0, "food_remaining": 209, "events": []}
+{"turn": 26, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 173.0, "food_remaining": 209, "events": []}
+{"turn": 27, "action": 1, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 182.0, "food_remaining": 208, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 28, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 191.0, "food_remaining": 207, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 29, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 200.0, "food_remaining": 206, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 30, "action": 4, "legal_mask": [true, false, true, false, true], "score_delta": 9.0, "score": 209.0, "food_remaining": 205, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 31, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 208.0, "food_remaining": 205, "events": [{"kind": "capsule", "agent": 0}]}
+{"turn": 32, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": 9.0, "score": 217.0, "food_remaining": 204, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 33, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 209.0, "score": 426.0, "food_remaining": 203, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 34, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 435.0, "food_remaining": 202, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 35, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": 9.0, "score": 444.0, "food_remaining": 201, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 36, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 453.0, "food_remaining": 200, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 37, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 462.0, "food_remaining": 199, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 38, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 471.0, "food_remaining": 198, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 39, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 480.0, "food_remaining": 197, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 40, "action": 1, "legal_mask": [true, true, true, true, true], "score_delta": 9.0, "score": 489.0, "food_remaining": 196, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 41, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 498.0, "food_remaining": 195, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 42, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 507.0, "food_remaining": 194, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 43, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 209.0, "score": 716.0, "food_remaining": 193, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 44, "action": 1, "legal_mask": [true, true, true, true, true], "score_delta": 9.0, "score": 725.0, "food_remaining": 192, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 45, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 734.0, "food_remaining": 191, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 46, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 743.0, "food_remaining": 190, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 47, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 752.0, "food_remaining": 189, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 48, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 761.0, "food_remaining": 188, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 49, "action": 4, "legal_mask": [true, true, true, false, true], "score_delta": 9.0, "score": 770.0, "food_remaining": 187, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 50, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 779.0, "food_remaining": 186, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 51, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 788.0, "food_remaining": 185, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 52, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 797.0, "food_remaining": 184, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 53, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 806.0, "food_remaining": 183, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 54, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": 9.0, "score": 815.0, "food_remaining": 182, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 55, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 824.0, "food_remaining": 181, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 56, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 833.0, "food_remaining": 180, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 57, "action": 1, "legal_mask": [true, true, true, true, false], "score_delta": 9.0, "score": 842.0, "food_remaining": 179, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 58, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 841.0, "food_remaining": 179, "events": [{"kind": "capsule", "agent": 0}]}
+{"turn": 59, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 850.0, "food_remaining": 178, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 60, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 859.0, "food_remaining": 177, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 61, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": 9.0, "score": 868.0, "food_remaining": 176, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 62, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 877.0, "food_remaining": 175, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 63, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 886.0, "food_remaining": 174, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 64, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 895.0, "food_remaining": 173, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 65, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 904.0, "food_remaining": 172, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 66, "action": 3, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 913.0, "food_remaining": 171, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 67, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 922.0, "food_remaining": 170, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 68, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 931.0, "food_remaining": 169, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 69, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 940.0, "food_remaining": 168, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 70, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 949.0, "food_remaining": 167, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 71, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 958.0, "food_remaining": 166, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 72, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": 9.0, "score": 967.0, "food_remaining": 165, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 73, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 976.0, "food_remaining": 164, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 74, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 985.0, "food_remaining": 163, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 75, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 994.0, "food_remaining": 162, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 76, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 1003.0, "food_remaining": 161, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 77, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1012.0, "food_remaining": 160, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 78, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1021.0, "food_remaining": 159, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 79, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 1030.0, "food_remaining": 158, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 80, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1039.0, "food_remaining": 157, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 81, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1048.0, "food_remaining": 156, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 82, "action": 3, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 1057.0, "food_remaining": 155, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 83, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1066.0, "food_remaining": 154, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 84, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1075.0, "food_remaining": 153, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 85, "action": 3, "legal_mask": [true, true, true, true, true], "score_delta": 9.0, "score": 1084.0, "food_remaining": 152, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 86, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1093.0, "food_remaining": 151, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 87, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1102.0, "food_remaining": 150, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 88, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1111.0, "food_remaining": 149, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 89, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1120.0, "food_remaining": 148, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 90, "action": 1, "legal_mask": [true, true, true, false, true], "score_delta": 9.0, "score": 1129.0, "food_remaining": 147, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 91, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1128.0, "food_remaining": 147, "events": [{"kind": "capsule", "agent": 0}]}
+{"turn": 92, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1127.0, "food_remaining": 147, "events": []}
+{"turn": 93, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1126.0, "food_remaining": 147, "events": []}
+{"turn": 94, "action": 2, "legal_mask": [true, true, true, false, true], "score_delta": 9.0, "score": 1135.0, "food_remaining": 146, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 95, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1144.0, "food_remaining": 145, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 96, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1153.0, "food_remaining": 144, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 97, "action": 4, "legal_mask": [true, true, false, false, true], "score_delta": 9.0, "score": 1162.0, "food_remaining": 143, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 98, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1171.0, "food_remaining": 142, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 99, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1180.0, "food_remaining": 141, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 100, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1189.0, "food_remaining": 140, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 101, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1198.0, "food_remaining": 139, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 102, "action": 2, "legal_mask": [true, true, true, true, false], "score_delta": 9.0, "score": 1207.0, "food_remaining": 138, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 103, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1216.0, "food_remaining": 137, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 104, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1225.0, "food_remaining": 136, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 105, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1234.0, "food_remaining": 135, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 106, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1243.0, "food_remaining": 134, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 107, "action": 2, "legal_mask": [true, true, true, true, true], "score_delta": 9.0, "score": 1252.0, "food_remaining": 133, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 108, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1261.0, "food_remaining": 132, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 109, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1270.0, "food_remaining": 131, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 110, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1279.0, "food_remaining": 130, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 111, "action": 4, "legal_mask": [true, true, true, true, true], "score_delta": 9.0, "score": 1288.0, "food_remaining": 129, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 112, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1297.0, "food_remaining": 128, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 113, "action": 4, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 1306.0, "food_remaining": 127, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 114, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1315.0, "food_remaining": 126, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 115, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1324.0, "food_remaining": 125, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 116, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1333.0, "food_remaining": 124, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 117, "action": 2, "legal_mask": [true, false, true, true, false], "score_delta": 9.0, "score": 1342.0, "food_remaining": 123, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 118, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1351.0, "food_remaining": 122, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 119, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1360.0, "food_remaining": 121, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 120, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 1369.0, "food_remaining": 120, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 121, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1378.0, "food_remaining": 119, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 122, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1387.0, "food_remaining": 118, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 123, "action": 3, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 1396.0, "food_remaining": 117, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 124, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1405.0, "food_remaining": 116, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 125, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1414.0, "food_remaining": 115, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 126, "action": 2, "legal_mask": [true, true, true, false, true], "score_delta": 9.0, "score": 1423.0, "food_remaining": 114, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 127, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1432.0, "food_remaining": 113, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 128, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1441.0, "food_remaining": 112, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 129, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1440.0, "food_remaining": 112, "events": []}
+{"turn": 130, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1439.0, "food_remaining": 112, "events": []}
+{"turn": 131, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1438.0, "food_remaining": 112, "events": []}
+{"turn": 132, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1437.0, "food_remaining": 112, "events": []}
+{"turn": 133, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1436.0, "food_remaining": 112, "events": []}
+{"turn": 134, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1435.0, "food_remaining": 112, "events": []}
+{"turn": 135, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1434.0, "food_remaining": 112, "events": []}
+{"turn": 136, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1433.0, "food_remaining": 112, "events": []}
+{"turn": 137, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1432.0, "food_remaining": 112, "events": []}
+{"turn": 138, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1431.0, "food_remaining": 112, "events": []}
+{"turn": 139, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1430.0, "food_remaining": 112, "events": []}
+{"turn": 140, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1429.0, "food_remaining": 112, "events": []}
+{"turn": 141, "action": 3, "legal_mask": [true, true, false, true, false], "score_delta": 9.0, "score": 1438.0, "food_remaining": 111, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 142, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 1437.0, "food_remaining": 111, "events": []}
+{"turn": 143, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1436.0, "food_remaining": 111, "events": []}
+{"turn": 144, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1435.0, "food_remaining": 111, "events": []}
+{"turn": 145, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1434.0, "food_remaining": 111, "events": []}
+{"turn": 146, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1433.0, "food_remaining": 111, "events": []}
+{"turn": 147, "action": 3, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1432.0, "food_remaining": 111, "events": []}
+{"turn": 148, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 1431.0, "food_remaining": 111, "events": []}
+{"turn": 149, "action": 3, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1430.0, "food_remaining": 111, "events": []}
+{"turn": 150, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 1429.0, "food_remaining": 111, "events": []}
+{"turn": 151, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 1428.0, "food_remaining": 111, "events": []}
+{"turn": 152, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1427.0, "food_remaining": 111, "events": []}
+{"turn": 153, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1426.0, "food_remaining": 111, "events": []}
+{"turn": 154, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1425.0, "food_remaining": 111, "events": []}
+{"turn": 155, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1424.0, "food_remaining": 111, "events": []}
+{"turn": 156, "action": 1, "legal_mask": [true, true, true, false, true], "score_delta": 9.0, "score": 1433.0, "food_remaining": 110, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 157, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1442.0, "food_remaining": 109, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 158, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1441.0, "food_remaining": 109, "events": []}
+{"turn": 159, "action": 3, "legal_mask": [true, true, true, true, true], "score_delta": 9.0, "score": 1450.0, "food_remaining": 108, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 160, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1459.0, "food_remaining": 107, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 161, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1468.0, "food_remaining": 106, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 162, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1477.0, "food_remaining": 105, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 163, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1486.0, "food_remaining": 104, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 164, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": 9.0, "score": 1495.0, "food_remaining": 103, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 165, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1494.0, "food_remaining": 103, "events": []}
+{"turn": 166, "action": 0, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 1493.0, "food_remaining": 103, "events": []}
+{"turn": 167, "action": 0, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 1492.0, "food_remaining": 103, "events": []}
+{"turn": 168, "action": 0, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 1491.0, "food_remaining": 103, "events": []}
+{"turn": 169, "action": 0, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 1490.0, "food_remaining": 103, "events": []}
+{"turn": 170, "action": 0, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 1489.0, "food_remaining": 103, "events": []}
+{"turn": 171, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 1488.0, "food_remaining": 103, "events": []}
+{"turn": 172, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1497.0, "food_remaining": 102, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 173, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1496.0, "food_remaining": 102, "events": [{"kind": "capsule", "agent": 0}]}
+{"turn": 174, "action": 1, "legal_mask": [true, true, false, false, true], "score_delta": 199.0, "score": 1695.0, "food_remaining": 102, "events": [{"kind": "capture", "ghost": 4, "agent": 0}]}
+{"turn": 175, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 1694.0, "food_remaining": 102, "events": []}
+{"turn": 176, "action": 4, "legal_mask": [true, true, false, false, true], "score_delta": 9.0, "score": 1703.0, "food_remaining": 101, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 177, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1712.0, "food_remaining": 100, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 178, "action": 2, "legal_mask": [true, false, true, true, false], "score_delta": 9.0, "score": 1721.0, "food_remaining": 99, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 179, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1730.0, "food_remaining": 98, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 180, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 209.0, "score": 1939.0, "food_remaining": 97, "events": [{"kind": "capture", "ghost": 2, "agent": 0}, {"kind": "food", "agent": 0}]}
+{"turn": 181, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 1948.0, "food_remaining": 96, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 182, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1957.0, "food_remaining": 95, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 183, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": 9.0, "score": 1966.0, "food_remaining": 94, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 184, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 1975.0, "food_remaining": 93, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 185, "action": 4, "legal_mask": [true, true, false, false, true], "score_delta": 9.0, "score": 1984.0, "food_remaining": 92, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 186, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 1993.0, "food_remaining": 91, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 187, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2002.0, "food_remaining": 90, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 188, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2011.0, "food_remaining": 89, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 189, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2020.0, "food_remaining": 88, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 190, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2029.0, "food_remaining": 87, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 191, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2038.0, "food_remaining": 86, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 192, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2047.0, "food_remaining": 85, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 193, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2056.0, "food_remaining": 84, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 194, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2065.0, "food_remaining": 83, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 195, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2074.0, "food_remaining": 82, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 196, "action": 4, "legal_mask": [true, true, false, true, true], "score_delta": -1.0, "score": 2073.0, "food_remaining": 82, "events": []}
+{"turn": 197, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2072.0, "food_remaining": 82, "events": []}
+{"turn": 198, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2071.0, "food_remaining": 82, "events": []}
+{"turn": 199, "action": 1, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 2080.0, "food_remaining": 81, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 200, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2089.0, "food_remaining": 80, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 201, "action": 4, "legal_mask": [true, false, true, false, true], "score_delta": 9.0, "score": 2098.0, "food_remaining": 79, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 202, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2107.0, "food_remaining": 78, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 203, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2116.0, "food_remaining": 77, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 204, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": 9.0, "score": 2125.0, "food_remaining": 76, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 205, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2134.0, "food_remaining": 75, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 206, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2143.0, "food_remaining": 74, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 207, "action": 3, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 2152.0, "food_remaining": 73, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 208, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2161.0, "food_remaining": 72, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 209, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2170.0, "food_remaining": 71, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 210, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": -1.0, "score": 2169.0, "food_remaining": 71, "events": []}
+{"turn": 211, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2168.0, "food_remaining": 71, "events": []}
+{"turn": 212, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2167.0, "food_remaining": 71, "events": []}
+{"turn": 213, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": -1.0, "score": 2166.0, "food_remaining": 71, "events": []}
+{"turn": 214, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2165.0, "food_remaining": 71, "events": []}
+{"turn": 215, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2164.0, "food_remaining": 71, "events": []}
+{"turn": 216, "action": 2, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 2173.0, "food_remaining": 70, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 217, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2182.0, "food_remaining": 69, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 218, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2191.0, "food_remaining": 68, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 219, "action": 4, "legal_mask": [true, true, false, false, true], "score_delta": 9.0, "score": 2200.0, "food_remaining": 67, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 220, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2209.0, "food_remaining": 66, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 221, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2218.0, "food_remaining": 65, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 222, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": -1.0, "score": 2217.0, "food_remaining": 65, "events": []}
+{"turn": 223, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2216.0, "food_remaining": 65, "events": []}
+{"turn": 224, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": -1.0, "score": 2215.0, "food_remaining": 65, "events": []}
+{"turn": 225, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2214.0, "food_remaining": 65, "events": []}
+{"turn": 226, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": -1.0, "score": 2213.0, "food_remaining": 65, "events": []}
+{"turn": 227, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2212.0, "food_remaining": 65, "events": []}
+{"turn": 228, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": -1.0, "score": 2211.0, "food_remaining": 65, "events": []}
+{"turn": 229, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2210.0, "food_remaining": 65, "events": []}
+{"turn": 230, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2209.0, "food_remaining": 65, "events": []}
+{"turn": 231, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2208.0, "food_remaining": 65, "events": []}
+{"turn": 232, "action": 2, "legal_mask": [true, false, true, true, false], "score_delta": 9.0, "score": 2217.0, "food_remaining": 64, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 233, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2216.0, "food_remaining": 64, "events": []}
+{"turn": 234, "action": 4, "legal_mask": [true, true, false, true, true], "score_delta": -1.0, "score": 2215.0, "food_remaining": 64, "events": []}
+{"turn": 235, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2214.0, "food_remaining": 64, "events": []}
+{"turn": 236, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2213.0, "food_remaining": 64, "events": []}
+{"turn": 237, "action": 1, "legal_mask": [true, true, false, true, true], "score_delta": -1.0, "score": 2212.0, "food_remaining": 64, "events": []}
+{"turn": 238, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2211.0, "food_remaining": 64, "events": []}
+{"turn": 239, "action": 4, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 2210.0, "food_remaining": 64, "events": []}
+{"turn": 240, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2209.0, "food_remaining": 64, "events": []}
+{"turn": 241, "action": 0, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2208.0, "food_remaining": 64, "events": []}
+{"turn": 242, "action": 0, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2207.0, "food_remaining": 64, "events": []}
+{"turn": 243, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2206.0, "food_remaining": 64, "events": []}
+{"turn": 244, "action": 3, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 2205.0, "food_remaining": 64, "events": []}
+{"turn": 245, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2204.0, "food_remaining": 64, "events": []}
+{"turn": 246, "action": 1, "legal_mask": [true, true, false, true, false], "score_delta": -1.0, "score": 2203.0, "food_remaining": 64, "events": []}
+{"turn": 247, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2202.0, "food_remaining": 64, "events": []}
+{"turn": 248, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2201.0, "food_remaining": 64, "events": []}
+{"turn": 249, "action": 2, "legal_mask": [true, false, true, true, true], "score_delta": -1.0, "score": 2200.0, "food_remaining": 64, "events": []}
+{"turn": 250, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2199.0, "food_remaining": 64, "events": []}
+{"turn": 251, "action": 4, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 2208.0, "food_remaining": 63, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 252, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2217.0, "food_remaining": 62, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 253, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2226.0, "food_remaining": 61, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 254, "action": 1, "legal_mask": [true, true, true, true, false], "score_delta": 9.0, "score": 2235.0, "food_remaining": 60, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 255, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2244.0, "food_remaining": 59, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 256, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2243.0, "food_remaining": 59, "events": []}
+{"turn": 257, "action": 1, "legal_mask": [true, true, true, true, true], "score_delta": -1.0, "score": 2242.0, "food_remaining": 59, "events": []}
+{"turn": 258, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2241.0, "food_remaining": 59, "events": []}
+{"turn": 259, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2240.0, "food_remaining": 59, "events": []}
+{"turn": 260, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2239.0, "food_remaining": 59, "events": []}
+{"turn": 261, "action": 1, "legal_mask": [true, true, true, true, true], "score_delta": -1.0, "score": 2238.0, "food_remaining": 59, "events": []}
+{"turn": 262, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2237.0, "food_remaining": 59, "events": []}
+{"turn": 263, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2236.0, "food_remaining": 59, "events": []}
+{"turn": 264, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2235.0, "food_remaining": 59, "events": []}
+{"turn": 265, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2234.0, "food_remaining": 59, "events": []}
+{"turn": 266, "action": 1, "legal_mask": [true, true, true, false, true], "score_delta": 9.0, "score": 2243.0, "food_remaining": 58, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 267, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2252.0, "food_remaining": 57, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 268, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2261.0, "food_remaining": 56, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 269, "action": 3, "legal_mask": [true, true, true, true, true], "score_delta": 9.0, "score": 2270.0, "food_remaining": 55, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 270, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2279.0, "food_remaining": 54, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 271, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2288.0, "food_remaining": 53, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 272, "action": 3, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 2297.0, "food_remaining": 52, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 273, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2306.0, "food_remaining": 51, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 274, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2305.0, "food_remaining": 51, "events": []}
+{"turn": 275, "action": 3, "legal_mask": [true, true, false, true, true], "score_delta": -1.0, "score": 2304.0, "food_remaining": 51, "events": []}
+{"turn": 276, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2303.0, "food_remaining": 51, "events": []}
+{"turn": 277, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2302.0, "food_remaining": 51, "events": []}
+{"turn": 278, "action": 1, "legal_mask": [true, true, false, true, true], "score_delta": 9.0, "score": 2311.0, "food_remaining": 50, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 279, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2320.0, "food_remaining": 49, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 280, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2329.0, "food_remaining": 48, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 281, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": 9.0, "score": 2338.0, "food_remaining": 47, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 282, "action": 3, "legal_mask": [true, false, true, true, false], "score_delta": 9.0, "score": 2347.0, "food_remaining": 46, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 283, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2356.0, "food_remaining": 45, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 284, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2365.0, "food_remaining": 44, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 285, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2374.0, "food_remaining": 43, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 286, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2383.0, "food_remaining": 42, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 287, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2392.0, "food_remaining": 41, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 288, "action": 3, "legal_mask": [true, false, true, true, true], "score_delta": 9.0, "score": 2401.0, "food_remaining": 40, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 289, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2410.0, "food_remaining": 39, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 290, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2419.0, "food_remaining": 38, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 291, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2428.0, "food_remaining": 37, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 292, "action": 3, "legal_mask": [true, false, false, true, true], "score_delta": 9.0, "score": 2437.0, "food_remaining": 36, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 293, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": 9.0, "score": 2446.0, "food_remaining": 35, "events": [{"kind": "food", "agent": 0}]}
+{"turn": 294, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2445.0, "food_remaining": 35, "events": []}
+{"turn": 295, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 2444.0, "food_remaining": 35, "events": []}
+{"turn": 296, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2443.0, "food_remaining": 35, "events": []}
+{"turn": 297, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 2442.0, "food_remaining": 35, "events": []}
+{"turn": 298, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2441.0, "food_remaining": 35, "events": []}
+{"turn": 299, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2440.0, "food_remaining": 35, "events": []}
+{"turn": 300, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2439.0, "food_remaining": 35, "events": []}
+{"turn": 301, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2438.0, "food_remaining": 35, "events": []}
+{"turn": 302, "action": 1, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2437.0, "food_remaining": 35, "events": []}
+{"turn": 303, "action": 2, "legal_mask": [true, false, true, false, true], "score_delta": -1.0, "score": 2436.0, "food_remaining": 35, "events": []}
+{"turn": 304, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2435.0, "food_remaining": 35, "events": []}
+{"turn": 305, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2434.0, "food_remaining": 35, "events": []}
+{"turn": 306, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2433.0, "food_remaining": 35, "events": []}
+{"turn": 307, "action": 2, "legal_mask": [true, true, true, false, true], "score_delta": -1.0, "score": 2432.0, "food_remaining": 35, "events": []}
+{"turn": 308, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2431.0, "food_remaining": 35, "events": []}
+{"turn": 309, "action": 2, "legal_mask": [true, true, true, false, false], "score_delta": -1.0, "score": 2430.0, "food_remaining": 35, "events": []}
+{"turn": 310, "action": 4, "legal_mask": [true, true, false, false, true], "score_delta": -1.0, "score": 2429.0, "food_remaining": 35, "events": []}
+{"turn": 311, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -1.0, "score": 2428.0, "food_remaining": 35, "events": []}
+{"turn": 312, "action": 4, "legal_mask": [true, false, false, true, true], "score_delta": -501.0, "score": 1927.0, "food_remaining": 35, "events": []}

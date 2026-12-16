@@ -1,0 +1,13 @@
+{
+  "job": "reward_components",
+  "bootstrap_replicates": 5000,
+  "analysis_seed": 4141,
+  "own_episodes": 80,
+  "plotted_episodes": 90,
+  "outcomes": {
+    "win": 0,
+    "loss": 90,
+    "truncation": 0
+  },
+  "audit": "passed"
+}

@@ -1,0 +1,23 @@
+{
+  "layout": "originalClassic",
+  "frozen": false,
+  "turn_limit": 1000,
+  "seed_start": 10,
+  "ordinary_roots": 16,
+  "replicas_per_action": 32,
+  "horizons": [
+    1,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "ppo_checkpoint": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/checkpoints/ppo-h2.pt",
+  "backend": "both",
+  "job_kind": "risk",
+  "name": "risk_horizon",
+  "episodes_per_controller": 10,
+  "planner_configs": []
+}

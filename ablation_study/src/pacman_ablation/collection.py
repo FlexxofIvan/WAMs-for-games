@@ -20,7 +20,7 @@ def collect(run):
         raise ValueError("set ppo_checkpoint before collecting PPO source episodes")
     ppo = PPO(Path(checkpoint), device=device(run))
     settings = prepare(run)
-    for source in ("ppo", "random"):
+    for source in run.profile.get("source_controllers", ("ppo", "random")):
         for offset in range(run.profile["episodes_per_controller"]):
             seed = run.profile["seed_start"] + offset
             task = dict(settings=settings, checkpoint=ppo.provenance["sha256"],
@@ -131,10 +131,19 @@ def bank(run):
                 seen.add(signature)
                 food = int(state["map"][:, 1].sum())
                 stage = min(3, int(4 * (1 - food / episode["initial_food"])))
+                decision = dict(decision, food_stage=stage)
                 candidates.setdefault(stage, []).append((decision, signature))
+            for stage in candidates:
+                candidates[stage].sort(key=lambda item: identity([episode["task_id"], item[1]]))
             ordered = []
+            # Rotate stage priority across source episodes to avoid selecting only
+            # early roots when the per-episode cap is one. Hash order within each
+            # stage is fixed independently of observed risks.
+            stages = sorted(candidates)
+            offset = len(groups) % max(1, len(stages))
+            stages = stages[offset:] + stages[:offset]
             while any(candidates.values()):
-                for stage in sorted(candidates):
+                for stage in stages:
                     if candidates[stage]:
                         ordered.append(candidates[stage].pop(0))
             groups.append((episode, ordered))
@@ -147,7 +156,7 @@ def bank(run):
                                      state_ref=decision["state_ref"], turn=decision["turn"],
                                      remaining_steps=run.profile["turn_limit"]-decision["turn"],
                                      legal_actions=[i for i, legal in enumerate(decision["legal_mask"]) if legal],
-                                     chosen_action=decision["action"], matched=True))
+                                     chosen_action=decision["action"], food_stage=decision["food_stage"], matched=True))
                 count += 1
     if (run.output / "state_bank.json").exists():
         return

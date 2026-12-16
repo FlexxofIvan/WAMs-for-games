@@ -1,0 +1,5 @@
+{
+  "status": "cancelled",
+  "reason": "Superseded after narrowing simulation to the PPO-selected action used by the target risk plot.",
+  "partial_risk_tasks_preserved": 6
+}

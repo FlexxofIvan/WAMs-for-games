@@ -1,0 +1,14 @@
+{
+  "figures": [
+    "backend_error_horizon.png",
+    "food_latency.png",
+    "food_score_length.png",
+    "risk_calibration.png",
+    "risk_horizon.png"
+  ],
+  "source_episodes": 4,
+  "planner_episodes": 58,
+  "roots": 4,
+  "risk_tasks": 78,
+  "risk_samples": 624
+}

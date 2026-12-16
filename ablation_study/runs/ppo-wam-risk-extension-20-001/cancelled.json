@@ -1,0 +1,7 @@
+{
+  "status": "cancelled",
+  "reason": "Superseded because the first extension sampled all legal actions; the target plot uses only the PPO-selected action.",
+  "partial_risk_tasks_preserved": 64,
+  "source_trajectories_preserved": 20,
+  "source_seeds": [70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]
+}

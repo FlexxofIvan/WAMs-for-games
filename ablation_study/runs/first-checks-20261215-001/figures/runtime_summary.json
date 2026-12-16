@@ -1,0 +1,14 @@
+{
+  "risk_task_seconds": 38.785946218908066,
+  "risk_transitions": 17977,
+  "risk_replica_trajectories": 624,
+  "risk_transitions_per_second": 463.4926243268045,
+  "risk_40roots_128replicas_hours": 1.7238198319514697,
+  "caveats": [
+    "linear extrapolation from development data",
+    "risk projection keeps the observed legal-action count and early-stop distribution",
+    "planner projection assumes 1000 turns for every episode",
+    "two seeds cannot estimate performance reliably",
+    "serial CPU rates do not predict optimized CUDA or multiprocessing rates"
+  ]
+}

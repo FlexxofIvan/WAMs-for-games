@@ -1,0 +1,25 @@
+contrast,figure,high,low,mean,metric,paired_seeds,scale
+Actor with zero tail,factorial_effects,48.93948845913911,33.218964441671865,41.4691203992514,food_fraction,28,100.0
+Actor with critic tail,factorial_effects,41.048424828446656,20.44525888958203,31.175920149719275,food_fraction,28,100.0
+Critic with uniform continuation,factorial_effects,1.0297099189020527,-13.241578290704929,-6.129132875857766,food_fraction,28,100.0
+Critic with PPO continuation,factorial_effects,-5.115018714909548,-27.55770430442919,-16.42233312538989,food_fraction,28,100.0
+Actor with zero tail,factorial_effects,1523.6928571428568,971.24375,1261.8214285714287,native_score,28,1.0
+Actor with critic tail,factorial_effects,1443.5249999999996,807.6767857142858,1131.1785714285713,native_score,28,1.0
+Critic with uniform continuation,factorial_effects,28.71517857142856,-400.38839285714283,-179.07142857142858,native_score,28,1.0
+Critic with PPO continuation,factorial_effects,52.47767857142838,-686.7964285714286,-309.7142857142857,native_score,28,1.0
+Actor with zero tail,factorial_effects,211.32232142857143,135.03571428571428,173.53571428571428,turns,28,1.0
+Actor with critic tail,factorial_effects,182.78660714285712,79.42589285714286,132.75,turns,28,1.0
+Critic with uniform continuation,factorial_effects,66.3241071428571,0.8535714285714298,31.571428571428573,turns,28,1.0
+Critic with PPO continuation,factorial_effects,47.642857142857146,-64.40089285714285,-9.214285714285714,turns,28,1.0
+Uniform / zero − direct PPO,paired_vs_ppo,-48.03493449781661,-59.07712102308172,-53.57142857142857,food_fraction,28,100.0
+PPO / zero − direct PPO,paired_vs_ppo,-6.129132875857768,-18.293824079850282,-12.102308172177171,food_fraction,28,100.0
+Uniform / critic − direct PPO,paired_vs_ppo,-55.24017467248909,-63.89621023081722,-59.70056144728635,food_fraction,28,100.0
+PPO / critic − direct PPO,paired_vs_ppo,-20.476450405489715,-36.74360573923892,-28.52464129756706,food_fraction,28,100.0
+Uniform / zero − direct PPO,paired_vs_ppo,-1436.1366071428572,-1924.517857142857,-1691.357142857143,native_score,28,1.0
+PPO / zero − direct PPO,paired_vs_ppo,-221.74464285714294,-644.0482142857144,-429.5357142857143,native_score,28,1.0
+Uniform / critic − direct PPO,paired_vs_ppo,-1703.1758928571428,-2028.7883928571428,-1870.4285714285713,native_score,28,1.0
+PPO / critic − direct PPO,paired_vs_ppo,-455.0303571428572,-1022.7883928571429,-739.25,native_score,28,1.0
+Uniform / zero − direct PPO,paired_vs_ppo,-172.21428571428572,-238.21517857142857,-203.28571428571428,turns,28,1.0
+PPO / zero − direct PPO,paired_vs_ppo,14.214285714285714,-72.28571428571429,-29.75,turns,28,1.0
+Uniform / critic − direct PPO,paired_vs_ppo,-138.53125000000006,-208.10982142857142,-171.71428571428572,turns,28,1.0
+PPO / critic − direct PPO,paired_vs_ppo,6.219642857142779,-87.03839285714287,-38.964285714285715,turns,28,1.0

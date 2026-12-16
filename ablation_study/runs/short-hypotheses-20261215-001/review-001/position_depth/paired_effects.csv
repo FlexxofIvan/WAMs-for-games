@@ -1,0 +1,13 @@
+contrast,high,low,mean,metric,paired_seeds,scale
+position − off,5.241266375545836,-4.235807860262009,0.48034934497816606,food_fraction,10,100.0
+position_L3 − off,5.7641921397379905,-4.192139737991267,0.7860262008733618,food_fraction,10,100.0
+position_L4 − off,8.602620087336247,-1.5294759825327513,3.1441048034934505,food_fraction,10,100.0
+position_L5 − off,5.851528384279475,-4.017467248908298,0.873362445414846,food_fraction,10,100.0
+position − off,182.90249999999997,-165.9,-6.6,native_score,10,1.0
+position_L3 − off,175.50249999999997,-286.4,-45.2,native_score,10,1.0
+position_L4 − off,250.6,-94.7,71.5,native_score,10,1.0
+position_L5 − off,176.8,-276.21999999999997,-43.2,native_score,10,1.0
+position − off,25.6,-30.1025,-2.4,turns,10,1.0
+position_L3 − off,28.80499999999993,-18.1,3.2,turns,10,1.0
+position_L4 − off,14.3,-11.9,0.5,turns,10,1.0
+position_L5 − off,28.002499999999962,-18.305,3.2,turns,10,1.0

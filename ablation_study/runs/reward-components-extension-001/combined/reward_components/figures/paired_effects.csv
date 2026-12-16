@@ -1,0 +1,22 @@
+contrast,high,low,mean,metric,paired_seeds,scale
+Remove early_death_penalty,-14.213427947598262,-26.04803493449781,-19.716157205240172,food_fraction,20,100.0
+Remove food_reward,-2.7510917030567685,-15.633187772925762,-8.602620087336245,food_fraction,20,100.0
+Remove ghost_reward,3.9525109170305606,-8.581331877729257,-1.6157205240174666,food_fraction,20,100.0
+Remove inactivity_penalty,14.475982532751093,-4.301855895196506,5.39301310043668,food_fraction,20,100.0
+Remove turn_penalty,0.9606986899563319,-6.943231441048033,-2.8602620087336246,food_fraction,20,100.0
+Remove win_reward,0.0,0.0,0.0,food_fraction,20,100.0
+Remove native turn cost,1.3100436681222711,-3.144104803493449,-0.5458515283842791,food_fraction,20,100.0
+Remove early_death_penalty,-403.64375000000007,-878.47125,-622.35,native_score,20,1.0
+Remove food_reward,-40.57750000000033,-548.75875,-278.35,native_score,20,1.0
+Remove ghost_reward,183.92374999999967,-319.705,-47.85,native_score,20,1.0
+Remove inactivity_penalty,437.6624999999998,-316.05125000000004,64.05,native_score,20,1.0
+Remove turn_penalty,74.35249999999996,-289.06625,-111.1,native_score,20,1.0
+Remove win_reward,0.0,0.0,0.0,native_score,20,1.0
+Remove native turn cost,77.05124999999998,-152.70624999999998,-22.7,native_score,20,1.0
+Remove early_death_penalty,-89.84500000000007,-163.85,-124.15,turns,20,1.0
+Remove food_reward,-3.2475000000000365,-84.10374999999999,-43.65,turns,20,1.0
+Remove ghost_reward,18.70124999999998,-52.05,-14.15,turns,20,1.0
+Remove inactivity_penalty,1.8037499999999456,-96.6575,-45.55,turns,20,1.0
+Remove turn_penalty,9.75,-41.0,-14.4,turns,20,1.0
+Remove win_reward,0.0,0.0,0.0,turns,20,1.0
+Remove native turn cost,8.7,-10.15,0.2,turns,20,1.0

@@ -1,0 +1,13 @@
+{
+  "job": "candidate_repeats",
+  "bootstrap_replicates": 5000,
+  "analysis_seed": 4141,
+  "own_episodes": 70,
+  "plotted_episodes": 70,
+  "outcomes": {
+    "win": 0,
+    "loss": 70,
+    "truncation": 0
+  },
+  "audit": "passed"
+}

@@ -1,0 +1,13 @@
+contrast,high,low,mean,metric,paired_seeds,scale
+Native H20 − H5,-12.925764192139741,-28.995633187772928,-21.048034934497814,food_fraction,10,100.0
+Exploration H20 − H5,-4.716157205240174,-13.93013100436681,-8.951965065502183,food_fraction,10,100.0
+"Exploration − native, H5",7.423580786026198,-15.9825327510917,-4.847161572052402,food_fraction,10,100.0
+"Exploration − native, H20",14.017467248908298,1.1790393013100435,7.248908296943232,food_fraction,10,100.0
+Native H20 − H5,-413.6375000000009,-962.3,-693.4,native_score,10,1.0
+Exploration H20 − H5,-170.09000000000015,-697.5,-400.4,native_score,10,1.0
+"Exploration − native, H5",416.2,-539.6025000000001,-113.5,native_score,10,1.0
+"Exploration − native, H20",355.10499999999996,18.797500000000003,179.5,native_score,10,1.0
+Native H20 − H5,-23.8,-70.8,-48.6,turns,10,1.0
+Exploration H20 − H5,-33.0,-120.4025,-74.6,turns,10,1.0
+"Exploration − native, H5",118.1,10.0975,62.5,turns,10,1.0
+"Exploration − native, H20",70.3,6.6,36.5,turns,10,1.0

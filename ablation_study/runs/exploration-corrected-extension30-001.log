@@ -1,0 +1,5 @@
+START seeds 20–49: 8 settings, 240 new episodes
+COMPLETE combined 40-seed figures
+/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/scripts/review_completed_jobs.py:33: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+COMPLETE both corrected exploration studies: 40 matched seeds

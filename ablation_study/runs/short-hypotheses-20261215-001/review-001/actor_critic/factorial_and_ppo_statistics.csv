@@ -1,0 +1,25 @@
+contrast,figure,high,low,mean,metric,paired_seeds,scale
+Actor with zero tail,factorial_effects,49.50873362445414,22.816593886462883,35.86244541484716,food_fraction,8,100.0
+Actor with critic tail,factorial_effects,55.24017467248909,20.249727074235807,37.609170305676855,food_fraction,8,100.0
+Critic with uniform continuation,factorial_effects,-6.659388646288208,-25.382096069868993,-16.70305676855895,food_fraction,8,100.0
+Critic with PPO continuation,factorial_effects,5.2401746724890845,-35.48307860262008,-14.956331877729255,food_fraction,8,100.0
+Actor with zero tail,factorial_effects,1309.074999999999,421.61875,867.5,native_score,8,1.0
+Actor with critic tail,factorial_effects,1695.5,644.371875,1155.5,native_score,8,1.0
+Critic with uniform continuation,factorial_effects,-13.575000000000728,-793.384375,-432.125,native_score,8,1.0
+Critic with PPO continuation,factorial_effects,495.10624999999845,-764.0281249999999,-144.125,native_score,8,1.0
+Actor with zero tail,factorial_effects,271.625,98.74062500000001,178.75,turns,8,1.0
+Actor with critic tail,factorial_effects,232.75,77.24062500000001,155.75,turns,8,1.0
+Critic with uniform continuation,factorial_effects,38.25,-37.753125,-0.375,turns,8,1.0
+Critic with PPO continuation,factorial_effects,94.0,-136.25,-23.375,turns,8,1.0
+Uniform / zero − direct PPO,paired_vs_ppo,-39.737991266375545,-57.150655021834055,-48.03493449781659,food_fraction,8,100.0
+PPO / zero − direct PPO,paired_vs_ppo,-1.472434497816613,-23.472980349344983,-12.172489082969435,food_fraction,8,100.0
+Uniform / critic − direct PPO,paired_vs_ppo,-60.20742358078603,-69.48689956331877,-64.73799126637554,food_fraction,8,100.0
+PPO / critic − direct PPO,paired_vs_ppo,-12.00873362445415,-43.44978165938865,-27.12882096069869,food_fraction,8,100.0
+Uniform / zero − direct PPO,paired_vs_ppo,-1188.8625000000002,-1733.753125,-1470.125,native_score,8,1.0
+PPO / zero − direct PPO,paired_vs_ppo,-329.35000000000036,-863.9,-602.625,native_score,8,1.0
+Uniform / critic − direct PPO,paired_vs_ppo,-1585.875,-2156.25,-1902.25,native_score,8,1.0
+PPO / critic − direct PPO,paired_vs_ppo,-155.9656250000005,-1373.4468749999999,-746.75,native_score,8,1.0
+Uniform / zero − direct PPO,paired_vs_ppo,-147.25,-223.25,-179.875,turns,8,1.0
+PPO / zero − direct PPO,paired_vs_ppo,102.38124999999991,-98.378125,-1.125,turns,8,1.0
+Uniform / critic − direct PPO,paired_vs_ppo,-147.74687500000005,-213.0,-180.25,turns,8,1.0
+PPO / critic − direct PPO,paired_vs_ppo,59.38124999999991,-116.128125,-24.5,turns,8,1.0

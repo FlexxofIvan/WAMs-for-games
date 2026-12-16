@@ -1,0 +1,13 @@
+high,low,mean,metric,scale,seeds,variant
+0.0,0.0,0.0,food_fraction,100,10,position
+0.0,0.0,0.0,food_fraction,100,10,position_L3
+0.0,0.0,0.0,food_fraction,100,10,position_L4
+0.0,0.0,0.0,food_fraction,100,10,position_L5
+0.0,0.0,0.0,native_score,1,10,position
+0.0,0.0,0.0,native_score,1,10,position_L3
+0.0,0.0,0.0,native_score,1,10,position_L4
+0.0,0.0,0.0,native_score,1,10,position_L5
+0.0,0.0,0.0,turns,1,10,position
+0.0,0.0,0.0,turns,1,10,position_L3
+0.0,0.0,0.0,turns,1,10,position_L4
+0.0,0.0,0.0,turns,1,10,position_L5

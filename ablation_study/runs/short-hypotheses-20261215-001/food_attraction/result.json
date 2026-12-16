@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "seconds": 37.74587050099217,
+  "planner_episodes": 30,
+  "risk_rows": 0,
+  "figures": [
+    "food_latency.png",
+    "food_score_length.png"
+  ],
+  "limitations": [
+    "exploratory development data",
+    "seed points and means do not establish causal effects",
+    "spatial strategy, selection optimism and reviewed behavior analyses remain incomplete"
+  ]
+}

@@ -1,0 +1,14 @@
+evidence,goal_section,requirement,status
+"isolated output, git provenance, exclusive publication tests",1,Branch and preservation,checked
+"Berkeley execution, two development seeds; planner cap is 120 turns",2,Scientific roles and outcomes,partial
+complete source and planner traces; manifest and general acceptance gaps remain,3,Shared pipeline and records,partial
+"four roots, eight replicas, three continuations, both backends; low precision",4,Risk versus horizon,preview
+matched roots and baseline planners; risk error/calibration figures,5,Learned versus real sampling,preview
+native/exploration and component previews; exact loss fixture; no causal claims,6,Reward hiding and early death,partial
+nearest/median matched weight=1 and normalized depths 3/4/5; maze strategy analyses missing,7,Food and positional values,partial
+B=16 repeat checks; independent optimism and matched H*B remain missing,8,Budget and repeats,partial
+capture fixtures checked; capsule-wait/chase detector and verified gallery missing,9,Ghost hunting,unsupported
+native MC four combinations; direct PPO source episodes as reference,10,Actor and critic,preview
+measured CPU wall and planning time; serial risk; CUDA availability recorded,11,CPU and CUDA efficiency,partial
+"source tables and PDF/SVG/PNG; small N, bootstrap and spatial analyses missing",12,Analysis artifacts,partial
+four full acceptance tests remain skipped; this preview is not completion certification,13,Completion criteria,incomplete

@@ -1,0 +1,64 @@
+{
+  "layout": "originalClassic",
+  "frozen": false,
+  "turn_limit": 1000,
+  "seed_start": 10,
+  "ordinary_roots": 16,
+  "replicas_per_action": 32,
+  "horizons": [
+    1,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "ppo_checkpoint": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/checkpoints/ppo-h2.pt",
+  "backend": "wam",
+  "job_kind": "evaluation",
+  "name": "actor_critic",
+  "episodes_per_controller": 8,
+  "planner_configs": [
+    {
+      "label": "mc_base",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "actor",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "policy": "stochastic"
+    },
+    {
+      "label": "critic",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "critic"
+    },
+    {
+      "label": "actor_critic",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "policy": "stochastic",
+      "value": "critic"
+    }
+  ]
+}

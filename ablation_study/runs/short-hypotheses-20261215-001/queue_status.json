@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "pid": 3,
+  "jobs": [
+    {
+      "name": "risk_horizon",
+      "status": "complete",
+      "estimated_minutes": 10.342918991708817,
+      "pid": 18,
+      "returncode": 0,
+      "seconds": 534.9096830830094
+    },
+    {
+      "name": "native_caution",
+      "status": "complete",
+      "estimated_minutes": 13.895714497670973,
+      "pid": 31,
+      "returncode": 0,
+      "seconds": 78.4675915340049
+    },
+    {
+      "name": "reward_components",
+      "status": "complete",
+      "estimated_minutes": 14.039421059331143,
+      "pid": 44,
+      "returncode": 0,
+      "seconds": 118.78537720600434
+    },
+    {
+      "name": "food_attraction",
+      "status": "complete",
+      "estimated_minutes": 4.983913031342726,
+      "pid": 57,
+      "returncode": 0,
+      "seconds": 38.28438171600283
+    },
+    {
+      "name": "position_depth",
+      "status": "complete",
+      "estimated_minutes": 8.082423880491248,
+      "pid": 70,
+      "returncode": 0,
+      "seconds": 60.610488049002015
+    },
+    {
+      "name": "candidate_repeats",
+      "status": "complete",
+      "estimated_minutes": 13.895477124751476,
+      "pid": 83,
+      "returncode": 0,
+      "seconds": 69.55212698299147
+    },
+    {
+      "name": "actor_critic",
+      "status": "complete",
+      "estimated_minutes": 15.178908852605135,
+      "pid": 96,
+      "returncode": 0,
+      "seconds": 231.6372488689958
+    }
+  ]
+}

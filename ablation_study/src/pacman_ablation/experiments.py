@@ -19,6 +19,7 @@ def risk(run):
     from pacman_hybrid.ppo import PPO
 
     target = device(run)
+    torch.set_num_threads(run.threads)
     ppo = PPO(Path(run.profile["ppo_checkpoint"]), target)
     bank = json.loads((run.output / "state_bank.json").read_text())["roots"]
     backends = ("wam", "berkeley") if run.backend == "both" else (run.backend,)
@@ -37,6 +38,8 @@ def risk(run):
                     path = run.output / "risk_tasks" / (task_id + ".json")
                     if path.exists():
                         continue
+                    import time
+                    started = time.perf_counter()
                     samples = []
                     for replica in range(run.profile["replicas_per_action"]):
                         seed = int(identity([task_id, replica])[:8], 16)
@@ -90,13 +93,15 @@ def risk(run):
                                              remaining_steps=root["remaining_steps"], samples=n,
                                              deaths=deaths, wins=sum(s["outcome"] == "win" and s["turns"] <= horizon for s in observed),
                                              truncations=0, risk=deaths/n))
-                    publish(path, dict(settings=settings, samples=samples, rows=rows))
+                    publish(path, dict(settings=settings, samples=samples, rows=rows,
+                                       wall_seconds=time.perf_counter()-started,
+                                       active_transitions=sum(s["turns"] for s in samples)))
 
 
 def evaluate(run):
     from pacman_hybrid.ppo import PPO
     from pacman_sampling.rollout import Config, uniform_policy, zero_value
-    from pacman_sampling.rewards import REWARDS
+    from .objectives import reward as make_reward, value as make_value
     from .agents import make_agent, plan
     from .environment import RecordedBerkeley
     import time
@@ -106,7 +111,8 @@ def evaluate(run):
     ppo = PPO(Path(run.profile["ppo_checkpoint"]), target)
     backends = ("wam", "berkeley") if run.backend == "both" else (run.backend,)
     for settings in run.profile["planner_configs"]:
-        for backend in backends:
+        selected_backends = (settings["backend"],) if "backend" in settings else backends
+        for backend in selected_backends:
             for offset in range(run.profile["episodes_per_controller"]):
                 seed = run.profile["seed_start"] + offset
                 task_id = identity([run.profile, settings, backend, seed, ppo.provenance["sha256"]])
@@ -115,14 +121,15 @@ def evaluate(run):
                 path = run.output / "evaluations" / (task_id + ".json")
                 if path.exists():
                     continue
+                wall_start = time.perf_counter()
                 config = Config(device=target, seed=seed+100000, **settings.get("config", {}))
                 policy = {"uniform": uniform_policy, "stochastic": ppo.policy, "greedy": ppo.greedy}[settings.get("policy", "uniform")]
-                value = ppo.value if settings.get("value", "zero") == "critic" else zero_value
+                value = make_value(settings, ppo)
                 reward_name = settings.get("reward", "native")
                 if value == ppo.value and reward_name != "native":
                     raise ValueError("native critic requires native planning reward")
                 agent = make_agent(settings["method"], config, backend, policy=policy,
-                                   value=value, reward=REWARDS[reward_name])
+                                   value=value, reward=make_reward(settings))
                 env = RecordedBerkeley(run.profile["turn_limit"])
                 directory = run.output / "evaluation_traces" / task_id
                 directory.mkdir(parents=True, exist_ok=True)
@@ -162,6 +169,7 @@ def evaluate(run):
                                 break
                     remaining = int(state["map"][:, 1].sum())
                     publish(path, dict(task_id=task_id, settings=settings, backend=backend,
+                        wall_seconds=time.perf_counter()-wall_start,
                         episode=dict(controller=settings["method"], execution="berkeley", seed=seed,
                         initial_food=initial, remaining_food=remaining, collected_food=initial-remaining,
                         food_fraction=(initial-remaining)/initial, native_score=score, turns=turn+1,

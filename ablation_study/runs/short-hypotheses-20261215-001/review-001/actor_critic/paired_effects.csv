@@ -1,0 +1,10 @@
+contrast,high,low,mean,metric,paired_seeds,scale
+actor − uniform/zero,49.50873362445414,22.816593886462883,35.86244541484716,food_fraction,8,100.0
+critic − uniform/zero,-6.550218340611353,-25.43668122270742,-16.70305676855895,food_fraction,8,100.0
+actor_critic − uniform/zero,39.301310043668124,1.6921397379912673,20.906113537117907,food_fraction,8,100.0
+actor − uniform/zero,1310.75,418.334375,867.5,native_score,8,1.0
+critic − uniform/zero,-13.600000000000364,-794.875,-432.125,native_score,8,1.0
+actor_critic − uniform/zero,1246.2812499999995,218.10000000000002,723.375,native_score,8,1.0
+actor − uniform/zero,271.125,96.371875,178.75,turns,8,1.0
+critic − uniform/zero,40.375,-38.253125,-0.375,turns,8,1.0
+actor_critic − uniform/zero,249.125,62.375,155.375,turns,8,1.0

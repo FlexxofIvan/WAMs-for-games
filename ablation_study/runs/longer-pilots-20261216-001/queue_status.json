@@ -1,0 +1,24 @@
+{
+  "status": "stopped_by_user",
+  "pid": 3,
+  "jobs": [
+    {
+      "name": "risk_horizon",
+      "status": "stopped_by_user",
+      "estimated_minutes": 71.0,
+      "pid": 18,
+      "completed_risk_tasks": 14
+    },
+    {
+      "name": "actor_critic",
+      "status": "not_started"
+    },
+    {
+      "name": "backend_reference",
+      "status": "not_started"
+    }
+  ],
+  "stopped_utc": "2026-12-15T21:11:01.069106+00:00",
+  "stop_method": "execution session interrupted",
+  "partial_results_preserved": true
+}

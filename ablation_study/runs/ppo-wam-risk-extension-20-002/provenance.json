@@ -1,0 +1,18 @@
+{
+  "action": "PPO source-selected action",
+  "added_roots": 20,
+  "backend": "wam",
+  "continuation_policies": [
+    "uniform",
+    "stochastic",
+    "greedy"
+  ],
+  "intervals": "95% episode-bootstrap over distinct source trajectories",
+  "prior_roots": 10,
+  "prior_run": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/ppo-wam-risk-10x50-002",
+  "samples_per_action": 50,
+  "source_controller": "ppo",
+  "status": "complete",
+  "total_roots": 30,
+  "zeros_included": true
+}

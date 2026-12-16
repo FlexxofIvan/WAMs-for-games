@@ -1,0 +1,110 @@
+[
+  {
+    "file": "actor_critic/actor_critic_summary.png",
+    "source": "runs/short-hypotheses-20261215-001/review-001/actor_critic/actor_critic_summary.png"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.pdf",
+    "source": "runs/short-hypotheses-20261215-001/review-001/actor_critic/actor_critic_summary.pdf"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.svg",
+    "source": "runs/short-hypotheses-20261215-001/review-001/actor_critic/actor_critic_summary.svg"
+  },
+  {
+    "file": "food_attraction/food_score_length.png",
+    "source": "runs/food-attraction-extension-001/combined/food_attraction/figures/food_score_length.png"
+  },
+  {
+    "file": "food_attraction/food_score_length.pdf",
+    "source": "runs/food-attraction-extension-001/combined/food_attraction/figures/food_score_length.pdf"
+  },
+  {
+    "file": "food_attraction/food_score_length.svg",
+    "source": "runs/food-attraction-extension-001/combined/food_attraction/figures/food_score_length.svg"
+  },
+  {
+    "file": "food_attraction/paired_effects.png",
+    "source": "runs/food-attraction-extension-001/combined/food_attraction/figures/paired_effects.png"
+  },
+  {
+    "file": "food_attraction/paired_effects.pdf",
+    "source": "runs/food-attraction-extension-001/combined/food_attraction/figures/paired_effects.pdf"
+  },
+  {
+    "file": "food_attraction/paired_effects.svg",
+    "source": "runs/food-attraction-extension-001/combined/food_attraction/figures/paired_effects.svg"
+  },
+  {
+    "file": "reward_components/food_score_length.png",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/food_score_length.png"
+  },
+  {
+    "file": "reward_components/food_score_length.pdf",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/food_score_length.pdf"
+  },
+  {
+    "file": "reward_components/food_score_length.svg",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/food_score_length.svg"
+  },
+  {
+    "file": "reward_components/paired_effects.png",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/paired_effects.png"
+  },
+  {
+    "file": "reward_components/paired_effects.pdf",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/paired_effects.pdf"
+  },
+  {
+    "file": "reward_components/paired_effects.svg",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/paired_effects.svg"
+  },
+  {
+    "file": "risk_horizon/risk_horizon_zero_exclusion_comparison.png",
+    "source": "runs/ppo-wam-risk-extension-20-002/figures/risk_horizon_zero_exclusion_comparison.png"
+  },
+  {
+    "file": "risk_horizon/risk_horizon_zero_exclusion_comparison.pdf",
+    "source": "runs/ppo-wam-risk-extension-20-002/figures/risk_horizon_zero_exclusion_comparison.pdf"
+  },
+  {
+    "file": "risk_horizon/risk_horizon_zero_exclusion_comparison.svg",
+    "source": "runs/ppo-wam-risk-extension-20-002/figures/risk_horizon_zero_exclusion_comparison.svg"
+  },
+  {
+    "file": "position_depth/food_score_length.png",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/food_score_length.png"
+  },
+  {
+    "file": "position_depth/food_score_length.pdf",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/food_score_length.pdf"
+  },
+  {
+    "file": "position_depth/food_score_length.svg",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/food_score_length.svg"
+  },
+  {
+    "file": "position_depth/paired_effects.png",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/paired_effects.png"
+  },
+  {
+    "file": "position_depth/paired_effects.pdf",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/paired_effects.pdf"
+  },
+  {
+    "file": "position_depth/paired_effects.svg",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/paired_effects.svg"
+  },
+  {
+    "file": "position_depth/strong_minus_original.png",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/strong_minus_original.png"
+  },
+  {
+    "file": "position_depth/strong_minus_original.pdf",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/strong_minus_original.pdf"
+  },
+  {
+    "file": "position_depth/strong_minus_original.svg",
+    "source": "runs/position-depth-weight100-001/combined/position_depth/figures/strong_minus_original.svg"
+  }
+]

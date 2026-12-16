@@ -1,0 +1,24 @@
+{
+  "layout": "originalClassic",
+  "frozen": false,
+  "turn_limit": 1000,
+  "seed_start": 50,
+  "ordinary_roots": 40,
+  "replicas_per_action": 128,
+  "horizons": [
+    1,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "ppo_checkpoint": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/checkpoints/ppo-h2.pt",
+  "backend": "both",
+  "job_kind": "risk",
+  "name": "risk_horizon",
+  "episodes_per_controller": 20,
+  "planner_configs": [],
+  "source_episodes_from": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/longer-pilots-20261216-001/risk_horizon/data"
+}

@@ -1,0 +1,13 @@
+{
+  "job": "food_attraction",
+  "bootstrap_replicates": 5000,
+  "analysis_seed": 4141,
+  "own_episodes": 30,
+  "plotted_episodes": 30,
+  "outcomes": {
+    "win": 0,
+    "loss": 30,
+    "truncation": 0
+  },
+  "audit": "passed"
+}

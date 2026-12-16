@@ -1,0 +1,50 @@
+{
+  "bootstrap_seed": 4141,
+  "bootstrap_replicates": 5000,
+  "inputs": [
+    {
+      "path": "runs/food-attraction-extension60-001/combined/food_attraction/figures/episodes.csv",
+      "sha256": "ebf8e2604447d7b3f11bd09260a5eca22d2a5650919c2b559c4dd2fc4b4136b8"
+    },
+    {
+      "path": "runs/food-attraction-extension60-001/combined/food_attraction/figures/paired_effects.csv",
+      "sha256": "73c5c8d7d17139c7e4239356608d4482a4f7bfe776bf05c3d1c97e3fd5f07996"
+    },
+    {
+      "path": "runs/food-attraction-extension60-001/combined/food_attraction/figures/statistics.csv",
+      "sha256": "8c2e5a5feb0a5889a7de9dea7e50c0adc79ee45fbdd3fe55bedecdebcfde9f91"
+    },
+    {
+      "path": "runs/model-cost-comparison-001/all_available_statistics.csv",
+      "sha256": "0b364be3a42636127ab246b2cae1d72c1914af11e274ec963a8d312adcca4726"
+    },
+    {
+      "path": "runs/model-cost-comparison-001/matched_seed_statistics.csv",
+      "sha256": "7bd4e3c45abbe79b6e5b05e94507e0d468eb73d1e8feeabe1ed7d8ce0cb846e3"
+    },
+    {
+      "path": "runs/ppo-stochastic-selected-risk-001/ppo_risk_horizon_statistics.csv",
+      "sha256": "981f2251f1abe36ec72edd82fd23f7612c6c0faf3d31deeea27766d6a2a25ed4"
+    },
+    {
+      "path": "runs/reward-components-extension-002/combined/reward_components/figures/episodes.csv",
+      "sha256": "b38e6537022dc2d87e696be3a9456b46c5f6b786144345c85cef05f5fc9ea18e"
+    },
+    {
+      "path": "runs/reward-components-extension-002/combined/reward_components/figures/paired_effects.csv",
+      "sha256": "046f349f336804fde721fc3fb49083db1314cb11239f8cf0cc1cc4da701f3a1b"
+    },
+    {
+      "path": "runs/reward-components-extension-002/combined/reward_components/figures/statistics.csv",
+      "sha256": "c1c1c13c519f098cdf98bf648085655a29d347b8873dd03c50c242407fc32740"
+    },
+    {
+      "path": "runs/selected-extensions-001/actor_critic/episodes.csv",
+      "sha256": "24d813b818c1aef8ea3fa83c7036bd6f2ed07b143ec4b56a7202aa41364337e3"
+    }
+  ],
+  "style_reference": "Hemoglobin project, 07_long_trajectory plotting scripts and experimental cavity-wall figures",
+  "method": "Existing saved estimates and intervals reused. Actor baseline contrasts added from 28 matched seeds. KDE method and bandwidth preserved; food converted to percentage points. ECDFs added without smoothing.",
+  "original_estimate_checks": "passed",
+  "simulations_run": 0
+}

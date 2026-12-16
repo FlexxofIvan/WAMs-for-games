@@ -1,0 +1,60 @@
+{
+  "source": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/exploration-corrected-extension30-001",
+  "inputs": [
+    {
+      "path": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/exploration-corrected-extension30-001/combined/corrected_exploration/reward_components/figures/episodes.csv",
+      "sha256": "cf4617b674d57cd18a97b8e5b0801df60ef4d8b274e683352a4efe55ee52c81e"
+    },
+    {
+      "path": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/exploration-corrected-extension30-001/combined/corrected_exploration/reward_components/figures/paired_effects.csv",
+      "sha256": "b4719319472fb858022facd9515501e69b525df69abd745d548fed0b96c426a6"
+    },
+    {
+      "path": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/exploration-corrected-extension30-001/combined/corrected_exploration/reward_components/figures/statistics.csv",
+      "sha256": "5c87c3af75d5f9535afbb2381a38cfc8ad6a56afa2b5691fd764399f2cfbf6dc"
+    }
+  ],
+  "seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "simulations_run": 0
+}

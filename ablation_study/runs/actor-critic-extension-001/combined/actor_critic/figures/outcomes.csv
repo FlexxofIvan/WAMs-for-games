@@ -1,0 +1,13 @@
+configuration,count,outcome
+actor,0,win
+actor,28,loss
+actor,0,truncation
+actor_critic,0,win
+actor_critic,28,loss
+actor_critic,0,truncation
+critic,0,win
+critic,28,loss
+critic,0,truncation
+mc_base,0,win
+mc_base,28,loss
+mc_base,0,truncation

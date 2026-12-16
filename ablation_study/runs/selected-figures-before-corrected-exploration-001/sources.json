@@ -1,0 +1,152 @@
+[
+  {
+    "file": "model_comparison/audit.json",
+    "source": "runs/model-cost-comparison-001/audit.json",
+    "sha256": "4e16c502dac2159925e26a19c1b591c0e82b6ea8dada4c53b3659888e78edc6a"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects.png",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/performance_and_paired_effects.png",
+    "sha256": "01c7d5bce5eda396e841ad87928f0335a88734374b4270c9c1e51bef00073dc6"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects.pdf",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/performance_and_paired_effects.pdf",
+    "sha256": "3e1e9711f5baac2497f0a15eacdb1a79ce8e0d30f598f43600de7fe348ebfeba"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects.svg",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/performance_and_paired_effects.svg",
+    "sha256": "489f682b10a77bbed415d8e93db5bfdbf56f3b82834926f157672bbac51fe367"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects_statistics.csv",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/performance_and_paired_effects_statistics.csv",
+    "sha256": "cbbf6cb1c63f26fdccac964f8ea1646628d4219182028728532ed7b8e50cdeca"
+  },
+  {
+    "file": "food_attraction/distribution_kde.png",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/distribution_kde.png",
+    "sha256": "3034daed48f80521abbb503af3b8453a4f10737bc7aeb66aafecec09cd09b55b"
+  },
+  {
+    "file": "food_attraction/distribution_kde.pdf",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/distribution_kde.pdf",
+    "sha256": "9cd49a309c84738736b8253fddfe725f418ec7c5d8a1ac09d36b1a40539b701b"
+  },
+  {
+    "file": "food_attraction/distribution_kde.svg",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/distribution_kde.svg",
+    "sha256": "1ca57e333256932113f37398100f9455e2e6d7a0a594e9ffa1638fc1b33ffeec"
+  },
+  {
+    "file": "food_attraction/distribution_metadata.csv",
+    "source": "runs/selected-style-hemoglobin-004/food_attraction/distribution_metadata.csv",
+    "sha256": "f72dfecf4c4cef7940209ec0397351b73e3b9a88e935bbabf49719580517081e"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects.png",
+    "source": "runs/selected-style-hemoglobin-004/reward_components/performance_and_paired_effects.png",
+    "sha256": "121aa0954aa494aa4315d614c07ef330182dd62ea7c0e48d79c5803e1518578c"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects.pdf",
+    "source": "runs/selected-style-hemoglobin-004/reward_components/performance_and_paired_effects.pdf",
+    "sha256": "a54bbdccc54e33b8f7f5e657676f3136654102ac1f9ee1dfb2db3ca810efb141"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects.svg",
+    "source": "runs/selected-style-hemoglobin-004/reward_components/performance_and_paired_effects.svg",
+    "sha256": "3814356f213a2b4ffe0f042159dcc56aa989d64605356b32cec9c20ed9a075ba"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects_statistics.csv",
+    "source": "runs/selected-style-hemoglobin-004/reward_components/performance_and_paired_effects_statistics.csv",
+    "sha256": "8264b7e7994730ae5f73787cc424fa91c830261b61da3e4d5e01adede35ae88e"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.png",
+    "source": "runs/selected-style-hemoglobin-004/actor_critic/actor_critic_summary.png",
+    "sha256": "3814eeb23f58cc7926b4c69f6b55b07e17d13c9aba15bb0cbe119c3a30d3ede9"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.pdf",
+    "source": "runs/selected-style-hemoglobin-004/actor_critic/actor_critic_summary.pdf",
+    "sha256": "79ddc85681d3b8e3ab56762dbc69895ef14e51ac4d00809ab749c059ca2080f4"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.svg",
+    "source": "runs/selected-style-hemoglobin-004/actor_critic/actor_critic_summary.svg",
+    "sha256": "50a03b65a6dd2ec0e8bd7ab022b9390055ec7f437b8c90f6a9b3ed4251887046"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary_statistics.csv",
+    "source": "runs/selected-style-hemoglobin-004/actor_critic/actor_critic_summary_statistics.csv",
+    "sha256": "5a58971d80d930e233d010f35bedad26e4906ce2df9e379faf1ff2ab99ca84ae"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.png",
+    "source": "runs/selected-style-hemoglobin-004/risk_horizon/ppo_risk_horizon.png",
+    "sha256": "3ab570c40e7bd839ed81bf3fc77851ef2deeb3eccc5d59d3f1a360756cbb4c5b"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.pdf",
+    "source": "runs/selected-style-hemoglobin-004/risk_horizon/ppo_risk_horizon.pdf",
+    "sha256": "4fb782364d9e05befbb56fa3b7f996769f6e29546cc45780020050e4246b59bd"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.svg",
+    "source": "runs/selected-style-hemoglobin-004/risk_horizon/ppo_risk_horizon.svg",
+    "sha256": "744b6707514be27c79828b1c9e0fa71d87f11804d9d3d8c75a1f7609483b807a"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon_statistics.csv",
+    "source": "runs/selected-style-hemoglobin-004/risk_horizon/ppo_risk_horizon_statistics.csv",
+    "sha256": "981f2251f1abe36ec72edd82fd23f7612c6c0faf3d31deeea27766d6a2a25ed4"
+  },
+  {
+    "file": "model_comparison/score_step_time.png",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/score_step_time.png",
+    "sha256": "6e5c23299f6c771bc957793ac0348ecfd44353123be147cbcc96ab558f2360d5"
+  },
+  {
+    "file": "model_comparison/score_step_time.pdf",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/score_step_time.pdf",
+    "sha256": "f681758431bb753c23873e7d8d9e55274ff05e4011c493fbb0ac93ee59b79782"
+  },
+  {
+    "file": "model_comparison/score_step_time.svg",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/score_step_time.svg",
+    "sha256": "c136dd249734fe9b0752d11ca3f4fb99f7e28640796379eca294c13a5798d4ee"
+  },
+  {
+    "file": "model_comparison/all_available_statistics.csv",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/all_available_statistics.csv",
+    "sha256": "0b364be3a42636127ab246b2cae1d72c1914af11e274ec963a8d312adcca4726"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.png",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/score_step_time_matched.png",
+    "sha256": "a738a2ed9cb4c3410a36cf7af1d2775ede07ec810c7f8900e92669701d40431a"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.pdf",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/score_step_time_matched.pdf",
+    "sha256": "39c3cf8c52354e0e712c45244919490678a16917703be678039d3db46a1da766"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.svg",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/score_step_time_matched.svg",
+    "sha256": "c942869ad5a73c5bb68753224c61c0dcd59efdf7abf14940e34de8cf3498d209"
+  },
+  {
+    "file": "model_comparison/matched_seed_statistics.csv",
+    "source": "runs/selected-style-hemoglobin-004/model_comparison/matched_seed_statistics.csv",
+    "sha256": "7bd4e3c45abbe79b6e5b05e94507e0d468eb73d1e8feeabe1ed7d8ce0cb846e3"
+  },
+  {
+    "file": "provenance.json",
+    "source": "runs/selected-style-hemoglobin-004/provenance.json",
+    "sha256": "1a1a694e460a096679272ee729c367048e357496a9c0892ecd8b97569a72010c"
+  }
+]

@@ -1,0 +1,330 @@
+{
+  "name": "first_checks_previews",
+  "frozen": false,
+  "layout": "originalClassic",
+  "turn_limit": 120,
+  "seed_start": 10,
+  "episodes_per_controller": 2,
+  "ordinary_roots": 4,
+  "replicas_per_action": 8,
+  "horizons": [
+    1,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "ppo_checkpoint": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/checkpoints/ppo-h2.pt",
+  "planner_configs": [
+    {
+      "label": "mc_base",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "shooting_base",
+      "method": "shooting",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "cem_base",
+      "method": "cem",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "mc_base",
+      "method": "mc",
+      "backend": "berkeley",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "shooting_base",
+      "method": "shooting",
+      "backend": "berkeley",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "cem_base",
+      "method": "cem",
+      "backend": "berkeley",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "mc_long",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 20,
+        "budget": 16
+      }
+    },
+    {
+      "label": "exploration_H5",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "exploration"
+    },
+    {
+      "label": "exploration_H20",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 20,
+        "budget": 16
+      },
+      "reward": "exploration"
+    },
+    {
+      "label": "native_no_turn",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "native_no_turn"
+    },
+    {
+      "label": "exploration_without_food_reward",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "exploration",
+      "reward_parameters": {
+        "food_reward": 0.0
+      }
+    },
+    {
+      "label": "exploration_without_ghost_reward",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "exploration",
+      "reward_parameters": {
+        "ghost_reward": 0.0
+      }
+    },
+    {
+      "label": "exploration_without_win_reward",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "exploration",
+      "reward_parameters": {
+        "win_reward": 0.0
+      }
+    },
+    {
+      "label": "exploration_without_inactivity_penalty",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "exploration",
+      "reward_parameters": {
+        "inactivity_penalty": 0.0
+      }
+    },
+    {
+      "label": "exploration_without_turn_penalty",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "exploration",
+      "reward_parameters": {
+        "turn_penalty": 0.0
+      }
+    },
+    {
+      "label": "exploration_without_early_death_penalty",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "reward": "exploration",
+      "reward_parameters": {
+        "early_death_penalty": 0.0
+      }
+    },
+    {
+      "label": "position",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "position",
+      "food_weight": 1.0
+    },
+    {
+      "label": "nearest",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "nearest",
+      "food_weight": 1.0
+    },
+    {
+      "label": "median",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "median",
+      "food_weight": 1.0
+    },
+    {
+      "label": "position_L3",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "normalized_position",
+      "position_depth": 3
+    },
+    {
+      "label": "position_L4",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "normalized_position",
+      "position_depth": 4
+    },
+    {
+      "label": "position_L5",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "normalized_position",
+      "position_depth": 5
+    },
+    {
+      "label": "shooting_R2",
+      "method": "shooting",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16,
+        "repeats": 2
+      }
+    },
+    {
+      "label": "shooting_R4",
+      "method": "shooting",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16,
+        "repeats": 4
+      }
+    },
+    {
+      "label": "shooting_R8",
+      "method": "shooting",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16,
+        "repeats": 8
+      }
+    },
+    {
+      "label": "cem_R2",
+      "method": "cem",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16,
+        "repeats": 2
+      }
+    },
+    {
+      "label": "actor",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "policy": "stochastic"
+    },
+    {
+      "label": "critic",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "critic"
+    },
+    {
+      "label": "actor_critic",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "policy": "stochastic",
+      "value": "critic"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "completed_jobs": 7,
+  "png_figures": 25,
+  "vector_formats": [
+    "pdf",
+    "svg"
+  ],
+  "all_jobs_status": "complete",
+  "actual_job_minutes": 18.87078162400018,
+  "actor_critic_mc_episodes": 32,
+  "actor_critic_ppo_references": 8,
+  "caveat": "planner gamma=1, critic checkpoint gamma=0.99; matched-discount confirmation pending"
+}

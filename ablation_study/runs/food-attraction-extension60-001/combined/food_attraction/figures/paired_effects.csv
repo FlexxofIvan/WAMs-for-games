@@ -1,0 +1,7 @@
+contrast,high,low,mean,metric,paired_seeds,scale
+nearest − position,6.585152838427948,1.3711790393013101,4.056768558951965,food_fraction,100,100.0
+median − position,4.685698689956331,-0.09192139737991285,2.283842794759826,food_fraction,100,100.0
+nearest − position,159.09074999999999,10.5,87.25,native_score,100,1.0
+median − position,111.53249999999997,-22.103,46.19,native_score,100,1.0
+nearest − position,17.45049999999999,-2.48,7.65,turns,100,1.0
+median − position,13.79,-6.01075,4.11,turns,100,1.0

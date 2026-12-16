@@ -1,0 +1,49 @@
+{
+  "checkpoint": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/checkpoints/ppo-h2.pt",
+  "checkpoint_sha256": "0ca3511872c6b051d131dfb7eaa7196fedc2e9fd071a81738a55054d5d8bedb6",
+  "wam_checkpoint": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/src/pacman_wam/assets/nano_pacman_wam.pt",
+  "wam_checkpoint_sha256": "55d628555a08b787680da71e22943950056ca9dbc6f15d9e48d16679404da951",
+  "source_episodes_from": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/runs/longer-pilots-20261216-001/risk_horizon/data",
+  "reused_source_hashes": {
+    "episode.json": "0dcce929fd0909ab933616f25d01663fda90e711dabdbb8f9ba7c412273739fb"
+  },
+  "code_hashes": {
+    "scripts/study.py": "c8e14de51ea35eff640eba5819120704ef6974666610944fe82e1d76a717bc6c",
+    "scripts/first_checks.py": "84f6c79b760fbb99766f2859cbd174415bc55f8790c96e68df11e60d01f26bbf",
+    "scripts/run_short_jobs.py": "7d1b2b9a8d480a019a3d85e081b504f6b658190f1db939a096b0fc8020258265",
+    "scripts/review_completed_jobs.py": "8eaf133fe67f7eaec89dac659dbe605705190032f217ac315b2dad244bf90d8f",
+    "scripts/plot_actor_critic.py": "e5860cf43726081108d2dc5050a5077e6359d8c6e2bfc33cf82d942644e84902",
+    "scripts/extend_reward_components.py": "4620db81568d15811e272c260e22cd969f84df9aebd15cabaa508f996aea4dfd",
+    "scripts/start_longer_pilots.py": "89e5911056bc387b1c05e5d9ffe75b0bb0c2b71e4330c10a44917d3294ea794e",
+    "scripts/start_listed_jobs.py": "a8c1e0915691d7576c3fbfd5d89dd0f238fef9cf545dcc8f1a81f35b6dcb36dc",
+    "src/pacman_ablation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pacman_ablation/pipeline.py": "6533a308a177e910f335a7905d62e87d631067eea549220679302bd928706b15",
+    "src/pacman_ablation/contracts.py": "70943b3bed2a8243a6ba531b962d65feda5d09b6c6d8b3c85202db4033727d06",
+    "src/pacman_ablation/storage.py": "c7e2bf05957833d58fb896ebf6ec192c674a6f55076b0aeea35ff4dc0967d5c2",
+    "src/pacman_ablation/collection.py": "54e674b0f4521e3b4694eec7da2c6bdc938b739f8a6c650b30378aace0ec072b",
+    "src/pacman_ablation/backends.py": "4d4b48b26d1a44fca6caf3202047e20cf274f452e66e9aae9255dd2f4b587ec3",
+    "src/pacman_ablation/experiments.py": "63c058311e514c26b394019507eb8f12546e85bbc939b7498c94362f0186150a",
+    "src/pacman_ablation/artifacts.py": "03d01afad9ad8145aa0ac68ba2f74cccc72026d266447fc6907558b06d73f5f4",
+    "src/pacman_ablation/operations.py": "fc71999b8cad5d97d779cdf7c9289cc8c33eb6d012a198e52d564f5e28fcee83",
+    "src/pacman_ablation/environment.py": "27e8a6efcb3da3fdd345a596a4235ee8e8bfecc77901302166e56af3ea5f7d4d",
+    "src/pacman_ablation/agents.py": "4dca8b66da62e3840da6bc56ec11791176468a8bc493c95f43a7feae38638f11",
+    "src/pacman_ablation/objectives.py": "8245ab3d7dcebfe1889e51ae77e296342a780b038656d8c33a37033bb5ab3bd7",
+    "src/pacman_ablation/preview.py": "5e02b961e024574ddf5782553935688d2d9565fc02c27f993268d8a792eda8bd",
+    "src/pacman_ablation/job_reports.py": "125887938f5355db1815f64fc475a94534db239b2df96cee4d9318e2e94119b3",
+    "tests/test_interfaces.py": "0e100288ccf5da4dc631ad0769e4c83ddee8c111120d3e438b30e0c2a34d7b18",
+    "tests/test_completion.py": "a6cd890b56f3a7ed9a175bad21f33ac34f314d3d469ac22f8382fe44b4e51454",
+    "tests/test_storage.py": "fb6ef8677ada7a81560587362ff51c0c5759192db083ea3a46baf5aba23c10e9",
+    "tests/test_backends.py": "fef723931fb621c9966eec8b9a855cef67b98e0fc4ce90aeebf5a2a72ca03a6e",
+    "tests/test_state_bank.py": "1835a035b015aaf527ffbfdaf5fca470a1318a07b7a7e2c632eb31d6cdf6061f"
+  },
+  "device": "cpu",
+  "torch_threads": 1,
+  "source_commit": "0db7f242b734549086d5f4f4775290bbaf5b2257",
+  "seed_role": "development: risk 50\u201369, backend comparison 50\u201359",
+  "per_job_limit_seconds": 10800,
+  "limits": [
+    "no increased H or B in backend comparison",
+    "partial risk tasks from stopped pilot retained separately",
+    "runtime projections are approximate and assume long episodes"
+  ]
+}

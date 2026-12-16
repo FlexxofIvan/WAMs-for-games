@@ -1,0 +1,10 @@
+configuration,count,outcome
+median,0,win
+median,40,loss
+median,0,truncation
+nearest,0,win
+nearest,40,loss
+nearest,0,truncation
+position,0,win
+position,40,loss
+position,0,truncation

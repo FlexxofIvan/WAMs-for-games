@@ -1,0 +1,35 @@
+{
+  "source_episodes": [
+    {
+      "controller": "ppo",
+      "seed": 10,
+      "turns": 365,
+      "trace_checks": "passed"
+    },
+    {
+      "controller": "ppo",
+      "seed": 11,
+      "turns": 274,
+      "trace_checks": "passed"
+    },
+    {
+      "controller": "random",
+      "seed": 10,
+      "turns": 95,
+      "trace_checks": "passed"
+    },
+    {
+      "controller": "random",
+      "seed": 11,
+      "turns": 71,
+      "trace_checks": "passed"
+    }
+  ],
+  "risk_tasks": 78,
+  "risk_samples": 624,
+  "risk_monotonicity_denominators_time_support_and_seed_checks": "passed",
+  "limits": [
+    "four roots, early stages only",
+    "not a test of statistical independence or calibration quality"
+  ]
+}

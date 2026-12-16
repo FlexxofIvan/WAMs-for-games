@@ -1,0 +1,9 @@
+{
+  "job": "risk_horizon",
+  "bootstrap_replicates": 5000,
+  "analysis_seed": 4141,
+  "roots": 16,
+  "tasks": 300,
+  "trajectories": 9600,
+  "audit": "passed"
+}

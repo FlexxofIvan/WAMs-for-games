@@ -1,0 +1,152 @@
+[
+  {
+    "file": "actor_critic/actor_critic_summary.pdf",
+    "source": "runs/selected-style-002/actor_critic/actor_critic_summary.pdf",
+    "sha256": "8c42c2eb5f789a0a05c18e81a303ed5994aa75b6fa1ffd5f49316aebae00eafc"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.png",
+    "source": "runs/selected-style-002/actor_critic/actor_critic_summary.png",
+    "sha256": "16cadbdd5dffaa880dc5b1980670332ccb37ad9ff4f6cebaacdb042046d051fb"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.svg",
+    "source": "runs/selected-style-002/actor_critic/actor_critic_summary.svg",
+    "sha256": "4d9a4c7559a9a92cfa6a622242e1ed4c3a7f62a8595ffec1e2da9322faac05f6"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary_statistics.csv",
+    "source": "runs/selected-style-002/actor_critic/actor_critic_summary_statistics.csv",
+    "sha256": "5a58971d80d930e233d010f35bedad26e4906ce2df9e379faf1ff2ab99ca84ae"
+  },
+  {
+    "file": "food_attraction/distribution_kde.pdf",
+    "source": "runs/selected-style-002/food_attraction/distribution_kde.pdf",
+    "sha256": "ee4ea8f84aaf9b4c8f6216f6b023838a58bc768480e8c71f88a9c4383b82ed2b"
+  },
+  {
+    "file": "food_attraction/distribution_kde.png",
+    "source": "runs/selected-style-002/food_attraction/distribution_kde.png",
+    "sha256": "3d4dc01405150bd3818fd33add407f5cf14cbda60d48fecdffc1d200ce129639"
+  },
+  {
+    "file": "food_attraction/distribution_kde.svg",
+    "source": "runs/selected-style-002/food_attraction/distribution_kde.svg",
+    "sha256": "a33156f31c694a25bb3bebe9e86021b452df5320d3cec08dbd260d336673b0fa"
+  },
+  {
+    "file": "food_attraction/distribution_metadata.csv",
+    "source": "runs/selected-style-002/food_attraction/distribution_metadata.csv",
+    "sha256": "f72dfecf4c4cef7940209ec0397351b73e3b9a88e935bbabf49719580517081e"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects.pdf",
+    "source": "runs/selected-style-002/food_attraction/performance_and_paired_effects.pdf",
+    "sha256": "55e2f276f143fdd4be60894e0738b93bc358bd04a331509c2888420a4eedc8e5"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects.png",
+    "source": "runs/selected-style-002/food_attraction/performance_and_paired_effects.png",
+    "sha256": "7a1062e6ddea870d5422f71971dd1c3bf765617fab180e58f2e7d5fda8bd4608"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects.svg",
+    "source": "runs/selected-style-002/food_attraction/performance_and_paired_effects.svg",
+    "sha256": "8ae677a571efcfd0d5e04fbad500a058c9dd3ad18b9a5469da0fc3ecbbdfccef"
+  },
+  {
+    "file": "food_attraction/performance_and_paired_effects_statistics.csv",
+    "source": "runs/selected-style-002/food_attraction/performance_and_paired_effects_statistics.csv",
+    "sha256": "cbbf6cb1c63f26fdccac964f8ea1646628d4219182028728532ed7b8e50cdeca"
+  },
+  {
+    "file": "model_comparison/all_available_statistics.csv",
+    "source": "runs/selected-style-002/model_comparison/all_available_statistics.csv",
+    "sha256": "0b364be3a42636127ab246b2cae1d72c1914af11e274ec963a8d312adcca4726"
+  },
+  {
+    "file": "model_comparison/matched_seed_statistics.csv",
+    "source": "runs/selected-style-002/model_comparison/matched_seed_statistics.csv",
+    "sha256": "7bd4e3c45abbe79b6e5b05e94507e0d468eb73d1e8feeabe1ed7d8ce0cb846e3"
+  },
+  {
+    "file": "model_comparison/score_step_time.pdf",
+    "source": "runs/selected-style-002/model_comparison/score_step_time.pdf",
+    "sha256": "eaa2cc4341f4524ea3781cf6fb7ae54a251276cfeff6061966b954fd9782ec6b"
+  },
+  {
+    "file": "model_comparison/score_step_time.png",
+    "source": "runs/selected-style-002/model_comparison/score_step_time.png",
+    "sha256": "0b75b3a22e13d54242785ad00cfa1c3e007ad6453fd6cecb8c9b057fc361ed6d"
+  },
+  {
+    "file": "model_comparison/score_step_time.svg",
+    "source": "runs/selected-style-002/model_comparison/score_step_time.svg",
+    "sha256": "48abdedad9799d8aefff4c9d592df2c4abbea3eb9482307cbb8c32fbf86da45a"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.pdf",
+    "source": "runs/selected-style-002/model_comparison/score_step_time_matched.pdf",
+    "sha256": "c8535aedb1353e51e3232e5043939b14ee11c1836344cd3eb1f5e7b34153fac7"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.png",
+    "source": "runs/selected-style-002/model_comparison/score_step_time_matched.png",
+    "sha256": "a6c89554b41ae704ee4607cc84e3f8ac207d444181babe00f4f15132a3299faf"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.svg",
+    "source": "runs/selected-style-002/model_comparison/score_step_time_matched.svg",
+    "sha256": "54fd599f07ddddff94ffe81dcc6df7db64b099757aca3972f33395e230645de0"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects.pdf",
+    "source": "runs/selected-style-002/reward_components/performance_and_paired_effects.pdf",
+    "sha256": "293c994bd6072c571a41ae602694dcc63a3b91b97aadbbf9fbdd21602d4bbf49"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects.png",
+    "source": "runs/selected-style-002/reward_components/performance_and_paired_effects.png",
+    "sha256": "e0bbaa206447ca5259225df34c03b53d332857672ec6adaa02e189c75c60f9f5"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects.svg",
+    "source": "runs/selected-style-002/reward_components/performance_and_paired_effects.svg",
+    "sha256": "7cc043d1632f4d9c43dffdba28bdd6f6252da3df31c60ea2461715d2d1fffb25"
+  },
+  {
+    "file": "reward_components/performance_and_paired_effects_statistics.csv",
+    "source": "runs/selected-style-002/reward_components/performance_and_paired_effects_statistics.csv",
+    "sha256": "8264b7e7994730ae5f73787cc424fa91c830261b61da3e4d5e01adede35ae88e"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.pdf",
+    "source": "runs/selected-style-002/risk_horizon/ppo_risk_horizon.pdf",
+    "sha256": "2aaa1fdad6334130dba90fcd645001fe7575815ac5224a615c5fcd08cca9eb5a"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.png",
+    "source": "runs/selected-style-002/risk_horizon/ppo_risk_horizon.png",
+    "sha256": "15874d0ade7e6e04951e313820e408025355cf25bacff09241d880183a4c6bc8"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.svg",
+    "source": "runs/selected-style-002/risk_horizon/ppo_risk_horizon.svg",
+    "sha256": "c5c822e7e50a9d69b404d23ceb0f212b7f25b474f37d7404d0d672c6e52d83f9"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon_statistics.csv",
+    "source": "runs/selected-style-002/risk_horizon/ppo_risk_horizon_statistics.csv",
+    "sha256": "981f2251f1abe36ec72edd82fd23f7612c6c0faf3d31deeea27766d6a2a25ed4"
+  },
+  {
+    "file": "model_comparison/audit.json",
+    "source": "runs/model-cost-comparison-001/audit.json",
+    "sha256": "4e16c502dac2159925e26a19c1b591c0e82b6ea8dada4c53b3659888e78edc6a"
+  },
+  {
+    "file": "provenance.json",
+    "source": "runs/selected-style-002/provenance.json",
+    "sha256": "bd917ca4a6a96caed335d0afd1ec359e4ff330dff6ff2110be7f811cd8da1107"
+  }
+]

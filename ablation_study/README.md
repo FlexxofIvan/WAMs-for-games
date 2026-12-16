@@ -67,3 +67,59 @@ development pipeline currently emits.
 
 No full scientific campaign has been run. Three-turn integration runs verify
 stage wiring, not scientific behavior or benchmark performance.
+
+## Bounded first checks
+
+Run the independent preview script in a new output directory.
+
+```bash
+../.venv/bin/python -u scripts/first_checks.py \
+  --checkpoint ../hybrid_planning/checkpoints/ppo-h2.pt \
+  --output runs/first-checks-new
+```
+
+This uses two previously inspected development seeds (10 and 11), four source
+episodes with a 1,000-turn limit, four ordinary roots and eight risk replicas
+per legal action. Planner previews use a 120-turn limit. The configurations
+include both-backend MC/Shooting/CEM baselines and WAM-only reward, value,
+repeat and actor/critic checks. All settings are saved as JSON in the run.
+
+Figures and raw tables are under figures/. Runtime estimates project measured
+serial CPU rates to 50 or 100 episodes of 1,000 turns. These projections assume
+similar per-turn costs, include amortized preview startup cost, and must be
+revised after batching or parallelism changes. They are planning estimates.
+
+Read requirements_checks.csv for the coverage gaps. A completed preview
+does not satisfy the final scientific acceptance criteria. Very small numbers
+of roots, episodes and replicas limit interpretation. Late-stage risk is not
+represented adequately by the current state-bank selection.
+
+## Independent jobs below 20 minutes
+
+```bash
+../.venv/bin/python -u scripts/run_short_jobs.py \
+  --checkpoint ../hybrid_planning/checkpoints/ppo-h2.pt \
+  --output runs/short-hypotheses-new
+```
+
+This queues seven independent hypothesis jobs sequentially on CPU. Each is
+estimated below 20 minutes from the first preview, with a 19-minute runtime
+limit. The total queue estimate is about 80 minutes. Logs, exact profiles, code
+snapshots, progress and individual completion statuses are saved in the queue
+directory. Each completed job exports PDF/SVG/PNG and raw CSV tables. Failed
+or time-limited jobs preserve partial data and do not prevent subsequent jobs
+from starting. Always choose a new output directory.
+
+## Longer development pilots
+
+```bash
+../.venv/bin/python -u scripts/start_longer_pilots.py \
+  --output runs/longer-pilots-new
+```
+
+This launches risk precision, discount-matched actor/critic and learned-versus-real
+MC sampling pilots sequentially on CPU. Exact settings are saved in plan.json
+and per-job profile.json files. Rough total runtime is two to four hours,
+with a two-hour limit per job. Logs, partial records, status and basic plots are
+retained. Use a new output directory. These jobs use development seeds and
+do not launch a frozen final campaign.

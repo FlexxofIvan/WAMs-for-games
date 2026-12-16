@@ -1,0 +1,12 @@
+{
+  "planner_episodes": 0,
+  "risk_rows": 3710,
+  "figures": [
+    "risk_horizon.png"
+  ],
+  "limitations": [
+    "exploratory development data",
+    "seed points and means do not establish causal effects",
+    "spatial strategy, selection optimism and reviewed behavior analyses remain incomplete"
+  ]
+}

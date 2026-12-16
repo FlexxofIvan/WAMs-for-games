@@ -1,0 +1,4 @@
+contrast,high,low,mean,metric,paired_seeds,scale
+position_L4_W1 − off,7.592014971927634,-0.30583281347473484,3.599500935745477,food_fraction,70,100.0
+position_L4_W1 − off,315.89464285714274,58.30964285714286,181.6,native_score,70,1.0
+position_L4_W1 − off,19.487499999999972,-11.515,3.6857142857142855,turns,70,1.0

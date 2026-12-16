@@ -1,0 +1,156 @@
+[
+  {
+    "file": "reward_components/food_score_length.png",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/food_score_length.png"
+  },
+  {
+    "file": "reward_components/food_score_length.pdf",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/food_score_length.pdf"
+  },
+  {
+    "file": "reward_components/food_score_length.svg",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/food_score_length.svg"
+  },
+  {
+    "file": "reward_components/paired_effects.png",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/paired_effects.png"
+  },
+  {
+    "file": "reward_components/paired_effects.pdf",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/paired_effects.pdf"
+  },
+  {
+    "file": "reward_components/paired_effects.svg",
+    "source": "runs/reward-components-extension-002/combined/reward_components/figures/paired_effects.svg"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.png",
+    "source": "runs/ppo-stochastic-selected-risk-001/ppo_risk_horizon.png",
+    "sha256": "3e9a4c6b6aa3e116109c8b4f8e9d1db9fc33d70115874f801d55d82e3dc5151f"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.pdf",
+    "source": "runs/ppo-stochastic-selected-risk-001/ppo_risk_horizon.pdf",
+    "sha256": "b2ce69b4b5e01b435969dbd324bc8a685cf494ea9fe307c375038a8cc248f200"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon.svg",
+    "source": "runs/ppo-stochastic-selected-risk-001/ppo_risk_horizon.svg",
+    "sha256": "4d3de03ed3eea1c0dd5121dcc9c0ab91c415f8729cc4d337c11e19c247788330"
+  },
+  {
+    "file": "risk_horizon/ppo_risk_horizon_statistics.csv",
+    "source": "runs/ppo-stochastic-selected-risk-001/ppo_risk_horizon_statistics.csv",
+    "sha256": "981f2251f1abe36ec72edd82fd23f7612c6c0faf3d31deeea27766d6a2a25ed4"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.pdf",
+    "source": "runs/selected-extensions-001/actor_critic/actor_critic_summary.pdf",
+    "sha256": "849d8fb7a9c490c5d7adf90c0d8520417c08e21e767d539a004aabc8f1278985"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.png",
+    "source": "runs/selected-extensions-001/actor_critic/actor_critic_summary.png",
+    "sha256": "967a0e38796b30f3c2f04e59aa00ff81b3ab9fc5e87a31b4f5a82d184ed7b86c"
+  },
+  {
+    "file": "actor_critic/actor_critic_summary.svg",
+    "source": "runs/selected-extensions-001/actor_critic/actor_critic_summary.svg",
+    "sha256": "c6353173c2deca8d1e874fcd7e4218c8b3454788dffa078559beb3c892caa2a2"
+  },
+  {
+    "file": "food_attraction/distribution_kde.pdf",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/distribution_kde.pdf",
+    "sha256": "eb56ab3c2142acb22f8f3a3fd9f8dbfaf503f3a54032e1e25bda63f183653f45"
+  },
+  {
+    "file": "food_attraction/distribution_kde.png",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/distribution_kde.png",
+    "sha256": "6364463031e4ed538fb5fcc78eeb8a9327356a78699ec2012574d88a13b51d05"
+  },
+  {
+    "file": "food_attraction/distribution_kde.svg",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/distribution_kde.svg",
+    "sha256": "3c70db57b46b58a471db8cae60535d644886b1c7799607baab3c212be371cebe"
+  },
+  {
+    "file": "food_attraction/food_score_length.pdf",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/food_score_length.pdf",
+    "sha256": "a58d365bf8b4c57bbaea366f436deb343b2043ba57c0488c3541894519734293"
+  },
+  {
+    "file": "food_attraction/food_score_length.png",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/food_score_length.png",
+    "sha256": "6c4e7eae02b80787dce6bf3b9c2345f83e1252c99df2c0f00d3d1144b5550dd0"
+  },
+  {
+    "file": "food_attraction/food_score_length.svg",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/food_score_length.svg",
+    "sha256": "7a024c7395e151cf866eea46a93f987b2289f931e2352ff7823b1668ffd68486"
+  },
+  {
+    "file": "food_attraction/paired_effects.pdf",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/paired_effects.pdf",
+    "sha256": "eeb165948874dc26c48a29e4208bdbb7680cf70e7ace4a770978acdb6ed8b47e"
+  },
+  {
+    "file": "food_attraction/paired_effects.png",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/paired_effects.png",
+    "sha256": "328d7a6a4cab86c74c082d2a4a8740c087c1ece28b11603c0a3bfa5e2b3cfa87"
+  },
+  {
+    "file": "food_attraction/paired_effects.svg",
+    "source": "runs/food-attraction-extension60-001/combined/food_attraction/figures/paired_effects.svg",
+    "sha256": "7c22b4685960edec7830ffa33d5c5846fa3543e056d35b3cb77b2e6afed7e210"
+  },
+  {
+    "file": "model_comparison/all_available_statistics.csv",
+    "source": "runs/model-cost-comparison-001/all_available_statistics.csv",
+    "sha256": "0b364be3a42636127ab246b2cae1d72c1914af11e274ec963a8d312adcca4726"
+  },
+  {
+    "file": "model_comparison/matched_seed_statistics.csv",
+    "source": "runs/model-cost-comparison-001/matched_seed_statistics.csv",
+    "sha256": "7bd4e3c45abbe79b6e5b05e94507e0d468eb73d1e8feeabe1ed7d8ce0cb846e3"
+  },
+  {
+    "file": "model_comparison/score_step_time.png",
+    "source": "runs/model-cost-comparison-001/score_step_time.png",
+    "sha256": "e5f9abba5c82f4e05adabd32a5093d9a707087c15cd6aeae51c8cae8d56e9f2d"
+  },
+  {
+    "file": "model_comparison/score_step_time.pdf",
+    "source": "runs/model-cost-comparison-001/score_step_time.pdf",
+    "sha256": "4d4d73d42a42b2bf283656b573f817fe83f76f69b88f1dc22834b787bf40e5fa"
+  },
+  {
+    "file": "model_comparison/score_step_time.svg",
+    "source": "runs/model-cost-comparison-001/score_step_time.svg",
+    "sha256": "b42dca07775ab39a302114276859eab6d1ce34716ca584ff35c5f1bed0ff57fb"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.png",
+    "source": "runs/model-cost-comparison-001/score_step_time_matched.png",
+    "sha256": "c4c90ebab382a34808711c90d6a8cf47b0ca4988c9aad9d5489be5546776518a"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.pdf",
+    "source": "runs/model-cost-comparison-001/score_step_time_matched.pdf",
+    "sha256": "1525a6ba1ad4f314b5fdd132f8c136c7dc296dd2c8462ae5f598c1d5e8b884ee"
+  },
+  {
+    "file": "model_comparison/score_step_time_matched.svg",
+    "source": "runs/model-cost-comparison-001/score_step_time_matched.svg",
+    "sha256": "615c5a76f8f9440bd752fed306e15dc8ce105b634ec25ead2793a33292f6c96c"
+  },
+  {
+    "file": "model_comparison/audit.json",
+    "source": "runs/model-cost-comparison-001/audit.json",
+    "sha256": "4e16c502dac2159925e26a19c1b591c0e82b6ea8dada4c53b3659888e78edc6a"
+  },
+  {
+    "file": "model_comparison/README.md",
+    "source": "runs/model-cost-comparison-001/README.md",
+    "sha256": "60c334d5072ffc96ae70a015eb67344405496a5ec08846cc1064cc3b735e0c28"
+  }
+]

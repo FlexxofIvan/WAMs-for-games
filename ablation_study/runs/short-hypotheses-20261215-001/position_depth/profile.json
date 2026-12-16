@@ -1,0 +1,77 @@
+{
+  "layout": "originalClassic",
+  "frozen": false,
+  "turn_limit": 1000,
+  "seed_start": 10,
+  "ordinary_roots": 16,
+  "replicas_per_action": 32,
+  "horizons": [
+    1,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "ppo_checkpoint": "/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/hybrid_planning/checkpoints/ppo-h2.pt",
+  "backend": "wam",
+  "job_kind": "evaluation",
+  "name": "position_depth",
+  "episodes_per_controller": 10,
+  "planner_configs": [
+    {
+      "label": "mc_base",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      }
+    },
+    {
+      "label": "position",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "position",
+      "food_weight": 1.0
+    },
+    {
+      "label": "position_L3",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "normalized_position",
+      "position_depth": 3
+    },
+    {
+      "label": "position_L4",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "normalized_position",
+      "position_depth": 4
+    },
+    {
+      "label": "position_L5",
+      "method": "mc",
+      "backend": "wam",
+      "config": {
+        "horizon": 5,
+        "budget": 16
+      },
+      "value": "normalized_position",
+      "position_depth": 5
+    }
+  ]
+}

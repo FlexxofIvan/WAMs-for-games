@@ -1,0 +1,13 @@
+configuration,count,outcome
+exploration_H20,0,win
+exploration_H5,0,win
+mc_base,0,win
+mc_long,0,win
+exploration_H20,10,loss
+exploration_H5,10,loss
+mc_base,10,loss
+mc_long,10,loss
+exploration_H20,0,truncation
+exploration_H5,0,truncation
+mc_base,0,truncation
+mc_long,0,truncation

@@ -1,0 +1,4 @@
+START 80 episodes: 8 exploration configurations, seeds 10–19, B=16
+/home/roman/Projects/study/skoltech/PlanningAlgorithms/WAMs-for-games/ablation_study/scripts/review_completed_jobs.py:33: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+COMPLETE: 80 episodes audited; both studies plotted
