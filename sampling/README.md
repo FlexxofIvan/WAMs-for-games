@@ -29,6 +29,23 @@ uv run python scripts/demo.py --method cem --reward exploration \
 Use `--method random`, `shooting`, `mc`, or `cem`. The demo defaults to
 the random baseline. Adjust `--delay` and `--max-steps` as needed.
 
+## Play inside WAM
+
+```sh
+uv run python scripts/play_wam.py --seed 42
+```
+
+A graphical display with Tk is required. Arrow keys move Pac-Man; Space waits.
+Each legal keypress advances exactly one full WAM round, including the ghosts.
+Release the key before the next move. Idle time, held-key repeat, unrelated
+keys and blocked directions do not advance the model. Escape or closing the
+window exits. The final state stays visible at termination or the step limit
+(`--max-steps`, default 1000). The title shows score, turn and action feedback.
+
+This runs the learned ghost predictor and WAM game dynamics directly, using
+native game rewards; it does not step the Berkeley simulator. A seed reproduces
+the same action sequence on the same runtime.
+
 ## Evaluate
 
 Run an episode or evaluate the same settings across multiple seeds:

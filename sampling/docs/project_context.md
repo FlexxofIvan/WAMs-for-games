@@ -106,3 +106,16 @@ controlled endpoint values and three-step MC evaluation passed.
 
 The MC death/ghost coefficient sweep completed all 280 episodes. Results and
 provisional findings are in scientific_content.md. It used zero terminal value.
+
+## Manual WAM simulator
+
+Manual simulator branch: feature/wam-manual-simulator.
+`scripts/play_wam.py` runs one CPU eager WAM instance through
+`pacman_sampling.manual`. Arrow keys map to NORTH/SOUTH/EAST/WEST and Space
+to STOP. Only a legal new keypress calls step; there is no transition timer.
+Tk key-release deferral filters X11 autorepeat. Illegal inputs and completed
+episodes stay frozen. Existing Berkeley graphics render WAM state only.
+Validation: real WAM checks passed for invalid/blocked inputs preserving state
+and RNG, STOP transitions, and truncation freeze. An actual Tk event integration
+check passed for rendering, held-key/release-press autorepeat filtering, separate
+keypresses and idle freeze. GUI validation required access outside the sandbox.
