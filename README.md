@@ -6,17 +6,24 @@ Model (WAM).
 
 **Branch:** [`nomad-pacman`](https://github.com/FlexxofIvan/WAMs-for-games/tree/nomad-pacman)
 
-The selected v2 policy is included. **No training or dataset download is needed
-to play.** On 30 held-out seeds, v2 achieved mean score **+1,020.10**, compared
-with **−416.33** for the first diffusion adaptation and **+164.37** for the
-specified WAM planner. It won **1 of 30 games**, so it is substantially improved,
-not a solved Pacman agent.
+The selected **risk-aware v3 policy is included and is now the player default**.
+**No training or dataset download is needed to play.** On 30 fresh held-out
+seeds, it achieved mean score **+2,170.20**, versus **+1,064.47** for the preserved
+v2 checkpoint on those same seeds: **+103.9%**, with **5/30 wins** versus 0/30.
+The requested 2,000 sample-mean target was reached, but the agent still died in
+25/30 games; this is not a solved Pacman agent or a guarantee of future scores.
+
+The earlier v2 benchmark scored **+1,020.10** versus **−416.33** for v1 and
+**+164.37** for the specified WAM planner on a *different* test range. Both
+experiments are preserved below; their seed ranges must not be mixed.
 
 > **Scope:** this is a Pacman-specific adaptation of NoMaD's goal-masked diffusion
-> idea, not the original robot architecture or pretrained robot checkpoint. V2
-> uses engineered observable state features and learned MLP conditioning. Its
-> improvement cannot be attributed to diffusion alone: the learned-head-only
-> ablation was statistically comparable.
+> idea, not the original robot architecture or pretrained robot checkpoint.
+> V3 combines more demonstrations/training with a stronger teacher and engineered
+> risk-weighted graph features, including static graph search during inference.
+> No teacher action query, WAM rollout, or forward game simulation is used by the
+> learned controller. Neither experiment establishes a diffusion-specific advantage
+> over its learned-prior-only ablation.
 
 ## Contents
 
@@ -89,20 +96,23 @@ provided but was not exercised in the headless experiment environment.
 
 ## 2. Play with the trained policy
 
-### Watch the selected v2 model
+### Watch the selected risk-aware v3 model
 
 ```bash
 PYTHONPATH=src python3 scripts/play_nomad.py \
   --seed 20000 --render --delay 0.15
 ```
 
-The player defaults to `artifacts/nomad_v2/best.pt` when that file exists; if it
-is absent, it falls back to v1. **Check `checkpoint` and `policy_format` in the
-printed JSON to see which model ran.** To require v2 explicitly:
+The player prefers `artifacts/nomad_v3/best.pt`, then falls back to
+`artifacts/nomad_v2/best.pt`, then v1 if the newer checkpoints are absent.
+**Check `checkpoint` in the printed JSON to see which model ran.** V3 retains
+the `nomad-pacman-v2` checkpoint format, so its output still says
+`policy_format: v2`; the path and 36-feature configuration distinguish it.
+To require the new model explicitly:
 
 ```bash
 PYTHONPATH=src python3 scripts/play_nomad.py \
-  --checkpoint artifacts/nomad_v2/best.pt --seed 20000 --render
+  --checkpoint artifacts/nomad_v3/best.pt --seed 20000 --render
 ```
 
 The window closes when the game ends. Increase `--delay` to slow the animation.
@@ -111,11 +121,13 @@ The window closes when the game ends. Increase `--delay` to slow the animation.
 
 ```bash
 PYTHONPATH=src python3 scripts/play_nomad.py \
-  --checkpoint artifacts/nomad_v2/best.pt --seed 20000 \
-  --trace artifacts/nomad_v2/my_episode.json
+  --checkpoint artifacts/nomad_v3/best.pt --seed 20000 \
+  --trace artifacts/nomad_v3/my_episode.json
 ```
 
-For the included checkpoint, seed `20000` produces:
+For comparison, the **preserved old v2 checkpoint**
+(`--checkpoint artifacts/nomad_v2/best.pt`) on seed `20000` produces the
+historical example below. This is **not a v3 replay result**:
 
 ```json
 {
@@ -138,9 +150,13 @@ still ends in death. The initial map contains 229 food pellets.
 ### Other modes
 
 ```bash
-# Same v2 weights, explicit goal features masked
+# New v3 weights, explicit goal features masked (not a published v3 benchmark)
 PYTHONPATH=src python3 scripts/play_nomad.py \
-  --checkpoint artifacts/nomad_v2/best.pt --seed 20000 --masked
+  --checkpoint artifacts/nomad_v3/best.pt --seed 20000 --masked
+
+# Preserved old v2 checkpoint
+PYTHONPATH=src python3 scripts/play_nomad.py \
+  --checkpoint artifacts/nomad_v2/best.pt --seed 20000
 
 # Original v1 checkpoint, preserved for comparison
 PYTHONPATH=src python3 scripts/play_nomad.py \
@@ -159,13 +175,15 @@ Useful options: `--max-steps` (default 500), `--samples` (8), `--threads` (2),
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-**Recorded result: 21 tests passed.** Tests cover:
+**Recorded result: 26 tests passed.** Tests cover:
 
 - Maze distances, observation features, and legal-action masks.
 - Goal masking, finite losses/gradients, DDPM coefficients and reproducible sampling.
 - Distinct action codes, including Stop, without banning it.
 - WAM planning leaving the real simulator state and its private RNG unchanged.
-- V2 inference not calling the demonstration teacher.
+- V2/v3 inference not calling the demonstration teacher.
+- Risk-aware feature shape/history, finite 36-feature gradients, and teacher
+  legality/determinism without mutating observations.
 - Bit-exact interrupted/resumed training under identical settings.
 - Rejection of changed training data/batch sizes and overlapping collection seeds.
 - Development-only model selection, fingerprint checks, and protection against
@@ -177,7 +195,41 @@ wins.
 
 ## 4. Reproduce the gameplay benchmark
 
-The included results are in
+### Current v3 benchmark: fresh paired comparison
+
+The new policy and its prior-only ablation are recorded in
+[`artifacts/nomad_v3/results.json`](artifacts/nomad_v3/results.json), with the
+old v2 rerun on the same seeds in
+[`baseline_fresh.json`](artifacts/nomad_v3/baseline_fresh.json).
+To reproduce all **90 episodes** without overwriting published results:
+
+```bash
+PYTHONPATH=src python3 scripts/improve_nomad.py evaluate \
+  --checkpoint artifacts/nomad_v3/best.pt \
+  --episodes 30 --eval-seed 40000 --max-steps 500 --samples 8 --threads 2 \
+  --controllers v2 v2_prior --results artifacts/nomad_v3/results_rerun.json
+PYTHONPATH=src python3 scripts/improve_nomad.py evaluate \
+  --checkpoint artifacts/nomad_v2/best.pt \
+  --episodes 30 --eval-seed 40000 --max-steps 500 --samples 8 --threads 2 \
+  --controllers v2 --results artifacts/nomad_v3/baseline_fresh_rerun.json
+```
+
+`--controllers v2` names the shared diffusion-controller implementation, not
+the experiment generation; the checkpoint selects old v2 or new risk-aware v3.
+Likewise, result metadata retains the shared `protocol: v2-improvement` label.
+The metadata field `teacher: original` is the unused teacher-baseline option in
+these evaluations, **not** the new model's training teacher (which is `routed`).
+No teacher controller was evaluated in this fresh test.
+
+The recorded v3 diffusion/prior evaluation took **169.26 seconds** and the old
+v2 comparison **81.37 seconds**, totaling **250.63 seconds** on this workstation.
+These timings are not guaranteed on another machine. Use new development and
+fresh test ranges for future model changes; replaying these published test seeds
+is reproduction, not a new held-out experiment.
+
+### Archived v2 benchmark: WAM and v1 comparison
+
+The original results are in
 [`artifacts/nomad_v2/results.json`](artifacts/nomad_v2/results.json). To rerun the
 same protocol **without overwriting those results**:
 
@@ -216,7 +268,152 @@ report an incomplete experiment. For a complete rerun, use `--results` and
 
 ## 5. Measured results and all aggregate metrics
 
-### Protocol
+### Current v3: fresh-test protocol and interpretation
+
+- **Environment:** unchanged Berkeley `originalClassic`, four directional ghosts,
+  229 initial food pellets, original reward, **500-action cap**.
+- **Fresh test:** **40000–40029**, 30 episodes for each of the three controllers
+  below. Candidate weights and selection were frozen before examining outcomes.
+- **Development:** **5000–5019**, 20 episodes per candidate; not final-test seeds.
+- **Training:** demonstration seeds **100000–100799**, disjoint from both ranges.
+- **Inference:** CPU, two PyTorch threads, eight samples, 20 diffusion steps,
+  eight-action horizon. The prior-only ablation skips denoising.
+- **Software:** recorded PyTorch 2.9.1+cu128, running on CPU, not GPU.
+- Same seeds pair initial conditions and private ghost RNG streams, not identical
+  ghost trajectories after different player actions. Controller RNG is separate.
+
+**The new model achieved a 2170.20 sample mean, exceeding the 2000 target.**
+Its fair paired baseline is **1064.47**, not the historical 1020.10, which used
+seeds 30000–30029. This is **+1105.73 points (+103.9%)** on the same fresh seeds.
+No WAM, v1, goal-masked v3, or teacher controller was rerun on this new test range;
+do not treat the archived WAM/v1 values below as matched v3 comparisons.
+
+### Current v3: all fresh-test gameplay aggregates
+
+Standard deviation is the sample standard deviation across episode returns,
+not a confidence interval. Food, length and Stop fraction are episode means;
+Stop fraction is not pooled over actions. A cap is a truncation, not a win.
+
+| Metric | New v3 diffusion | New v3 prior only | Preserved old v2 diffusion |
+|---|---:|---:|---:|
+| Episodes | 30 | 30 | 30 |
+| Mean return | **2170.20** | 2022.47 | 1064.47 |
+| Median return | 2307.50 | 2234.00 | 1035.50 |
+| Return std. dev. | 1362.11 | 1244.36 | 614.22 |
+| Wins | **5 (16.7%)** | 2 (6.7%) | 0 (0.0%) |
+| Deaths | 25 (83.3%) | 28 (93.3%) | 30 (100.0%) |
+| Action-cap truncations | 0 | 0 | 0 |
+| Mean food eaten | **70.47%** | 67.51% | 63.64% |
+| Mean episode actions | 273.47 | 260.20 | 219.53 |
+| Mean Stop fraction | 0.00% | 0.00% | 1.42% |
+| Mean action time | 13.24 ms | 4.39 ms | 10.74 ms |
+| p95 action time | 16.00 ms | 5.48 ms | 11.59 ms |
+
+Action latency includes feature preprocessing and action selection, but excludes
+simulator stepping and controller construction. Mean/p95 use pooled action
+timings, including cold first actions. They are shared-workstation measurements,
+not isolated microbenchmarks. Zero observed Stops does not mean Stop is banned.
+Scores reward food, edible-ghost captures and wins; a score increase is not
+purely a food-collection improvement.
+
+### Current v3: paired comparisons and diffusion ablation
+
+Differences are **new diffusion minus reference**, paired by seed. Intervals use
+10,000 paired-seed bootstrap resamples, RNG seed 2026, percentile 95% bounds.
+
+| Reference | Mean difference | 95% bootstrap interval | Higher / tied / lower seeds |
+|---|---:|---:|---:|
+| Preserved old v2 diffusion | **+1105.73** | **[+611.48, +1598.34]** | 24 / 0 / 6 |
+| New learned prior, no diffusion | +147.73 | [−157.43, +502.55] | 9 / 13 / 8 |
+
+The interval supports improvement over the old checkpoint in this experiment.
+It **does not establish a diffusion-specific benefit** over the new learned
+prior: that interval includes zero. The observed 2170.20 is not a guarantee that
+the true or future mean exceeds 2000. Survival remains limited (25/30 deaths),
+returns vary substantially, and bootstrap intervals cover evaluation-seed
+variation, not variation across independent training runs or maps.
+
+### Current v3: all development gameplay aggregates
+
+These are **development** outcomes, not additional held-out evidence. The old
+v2 development mean was **1089.15**; the new mean **1598.50** is **46.8% higher**.
+Teacher experiments on the same development range scored 1519.05 (initial local
+chase), 1549.85 (stronger chase), and 1758.30 (risk-weighted routing); each had
+0 wins and 20 deaths. Routing was retained for demonstration collection.
+Teacher scores are not learned-policy scores.
+
+| Metric | New v3 diffusion | New v3 prior only |
+|---|---:|---:|
+| Episodes | 20 | 20 |
+| Mean return | 1598.50 | 1587.10 |
+| Median return | 1508.00 | 1359.50 |
+| Return std. dev. | 1458.70 | 1371.83 |
+| Wins / deaths / caps | 2 / 18 / 0 | 1 / 19 / 0 |
+| Mean food eaten | 55.28% | 56.07% |
+| Mean episode actions | 222.50 | 216.90 |
+| Mean Stop fraction | 0.00% | 0.00% |
+| Mean action time | 13.45 ms | 4.49 ms |
+| p95 action time | 15.13 ms | 5.70 ms |
+
+Development diffusion-minus-prior difference: **+11.40**, 95% bootstrap interval
+**[−337.97, +347.55]**, higher/tied/lower **5 / 8 / 7**. The 40-episode development
+evaluation took **94.00 seconds**. The larger fresh-test mean must not be used
+to retroactively tune the model or choose another controller.
+
+### Current v3: training, validation, and selection metrics
+
+| Metric | New risk-aware v3 |
+|---|---:|
+| Demonstration episodes / action cap | 800 / 500 |
+| Demonstration seed range | 100000–100799 |
+| Total labelled states / windows | 208,700 |
+| Training / validation episodes | 640 / 160 |
+| Training / validation windows | 166,208 / 42,492 |
+| Mean demonstration return (collection, not held-out) | 1985.95 |
+| Collection wall time | 2146.51 s (35.78 min) |
+| Network parameters | 257,289 |
+| Features per candidate action / context frames | 36 / 2 |
+| Model width / action horizon / diffusion steps | 128 / 8 / 20 |
+| Epochs completed / selected epoch | 100 / 98 |
+| Training seed | 2026 |
+| Batch size / initial learning rate | 256 / 0.001 |
+| Training wall time | 797.39 s (13.29 min) |
+| Selected-epoch training loss | 0.153593 |
+| Best EMA validation objective | 0.193653 |
+| Selected-epoch learned-prior validation accuracy | 99.3058% |
+| Selected-epoch validation prior Stop fraction | 0.00% |
+| Final-epoch training / validation loss | 0.154724 / 0.193681 |
+| Final-epoch prior validation accuracy / Stop fraction | 99.3081% / 0.00% |
+
+Training is **supervised imitation**, not reward-trained reinforcement learning.
+It starts from scratch on the new demonstrations; no DAgger round or old v2
+initialization was used. Complete episodes determine the 80/20 split, chunks
+never cross episode boundaries, and padded future actions are excluded from loss.
+AdamW, cosine learning-rate decay, gradient clipping and EMA are retained.
+The checkpoint uses the **lowest EMA offline-validation loss**, not the last
+epoch. Offline prior-action agreement is not full-controller gameplay accuracy;
+losses from different teachers/features/datasets are not a controlled comparison.
+
+The epoch-98 candidate improved on old v2 in development gameplay and was copied
+to `artifacts/nomad_v3/best.pt` **before** fresh test evaluation. The committed
+[selection record](artifacts/nomad_v3/selection.json) records the criterion and
+fingerprint; SHA-256:
+
+```text
+5bfadee6db627880ae44e48f4038b48bf6d5620fdb3a0cc6954b46ccaeed9e70
+```
+
+All 100 epochs are in [the training log](artifacts/nomad_v3/policy.training.json).
+All per-episode scores, actions and timings are in the linked result JSON files.
+See [the v3 report](reports/nomad_v3_results.md) and
+[improvement notes](IMPROVEMENTS_V3.md) for interpretation and design details.
+
+### Archived v2 benchmark (seeds 30000–30029)
+
+The remaining tables in this section describe the **previous experiment**, not
+the new default policy. They are retained for the matched WAM/v1 comparison.
+
+### Archived v2 protocol
 
 - **Environment:** original Berkeley Pacman, `originalClassic`, four directional
   ghosts, 229 initial food pellets, 500-action cap.
@@ -336,6 +533,53 @@ its means should not be mixed with the matched 30-seed tables above.
 
 ## 6. Train and improve a policy
 
+### Current v3: reproduce collection and training safely
+
+The published checkpoints, logs and datasets have separate paths. To avoid
+replacing committed candidates or their logs, reproduce in a **new directory**:
+
+```bash
+PYTHONPATH=src python3 scripts/improve_nomad.py collect \
+  --teacher routed --episodes 800 --max-steps 500 --seed 100000 \
+  --data artifacts/nomad_v3_reproduction/expert.pt
+PYTHONPATH=src python3 scripts/improve_nomad.py train \
+  --data artifacts/nomad_v3_reproduction/expert.pt \
+  --checkpoint artifacts/nomad_v3_reproduction/policy.pt \
+  --epochs 100 --seed 2026 --batch-size 256 --learning-rate 0.001 --threads 2
+PYTHONPATH=src python3 scripts/improve_nomad.py evaluate \
+  --checkpoint artifacts/nomad_v3_reproduction/policy.pt \
+  --episodes 20 --eval-seed 5000 --max-steps 500 --samples 8 --threads 2 \
+  --controllers v2 v2_prior \
+  --results artifacts/nomad_v3_reproduction/development.json
+```
+
+Recorded collection took **35.78 minutes** and training **13.29 minutes**;
+allow approximately 50 minutes plus evaluation on comparable hardware, not just
+a few minutes. Runtime depends on workload and hardware. Regenerated datasets and
+full resume snapshots are local artifacts; do not add them to Git.
+
+The collection option `--teacher routed` selects both the new teacher and its
+36-feature encoder. The trainer infers input dimensions from data, and play
+selects the encoder from checkpoint configuration. Do **not** initialize this
+36-feature model from an old 32-feature v2 checkpoint or concatenate datasets
+with different feature dimensions. Use consistent routed features for any future
+DAgger run; the published v3 has no recovery-data round.
+
+To resume an interrupted reproduction run, repeat its original training arguments
+and add `--resume artifacts/nomad_v3_reproduction/policy.last.pt`. Preserve the
+exact dataset, seed, thread count, batch size, learning rate, PyTorch version,
+and 100-epoch budget. For a changed budget, start a new fine-tuning experiment
+with a compatible 36-feature checkpoint rather than using `--resume`.
+
+Freeze a future candidate and record its hash after development selection,
+**before** fresh testing. Do not overwrite the committed selection or use its
+already-observed final-test range as unseen data. The historical selector defaults
+to v2 paths and its old test-range label; it is not the provenance record for v3.
+For this run, use [the actual v3 selection record](artifacts/nomad_v3/selection.json).
+The original exact-path commands are also in [IMPROVEMENTS_V3.md](IMPROVEMENTS_V3.md).
+
+### Archived v2 training stages
+
 The following reproduces the original training stages. **It writes the standard
 training paths and can replace candidate checkpoints**, so preserve them first
 if you want to keep the published artifacts. The selected `best.pt` is separate
@@ -420,6 +664,29 @@ separate from the final test, compare actual gameplay, and retain negative resul
 
 ## 7. Model and baseline definitions
 
+### What changed from v2 to risk-aware v3?
+
+| Component | Preserved v2 | Current v3 |
+|---|---|---|
+| Demonstrations | 400 local-teacher episodes | 800 risk-routing-teacher episodes |
+| Training budget | 60 epochs | 100 epochs, trained from scratch |
+| Features per action | 32 | 36 (original 32 plus four risk-aware descriptors) |
+| Teacher | Local ghost avoidance and nearest-food navigation | Risk-weighted routing to food/capsules and timed edible-ghost pursuit |
+| Additional features | None | Weighted route costs to food, capsules and edible ghosts, plus immediate threat cost |
+| Network | Action/context MLPs and categorical x0 DDPM | Same architecture, expanded input layer |
+| Inference | Static maze distances and learned action choice | Also computes risk-weighted static graph distances before learned action choice |
+| Checkpoint / player default | `artifacts/nomad_v2/best.pt` | `artifacts/nomad_v3/best.pt` |
+
+Risk features use only the current map, ghost positions/scared timers and visit
+memory. They do not sample future ghost decisions, access future simulator RNG,
+or return the teacher's action. Static graph search **does run during inference**;
+this is not a search-free or end-to-end visual policy. More data, a stronger
+teacher and features changed together, so their individual causal contributions
+are not isolated. Both generations keep Stop legal and trainable.
+
+The table below documents the original v1-to-v2 architecture change; v3 inherits
+v2 except for its feature dimension and preprocessing.
+
 | Component | V1 | V2 |
 |---|---|---|
 | Input | Eight symbolic image channels, two frames | Two frames of 32 observable descriptors for each of five candidate actions |
@@ -456,7 +723,19 @@ preserved; see [docs/WAM_BASELINE.md](docs/WAM_BASELINE.md).
 
 | Path | Contents |
 |---|---|
-| `src/pacman_wam/nomad_v2.py` | V2 features, diffusion model, controller, checkpoint loading |
+| `src/pacman_wam/nomad_v2.py` | Shared v2/v3 diffusion model, dimension-aware controller and checkpoint loading |
+| `src/pacman_wam/route_features.py` | Four additional risk-weighted route descriptors used in v3 collection and inference |
+| `src/pacman_wam/routed_teacher.py` | Risk-weighted demonstration teacher, not an inference override |
+| `src/pacman_wam/strong_teacher.py` | Earlier local-chase teacher candidate, retained for development provenance |
+| `artifacts/nomad_v3/best.pt` | Frozen selected v3 inference checkpoint and current player default |
+| `artifacts/nomad_v3/policy.pt` | Epoch-98 candidate, identical to selected weights |
+| `artifacts/nomad_v3/policy.training.json` | All 100 epochs, split sizes, parameters, timing and training settings |
+| `artifacts/nomad_v3/development.json` | All 40 diffusion/prior development episodes and aggregate metrics |
+| `artifacts/nomad_v3/teacher_development*.json` | Three teacher-development comparisons, 20 episodes each |
+| `artifacts/nomad_v3/selection.json` | Pre-test selection criterion, development score and frozen checkpoint hash |
+| `artifacts/nomad_v3/results.json` | All 60 fresh-test v3 diffusion/prior episodes, actions, timings and summaries |
+| `artifacts/nomad_v3/baseline_fresh.json` | All 30 old-v2 episodes on the same fresh test seeds |
+| `reports/nomad_v3_results.md`, `IMPROVEMENTS_V3.md` | New results, limitations, representation and reproduction notes |
 | `src/pacman_wam/nomad.py` | V1 model, controller, maze helpers and teacher |
 | `scripts/play_nomad.py` | Headless/graphical play and optional episode trace |
 | `scripts/improve_nomad.py` | V2 collection, training, resumption and evaluation |
@@ -495,7 +774,8 @@ any historical statements about no push refer to the experiment stage.
 | `No module named tkinter` | Install Tkinter for the selected Python interpreter, or omit `--render`. |
 | No display / `$DISPLAY` error | Omit `--render` on servers, or run from a graphical desktop. |
 | Window closes after Pacman dies | Expected behavior; slow playback with `--delay 0.3`. |
-| Player prints `policy_format: v1` | Require `--checkpoint artifacts/nomad_v2/best.pt` and check that it exists. |
+| Player loads an older model | Require `--checkpoint artifacts/nomad_v3/best.pt`; check the printed checkpoint path, not just `policy_format`. V3 intentionally retains the v2 format label. |
+| Shape mismatch loading old weights or extra data | V3 uses 36 features versus old v2's 32. Use matching data/checkpoints; do not initialize a v3 run from old v2 weights. |
 | Missing `expert.pt` or `dagger1.pt` | Datasets are intentionally not committed; collect them before training. |
 | Missing `policy.last.pt` | Full resume snapshots are local; use `--initialize` to fine-tune a published inference checkpoint. |
 | Resume configuration mismatch | Repeat the original training settings and exact data files; use `--initialize` for a changed run. |
@@ -507,9 +787,13 @@ any historical statements about no push refer to the experiment stage.
 - One layout, one training pipeline, and a heuristic teacher. These results do
   not establish generalization to unseen layouts or robustness across training
   seeds. Bootstrap intervals reflect evaluation-seed variation only.
-- V2 still died in 29/30 final games. The teacher and learned head remain useful,
-  much faster controls; diffusion's extra cost was not shown to improve their
-  gameplay reliably.
+- V3 still died in **25/30** fresh-test games (old v2: 30/30 on the same seeds;
+  archived v2: 29/30 on its earlier seeds). The new prior-only ablation exceeded
+  2000 too and is faster; neither experiment establishes a reliable gameplay
+  advantage from iterative diffusion. A sample mean above 2000 is not a
+  confidence claim that future performance must stay above that target.
+- V3 changes teacher strategy, data volume, training duration and route features
+  together. Its gains must not be attributed solely to extra epochs or diffusion.
 - Representation, objectives, data volume, and memory all changed from v1. The
   comparison does not isolate the causal contribution of diffusion or reproduce
   the full original NoMaD architecture.
