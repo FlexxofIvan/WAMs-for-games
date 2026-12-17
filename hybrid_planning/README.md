@@ -11,7 +11,6 @@ src/pacman_hybrid/     PPO adapter, evaluation, summaries, diagnostics and study
 scripts/              Thin evaluation/demo entry points and explicit study settings
 scripts/experiments/  Earlier score-based pilots retained for reproducibility
 tests/                Numerical and integration checks
-docs/                 Technical handoff and checkpoint provenance
 checkpoints/          Local pretrained PPO files, excluded from Git
 results/              Experiment records, summaries, logs, diagnostics and demos
 ```
@@ -30,7 +29,7 @@ $PY -m pytest -q tests ../sampling/tests
 
 ## Checkpoint
 
-Place the user-supplied H=2 checkpoint in `checkpoints/ppo-h2.pt`.
+Place the H=2 checkpoint in `checkpoints/ppo-h2.pt`.
 It is the `future_gpu_01` release asset at tag `ppo-policies-v2` (c229954),
 with SHA-256 `0ca3511872c6b051d131dfb7eaa7196fedc2e9fd071a81738a55054d5d8bedb6`.
 [Saved training configuration](docs/checkpoint.json) records the source metadata.
@@ -108,14 +107,11 @@ The earlier score-based pilots are in `scripts/experiments/`. Their historical
 settings and recorded commands retain the paths used at execution time.
 Completed experiment directories formerly at the project root have moved under
 `results/`. Root JSONL records have likewise moved there. Results and checkpoint
-contents were preserved during reorganization. The H15 run was paused at the user's request after seeds 0–5 completed.
+contents were preserved during reorganization. The H15 run was paused after seeds 0–5 completed.
 Its partial results and pause status are in `results/shooting-h15-study/`.
 
 Ten reused development seeds and one checkpoint limit scientific conclusions.
 No held-out comparison or fitted critic calibration has been completed.
-[Scientific observations](../sampling/docs/scientific_content.md) remain in the
-existing user-curated file. Current code interfaces and status are summarized
-in [the technical handoff](docs/project_context.md).
 
 ## Diagnostics and demo
 

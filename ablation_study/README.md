@@ -24,7 +24,7 @@ inputs change.
 Supply --config path.json for a complete explicit profile. JSON paths are
 resolved relative to the current working directory. Final profiles require
 provenance review and frozen=true. Default profiles provide only three small
-planner configurations and must be expanded for the scientific studies in goals.md.
+planner configurations and must be expanded for larger studies.
 
 CPU and GPU campaign interfaces are executable, with efficiency limitations below.
 
