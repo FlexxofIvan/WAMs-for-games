@@ -1,0 +1,27 @@
+{
+  "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "upstream_commit": "328c983f4b989f647e2dbc48eb80e4a2abd497f0",
+  "original_checkout": "../WAMs-for-games",
+  "adapted_checkout": "NoMaD-Pacman",
+  "branch": "nomad-pacman",
+  "artifact_sha256": {
+    "artifacts/nomad/policy.pt": "a30aa6ecd061f1f13d84a7bc5305015450b23a150daf1b2601f4d994d31cbaba",
+    "artifacts/nomad/policy.training.json": "b20ca6806b869aba25254b860ff84b459c5364cfdbd983aa288bc1527990a14d",
+    "src/pacman_wam/assets/nano_pacman_wam.pt": "55d628555a08b787680da71e22943950056ca9dbc6f15d9e48d16679404da951",
+    "artifacts/nomad/results.json": "1f1863a52cbbdff8d8c8f4fd1ba670168e1e65154954cd16ce880cc8258768f1"
+  },
+  "source_sha256": {
+    "src/pacman_wam/nomad.py": "08a0b9425739c40e84a18b018452dcd6740d7df5d87933e79d8751d9e5c1666a",
+    "scripts/nomad_experiment.py": "ed3c36e657e2f5642a9e7e8b94b69059f735d5f75c3190a3e110b522f07af565",
+    "scripts/play_nomad.py": "c4a1a885e67fff6d67dddb564cf9767dd319bd56586801ab8b6f57f5fee88ac8",
+    "scripts/report_nomad.py": "ad0dea510184640cc10f70973a4740d57108815ba9bb1197b0704128a2ce46cc"
+  },
+  "verification": {
+    "unit_tests_passed": 10,
+    "evaluation_episodes": 100,
+    "standalone_seed_20000_matches_benchmark": true,
+    "original_checkout_git_status_clean": true,
+    "graphical_tk_render_tested": false
+  }
+}

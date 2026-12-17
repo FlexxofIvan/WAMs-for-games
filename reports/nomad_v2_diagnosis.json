@@ -1,0 +1,23 @@
+{
+  "diagnostic": "v1 action representation and supervision",
+  "first_action_labels": {
+    "Stop": 304,
+    "North": 3373,
+    "South": 2163,
+    "East": 3158,
+    "West": 3168
+  },
+  "total_windows": 12166,
+  "demonstration_stop_fraction": 0.02498767055729081,
+  "sampled_validation_agreement": 0.3984375,
+  "sampled_validation_windows": 256,
+  "sampled_validation_samples_per_window": 4,
+  "sampling_seed": 7,
+  "subset": "episode_ids >= 64, every eighth window, first 256",
+  "projection": "nearest 2D action, no legal mask (offline diagnostic only)",
+  "closed_loop_seed_20000": {
+    "score": -432,
+    "steps": 32,
+    "Stop_actions": 22
+  }
+}

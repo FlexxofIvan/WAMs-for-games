@@ -1,0 +1,50 @@
+{
+  "criterion": "highest v2 mean game return on development seeds 5000-5019",
+  "candidates": [
+    {
+      "checkpoint": "artifacts/nomad_v2/policy.pt",
+      "sha256": "9eeea8a2ad6173516f3e20f980e99f7505a66a7428996cf1c5dbb70ae2baff8a",
+      "results": "artifacts/nomad_v2/validation_initial.json",
+      "mean_return": 1089.15,
+      "summary": {
+        "episodes": 20,
+        "mean_return": 1089.15,
+        "median_return": 1144.5,
+        "std_return": 643.61579541312,
+        "wins": 1,
+        "deaths": 19,
+        "truncations": 0,
+        "mean_length": 227.85,
+        "mean_food_fraction": 0.6689956331877729,
+        "mean_action_ms": 16.145994796117023,
+        "p95_action_ms": 27.049775398336333,
+        "mean_stop_fraction": 0.012348057158444233
+      }
+    },
+    {
+      "checkpoint": "artifacts/nomad_v2/dagger_policy.pt",
+      "sha256": "35be2a7ac40488838b30c1373d462bd6230c10dbf88a3844b13a798e86ef5e3c",
+      "results": "artifacts/nomad_v2/validation_dagger.json",
+      "mean_return": 1089.15,
+      "summary": {
+        "episodes": 20,
+        "mean_return": 1089.15,
+        "median_return": 1144.5,
+        "std_return": 643.61579541312,
+        "wins": 1,
+        "deaths": 19,
+        "truncations": 0,
+        "mean_length": 227.85,
+        "mean_food_fraction": 0.6689956331877729,
+        "mean_action_ms": 12.898470296665277,
+        "p95_action_ms": 16.36842361185699,
+        "mean_stop_fraction": 0.012348057158444233
+      }
+    }
+  ],
+  "selected_source": "artifacts/nomad_v2/policy.pt",
+  "selected_checkpoint": "artifacts/nomad_v2/best.pt",
+  "sha256": "9eeea8a2ad6173516f3e20f980e99f7505a66a7428996cf1c5dbb70ae2baff8a",
+  "final_test_seeds": "30000-30029",
+  "test_outcomes_used_for_selection": false
+}
