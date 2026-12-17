@@ -8,7 +8,7 @@
   "cuda_available": false,
   "torch_threads": 1,
   "source_commit": "0db7f242b734549086d5f4f4775290bbaf5b2257",
-  "dirty_status": " M README.md\n M docs/project_context.md\n M src/pacman_ablation/artifacts.py\n M src/pacman_ablation/collection.py\n M src/pacman_ablation/experiments.py\n M tests/test_backends.py\n?? docs/scientific_content.md\n?? runs/\n?? scripts/extend_reward_components.py\n?? scripts/first_checks.py\n?? scripts/plot_actor_critic.py\n?? scripts/review_completed_jobs.py\n?? scripts/run_short_jobs.py\n?? scripts/start_longer_pilots.py\n?? src/pacman_ablation/job_reports.py\n?? src/pacman_ablation/objectives.py\n?? src/pacman_ablation/preview.py\n?? tests/test_state_bank.py\n",
+  "dirty_status": " M README.md\n M src/pacman_ablation/artifacts.py\n M src/pacman_ablation/collection.py\n M src/pacman_ablation/experiments.py\n M tests/test_backends.py\n?? runs/\n?? scripts/extend_reward_components.py\n?? scripts/first_checks.py\n?? scripts/plot_actor_critic.py\n?? scripts/review_completed_jobs.py\n?? scripts/run_short_jobs.py\n?? scripts/start_longer_pilots.py\n?? src/pacman_ablation/job_reports.py\n?? src/pacman_ablation/objectives.py\n?? src/pacman_ablation/preview.py\n?? tests/test_state_bank.py\n",
   "code_hashes": {
     "src/pacman_ablation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/pacman_ablation/pipeline.py": "6533a308a177e910f335a7905d62e87d631067eea549220679302bd928706b15",

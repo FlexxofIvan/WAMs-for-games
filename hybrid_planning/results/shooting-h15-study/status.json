@@ -2,5 +2,5 @@
   "state": "paused",
   "completed": 6,
   "expected": 10,
-  "reason": "User requested pause"
+  "reason": "Manual pause"
 }
