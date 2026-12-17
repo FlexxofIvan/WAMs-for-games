@@ -92,8 +92,7 @@ Direct rollout calls require `RolloutEnv(..., track_events=True)`.
 In a 20-seed comparison at horizon 5 and budget 192, CEM with the exploration
 reward achieved a median native score of 1,261. No episodes in that
 comparison were wins. These results are exploratory and do not establish a
-ranking across unseen seeds. See `docs/scientific_content.md` for conditions
-and other findings.
+ranking across unseen seeds.
 
 `notebooks/score_histograms.ipynb` visualizes the planned comparison when its
 local CSV is available. The `results/` and `scripts/job_runners/`
